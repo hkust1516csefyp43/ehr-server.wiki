@@ -1,6 +1,6 @@
-## Basic information
+# Basic information
 
-### How to access it
+## How to access it
 
 |Environment   |HTTP |Host                     |Port|Example|Remark|
 |--------------|-----|-------------------------|----|-------|------|
@@ -8,7 +8,7 @@
 |Local@WebStorm|http |localhost                |3000|[Link](http://localhost:3000)      |      |
 
 
-### How to test API
+## How to test API
 
 #### Postman
 
@@ -54,12 +54,9 @@
 ### token
 
 ## Detail
+### user.js
 
-### user
-
-- GET /v1/user/
-	- Usage
-		- Login
+- [Login] GET /v1/user/
 	- Input
 
 		|Param|Optional|Type|Sample|Remark|
@@ -80,9 +77,7 @@
 		- Input
 		- Output
 
-- POST /v1/user/
-	- Usage
-		- Sign up
+- [Sign up] POST /v1/user/
 	- Input
 			
 		|Param|Optional|Type|Sample|Remark|
@@ -100,9 +95,7 @@
     
 		
 
-- PUT /v1/user/
-	- Usage
-		- Update user info
+- [Update user info] PUT /v1/user/
 	- Input
 
 		|Param|Optional|Type|Sample|Remark|
@@ -124,9 +117,7 @@
 		|Header|Sample|Remark|
 		|---|---|---|
 		
-- GET /v1/user/search/
-	- Usage
-		- Searching
+- [Search user] GET /v1/user/search/
 	- Input
 
 		|Param        |Optional|Type          |Sample|Remark|
@@ -145,14 +136,14 @@
 		|Param|Optional|Type|Sample|Remark|
 		|---|---|---|---|---|
 		
-- GET /v1/users/forget_password
-	- Usage
-		- Reset password
+- [Forget password] GET /v1/users/forget_password
 	- Input
 	- Output
 	- Sample
 
-### patient
+---
+
+### patient.js
 
 - GET /v1/patients/:id
 	- Usage
@@ -228,7 +219,9 @@
 	- Output
 	- Sample
 
-### inventory
+---
+
+### inventory.js
 
 - GET /v1/inventory/
 	- Usage
@@ -258,3 +251,23 @@
 	- Input
 	- Output
 	- Sample
+
+---
+
+### static.js
+
+- [Download apk] GET /v1/static/apk/
+- [Check if static data needs to be updated] GET /v1/static/update/
+	- Input
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|table_id|No|?|
+
+	- Output
+		- `0`
+			- front end need to update that table
+		- `1`
+			- front end DON'T need to update that table
+	- Sample
+		- `https://ehr-testing.heroku.com/v1/static/update?table_id=1&last_update=1445403911769`

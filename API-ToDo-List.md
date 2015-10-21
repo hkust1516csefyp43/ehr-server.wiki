@@ -1,5 +1,5 @@
 ## user.js
-- revoke token
+1. revoke token
 - login
 	- (re-)generate token
 - logout
@@ -7,11 +7,15 @@
 - sign-up
 	- need access token
 - change info
-- change user permission
-- block device
+- add role
+- change role permission
+- change user's role
+- block device (MAC address)
+- remove a MAC blockage
+- forget password
 
 ## patient.js
-- get the list of triage patients
+1. get the list of triage patients
 - get the list of consultation patients
 - get the list of pharmacy patients
 - get the list of patients based on searching terms
@@ -21,15 +25,18 @@
 - add a consultation record for a visit
 - add a pharmacy record for a visit
 
+## inventory.js
+1. add a new item into inventory
+- update inventory quantity
+- update inventory item info
+- get list of inventory
+- get list of expired inventory
+
 ## static.js
-- check for static data update
+1. check for static data update
 	- also a great way to check if the server is up
 - update static data
 - upload image and get the image id
 - get image by image id
 - find closest slum
-
-## inventory.js
-- add a new item into inventory
-- update inventory quantity
-- update inventory item info
+- get apk

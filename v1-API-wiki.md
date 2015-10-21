@@ -4,8 +4,7 @@
 
 |Environment   |HTTP |Host                     |Port|Example|Remark|
 |--------------|-----|-------------------------|----|-------|------|
-|Remote@Heroku |https|ehr-testing.herokuapp.com|443 |[Link](https://ehr-testing.herokuapp.com)|      |
-|Local@Heroku  |http |localhost                |5000|[Link](http://localhost:5000)      |      |
+|Remote@Heroku |https|ehr-api.herokuapp.com|443 |[Link](https://ehr-api.herokuapp.com)|      |
 |Local@WebStorm|http |localhost                |3000|[Link](http://localhost:3000)      |      |
 
 

@@ -44,6 +44,7 @@
 	- GitHub organization
 	- Vertabelo
 	- Heroku (after you have register)
+	- Fabric
 	
 ### Optional stuff
 

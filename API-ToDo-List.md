@@ -15,7 +15,8 @@
 - forget password
 
 ## patient.js
-1. get the list of triage patients
+1. get the list of triage patients (searching)
+	- will also be used for patients statistics
 - get the list of consultation patients
 - get the list of pharmacy patients
 - get the list of patients based on searching terms
@@ -29,7 +30,8 @@
 1. add a new item into inventory
 - update inventory quantity
 - update inventory item info
-- get list of inventory
+- get list of inventory (searching)
+	- will also be used for inventory reports
 - get list of expired inventory
 
 ## static.js

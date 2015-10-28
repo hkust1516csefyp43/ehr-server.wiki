@@ -42,3 +42,11 @@
 - get image by image id
 - find closest slum
 - get apk
+
+## auth.js
+1. Check if (basic auth) username and password is correct
+- Check if token exists
+- Check if a user(token) have a specific permission
+
+## other.js
+1. Calculate distance between 2 coordinates

@@ -1,6 +1,11 @@
-# Mobile app version convention
+# App version convention
+
+## Update log
+### 2015/11/03 0022
+1.  Server versioning guide added
 
 ## `A.B.C.D`
+### For Android + iOS + Server
 
 - A: API version number
 	- This number will increase iff the API version it is calling changes

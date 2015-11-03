@@ -61,39 +61,39 @@
 
 		|Param|Optional|Type|Sample|Remark|
 		|---|---|---|---|---|
-		|email|no|[email](email)|`"email":"louis@email.com"`||
-		|password|no|[password](password)|`"password":"asdfwecqpomasl12r2"`||
+		|email|no|[email](#email)|`"email":"louis@email.com"`||
+		|password|no|[password](#password)|`"password":"asdfwecqpomasl12r2"`||
 		|slum_id|?|int|`"slum_id":14214`||
 
 	- Output
-		
+
 		|Param|Optional|Type|Sample|Remark|
 		|---|---|---|---|---|
-		|email|no|[email](email)|`"email":"louis@email.com"`||
+		|email|no|[email](#email)|`"email":"louis@email.com"`||
 		|slum_id|?|int|`"slum_id":14214`||
 		|token|no|[token]()|?|[Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)|
-		
+
 	- Sample
 		- Input
 		- Output
 
 - [Sign up] POST /v1/user/
 	- Input
-			
+
 		|Param|Optional|Type|Sample|Remark|
 		|---|---|---|---|---|
 		|email|no|email|`"email":"louis@email.com"`||
 		|password|no|password|`"password":"asdfwecqpomasl12r2"`||
-		|name|no|[name](name)|||
+		|name|no|[name](#name)|||
 		|gender|||||
 		||||||
-		
+
 		|Header|Sample|Remark|
 		|---|---|---|
 		|Basic auth|`Basic dGVzdGluZzoxMjM0NTY3OA==`|Replace it with token?|
 
-    
-		
+
+
 
 - [Update user info] PUT /v1/user/
 	- Input
@@ -102,21 +102,21 @@
 		|---|---|---|---|---|
 		|email|yes|email|`"email":"louis@email.com"`||
 		|password|yes|password|`"password":"asdfwecqpomasl12r2"`||
-		|name|no|[name](name)|||
+		|name|no|[name](#name)|||
 
 		|Header|Sample|Remark|
 		|---|---|---|
 		|Basic auth|`Basic dGVzdGluZzoxMjM0NTY3OA==`|Replace it with token?|
 
 	- Output
-		
+
 		|Param|Optional|Type|Sample|Remark|
 		|---|---|---|---|---|
-		
-		
+
+
 		|Header|Sample|Remark|
 		|---|---|---|
-		
+
 - [Search user] GET /v1/user/search/
 	- Input
 
@@ -126,16 +126,16 @@
 		|middle_name  |yes     |string        |      |      |
 		|last_name    |yes     |string        |      |      |
 		|gender       |yes     |string        |      |      |
-		|email        |yes     |[email](email)|      |      |
-		
+		|email        |yes     |[email](#email)|      |      |
+
 		|Header|Sample|Remark|
 		|---|---|---|
-		
-	- Output	
+
+	- Output
 
 		|Param|Optional|Type|Sample|Remark|
 		|---|---|---|---|---|
-		
+
 - [Forget password] GET /v1/users/forget_password
 	- Input
 	- Output
@@ -168,14 +168,14 @@
 	- Usage
 		- update basic info of a patient
 	- Input
-		
+
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|name         |yes     |[name](name)        |      |      |
-		|email        |yes     |[email](email)      |      |      |
-		|phone        |yes     |[phone](phone)      |      |      |
+		|name         |yes     |[name](#name)        |      |      |
+		|email        |yes     |[email](#email)      |      |      |
+		|phone        |yes     |[phone](#phone)      |      |      |
 		|birthday     |yes     |[birthday](birthday)|      |      |
-		
+
 	- Output
 	- Sample
 - GET /v1/patients/progress/

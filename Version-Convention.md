@@ -1,25 +1,19 @@
 # App version convention
 
 ## Update log
+### 2015/11/13 1134
+1. Replace everything with Semantic Versioning
+
 ### 2015/11/03 0022
 1.  Server versioning guide added
 
-## `A.B.C.D`
-### For Android + iOS + Server
+##[Semantic Versioning 2.0.0](http://semver.org)
+###`A.B.C`
+`A`: Major API-non-competiable updates
 
-- A: API version number
-	- This number will increase iff the API version it is calling changes
-- B: Big updates
-	- Huge UI revemp
-	- New major features
-	- etc
-- C: small updates
-	- Bug fixes
-	- Minor features added
-	- etc
-- D: emergency bug fixes
-	- Something was wrong with the `A.B.C.?` and it needs to get update immediately
-	- It will stays `0` for most of the build
+`B`: Minor updates, adding new features etc
+
+`C`: Patches, bug fixes only, etc
 
 # API version convention
 ## `vX`

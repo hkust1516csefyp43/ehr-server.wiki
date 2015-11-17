@@ -7,24 +7,24 @@
 - sign-up
 	- need access token
 - change info
-- add role
-- change role permission
-- change user's role
+	- change role permission
+	- change user's role
+	- add role
 - block device (MAC address)
 - remove a MAC blockage
 - forget password
 
 ## patient.js
-1. get the list of triage patients (searching)
-	- will also be used for patients statistics
-- get the list of consultation patients
-- get the list of pharmacy patients
-- get the list of patients based on searching terms
+1. get the list of triage patients
+	- get the list of consultation patients
+	- get the list of pharmacy patients
+	- get the list of patients based on searching terms
 - add a visit record for a patient
 	- front end will handle if it is a new visit or not
 - add a triage record for a visit
 - add a consultation record for a visit
 - add a pharmacy record for a visit
+- statistics?
 
 ## inventory.js
 1. add a new item into inventory

@@ -51,11 +51,14 @@
 
 ### name
 
-### token
+### access_token
+- Random string with length of 255
+
+### refresh_token
 - Random string with length of 255
 
 ### station_integer
-|Station     |id |
+|station     |id |
 |------------|---|
 |Triage      |`1`|
 |Consultation|`2`|
@@ -252,7 +255,7 @@
 
 		|Param           |Optional|Type                               |Sample                |Remark           |
 		|----------------|--------|-----------------------------------|----------------------|-----------------|
-		|token           |no      |[token](#token)                    |`token=?`             |                 |
+		|token           |no      |[access token](#access_token)      |`token=?`             |                 |
 		|next_station    |yes     |[station integer](#station_integer)|`next_station=1`      |                 |
 		|age             |yes     |integer                            |`age=18`              |                 |
 		|age_ot          |yes     |integer                            |`age_ot=18`           |ot = older then  |
@@ -304,11 +307,30 @@
 - [Add new triage record]
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|user_id      |no||||
-		|time         |no||||
-		|visit_id     |no||||
+		|Param                   |Optional|Type                         |Sample|Remark|
+		|------------------------|--------|-----------------------------|------|------|
+		|token                   |no      |[access token](#access_token)|||
+		|user_id                 |no      |int|||
+		|time                    |no      |time|||
+		|visit_id                |no      |int|||
+		|start_time              |no      |timestamp|||
+		|end_time                |no      |timestamp|||
+		|distolic                |yes     |integer|||
+		|systolic                |yes     |integer|||
+		|heart_rate              |yes     |integer|||
+		|weight                  |yes     |integer|||
+		|height                  |yes     |integer|||
+		|temperature_celsius     |yes     |integer|||
+		|spo2                    |yes     |integer|||
+		|martial_status          |yes     |integer|||
+		|respiratory_rate        |yes     |integer|||
+		|last_deworming_date     |yes     |date|||
+		|currently_pregnant      |yes     |integer||carrying how many babies (0 .. inf)|
+		|currently_breast_feeding|yes     |boolean|||
+		|amount_of_child         |yes     |integer|||
+		|amount_of_miscarrage    |yes     |integer|||
+		|amount_of_aboration     |yes     |integer|||
+		|last_menstural_period   |yes     |timestamp|||
 
 	- Response
 	- Sample
@@ -317,9 +339,12 @@
 
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|user_id      |no||||
-		|time         |no||||
-		|visit_id     |no||||
+		|user_id      |no      ||||
+		|time         |no      ||||
+		|visit_id     |no      ||||
+		|start_time   |no      ||||
+		|end_time     |no      ||||
+		
 
 	- Response
 	- Sample
@@ -331,6 +356,8 @@
 		|user_id      |no||||
 		|time         |no||||
 		|visit_id     |no||||
+		|start_time   |no||||
+		|end_time     |no||||
 
 	- Response
 	- Sample
@@ -339,10 +366,11 @@
 
 ### inventory.js
 
-- GET /v1/inventory/
-	- Usage
-		- get information about a specific item
-		- get list of items (for auto complete)
+- [Get list of inventory items] `GET /v1/inventory/`
+	- Request
+	- Response
+	- Sample
+- [Get information about a specific item] `GET /v1/inventory/:id`
 	- Request
 	- Response
 	- Sample

@@ -180,7 +180,7 @@
 
 		|Param        |Optional|Type                   |Sample|Remark|
 		|-------------|--------|-----------------------|------|------|
-		|token        |no      |token                  |      |      |
+		|token        |no      |access token           |      |      |
 		|device_id    |no      |[device id](#device_id)|      |      |
 
 	- Response
@@ -189,6 +189,9 @@
 		|-------------|--------|--------------|------|------|
 
 	- Sample
+
+- [Get list of tokens] `GET /v1/users/token`
+	- Request
 
 - [Revoke token] `DELETE /v1/users/token`
 	- Request
@@ -262,6 +265,7 @@
 		|country_id      |yes     |integer                            |`country_id=1`        |                    |
 		|limit           |yes     |integer                            |`limit=30`            |default value is 500|
 		|offset          |yes     |integer                            |`offset=30`           |default value is 0  |
+		|sort_by|||||
 
 	- Sample response
 
@@ -300,7 +304,8 @@
 
 	- Response
 	- Sample
-- [Add new triage record]
+
+- [Add new triage record] `POST /v1/patients/triage`
 	- Request
 
 		|Param                   |Optional|Type                         |Sample|Remark|
@@ -377,6 +382,7 @@
 		|any_expiry_date|||||
 		|any_batch_number|||||
 		|treatment_id|||||
+		|sort_by|||||
 
 	- Response
 	- Sample
@@ -384,8 +390,10 @@
 	- Request
 	- Response
 	- Sample
+
 - [Add an inventory update] `POST /v1/inventory/`
 	- Request
+		
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
 		|token|no||||
@@ -397,10 +405,12 @@
 		
 	- Response
 	- Sample
+
 - [Create new inventory item] `PUT /v1/inventory/`
 	- Request
 	- Response
 	- Sample
+
 - [Delete an inventory item] `DELETE /v1/inventory/:id`
 	- Request
 	- Response
@@ -419,6 +429,7 @@
 		|chief_complain_id|yes     |integer                      ||
 		|treatment_id     |yes     |integer                      |||
 		|name             |yes     |text                         |||
+		|sort_by|||||
  
  - [Get a diagnosis] `GET /v1/diagnosis/:id`
 
@@ -434,6 +445,7 @@
 		|token|||||
 		|diagnosis_id||||
 		|name|||||
+		|sort_by|||||
 		
 ---
 
@@ -451,6 +463,7 @@
 		|frequency|||||
 		|dosage|||||
 		|concentration|||||
+		|sort_by|||||
 		
 - [Get a treatment] `GET /v1/treatment/:id`	- Request	
 	
@@ -459,9 +472,44 @@
 ### `location.js`
 
 - [Get list of slums] `GET /v1/location/slum/`
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|token|yes|access token||if no token, only returns list of slum names|
+		|name|||||
+		|english_name|||||
+		|native_name|||||
+		|location_near|yes|geo||Override `sort_by`|
+		|country_id|||||
+		|sort_by|||||
+
 - [Get a slum] `GET /v1/location/slum/:id`
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|token|no|access token|||
+
 - [Get list of countries] `GET /v1/location/country/`
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|token|no||||
+		|english_name|||||
+		|native_name|||||
+		|name|||||
+		|phone_country_code|||||
+		|phont_number_format|||||
+		|sort_by|||||
+
 - [Get a countru] `GET /v1/location/country/:id`
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|token|no|access token|||
 	
 ---
 

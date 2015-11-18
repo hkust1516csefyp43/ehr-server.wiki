@@ -2,11 +2,11 @@
 
 ## How to access it
 
-|Environment   |HTTP |Host                     |Port|Example                              |Remark|
-|--------------|-----|-------------------------|----|-------------------------------------|------|
-|Remote@Heroku |https|ehr-api.herokuapp.com    |443 |[Link](https://ehr-api.herokuapp.com)|      |
-|Local@WebStorm|http |localhost                |3000|[Link](http://localhost:3000)        |      |
-|Raspberry Pi  |http |TBC                      |TBC |                                     |It will be a static value|
+|Environment   |HTTP |Host                  |Port|Example                              |Remark                   |
+|--------------|-----|----------------------|----|-------------------------------------|-------------------------|
+|Remote@Heroku |https|ehr-api.herokuapp.com |443 |[Link](https://ehr-api.herokuapp.com)|                         |
+|Local@WebStorm|http |localhost             |3000|[Link](http://localhost:3000)        |                         |
+|Raspberry Pi  |http |TBC                   |TBC |                                     |It will be a static value|
 
 ## How to test API
 
@@ -55,6 +55,11 @@
 - Random string with length of 255
 
 ### station_integer
+|Station     |id |
+|------------|---|
+|Triage      |`1`|
+|Consultation|`2`|
+|Pharmacy    |`3`|
 
 ## Detail
 ### user.js
@@ -62,19 +67,19 @@
 - [Login] `GET /v1/user/`
 	- Request
 
-		|Param   |Optional|Type|Sample|Remark|
-		|--------|--------|---|---|---|
-		|email   |no      |[email](#email)|`"email":"louis@email.com"`||
-		|password|no      |[password](#password)|`"password":"asdfwecqpomasl12r2"`||
-		|slum_id |?|int|`"slum_id":14214`||
+		|Param   |Optional|Type                 |Sample                           |Remark|
+		|--------|--------|---------------------|---------------------------------|------|
+		|email   |no      |[email](#email)      |`email:louis@email.com`          |      |
+		|password|no      |[password](#password)|`password:asdfwecqpomasl12r2`    |      |
+		|slum_id |?       |integer              |`slum_id:14214`                  |      |
 
 	- Response
 
-		|Param|Optional|Type|Sample|Remark|
-		|---|---|---|---|---|
-		|email|no|[email](#email)|`"email":"louis@email.com"`||
-		|slum_id|?|int|`"slum_id":14214`||
-		|token|no|[token]()|?|[Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)|
+		|Param  |Optional|Type           |Sample                   |Remark|
+		|-------|--------|---------------|-------------------------|------|
+		|email  |no      |[email](#email)|`email":"louis@email.com`|      |
+		|slum_id|?       |int            |`slum_id:14214`          |      |
+		|token  |no      |[token]()      |?                        |[Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)|
 
 	- Logic
 		1. Basic-Auth decoder into email and password
@@ -87,24 +92,41 @@
 		- Request
 		- Response
 
+- [Renew access token] `GET /v1/user/`
+	- Request
+		
+		|Param        |Optional|Type                           |Sample                           |Remark|
+		|-------------|--------|-------------------------------|---------------------------------|------|
+		|refresh_token|no      |[refresh token](#refresh_token)|                                 |      |
+		|device_id    |no      |[device id](#device_id)        |                                 |      |
+	
+	- Response
+	- Logic
+	- Sample 
+
 - [Sign up] `POST /v1/user/`
 	- Request
 
-		|Param|Optional|Type|Sample|Remark|
-		|---|---|---|---|---|
-		|email|no|email|`"email":"louis@email.com"`||
-		|password|no|password|`"password":"asdfwecqpomasl12r2"`||
-		|name|no|[name](#name)|||
-		|gender|||||
+		|Param           |Optional|Type         |Sample                           |Remark|
+		|----------------|--------|-------------|---------------------------------|------|
+		|email           |no      |email        |`"email":"louis@email.com"`      ||
+		|password        |no      |password     |`"password":"asdfwecqpomasl12r2"`||
+		|first_name      |no      |[name](#name)|||
+		|gender          |yes     |text         |||
+		|honorific       |yes     |text         |||
+		|middle_name     |yes     |text         |||
+		|last_name       |yes     |text         |||
+		|phone_country_id|yes     ||||
+		|phone_number    |yes     ||||
+		|birthday        |yes     ||||
+		|create_id       |yes     ||||
+		
 
-		|Header|Sample|Remark|
-		|---|---|---|
+		|Header    |Sample                          |Remark                |
+		|----------|--------------------------------|----------------------|
 		|Basic auth|`Basic dGVzdGluZzoxMjM0NTY3OA==`|Replace it with token?|
 
-
-
-
-- [Update user info] `PUT /v1/user/`
+- `{TODO copy requests from POST}` [Update user info] `PUT /v1/user/`
 	- Request
 
 		|Param|Optional|Type|Sample|Remark|
@@ -126,7 +148,7 @@
 		|Header|Sample|Remark|
 		|---|---|---|
 
-- [Search user] `GET /v1/user/search/`
+- `{TODO copy requests from POST}` [Search user] `GET /v1/user/search/`
 	- Request
 
 		|Param        |Optional|Type           |Sample|Remark|
@@ -162,8 +184,10 @@
 - [Logout] `DELETE /v1/users/logout`
 	- Request
 
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
+		|Param        |Optional|Type                   |Sample|Remark|
+		|-------------|--------|-----------------------|------|------|
+		|token        |no      |token                  |      |      |
+		|device_id    |no      |[device id](#device_id)|      |      |
 
 	- Response
 
@@ -188,8 +212,10 @@
 - [Block device] `POST /v1/users/block_device`
 	- Request
 
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
+		|Param        |Optional|Type                   |Sample|Remark|
+		|-------------|--------|-----------------------|------|------|
+		|device_id    |no      |[device id](#device_id)|||
+		|token        |no      |||current user token|
 
 	- Response
 
@@ -226,6 +252,7 @@
 
 		|Param           |Optional|Type                               |Sample                |Remark           |
 		|----------------|--------|-----------------------------------|----------------------|-----------------|
+		|token           |no      |[token](#token)                    |`token=?`             |                 |
 		|next_station    |yes     |[station integer](#station_integer)|`next_station=1`      |                 |
 		|age             |yes     |integer                            |`age=18`              |                 |
 		|age_ot          |yes     |integer                            |`age_ot=18`           |ot = older then  |
@@ -238,11 +265,8 @@
 		|related_to_id   |yes     |integer                            |`related_to_id=1`     |                 |
 		|phone_country_id|yes     |integer                            |`phone_country_id=1`  |                 |
 		|country_id      |yes     |integer                            |`country_id=1`        |                 |
-
 		
-	- Response
-		- a JSON Array of patients
-	- Sample
+	- Sample response
 	
 		```
 		[
@@ -260,17 +284,56 @@
 
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|name         |yes     |[name](#name)        |      |      |
-		|email        |yes     |[email](#email)      |      |      |
-		|phone        |yes     |[phone](#phone)      |      |      |
+		|name         |yes     |[name](#name)       |      |      |
+		|email        |yes     |[email](#email)     |      |      |
+		|phone        |yes     |[phone](#phone)     |      |      |
 		|birthday     |yes     |[birthday](birthday)|      |      |
 
 	- Response
 	- Sample
 - [Add new visit]
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|patient_id   |||||
+		|date         |||||
+
+	- Response
+	- Sample
 - [Add new triage record]
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|user_id      |no||||
+		|time         |no||||
+		|visit_id     |no||||
+
+	- Response
+	- Sample
 - [Add new consultation record]
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|user_id      |no||||
+		|time         |no||||
+		|visit_id     |no||||
+
+	- Response
+	- Sample
 - [Add new pharmacy record]
+	- Request
+
+		|Param        |Optional|Type                |Sample|Remark|
+		|-------------|--------|--------------------|------|------|
+		|user_id      |no||||
+		|time         |no||||
+		|visit_id     |no||||
+
+	- Response
+	- Sample
 
 ---
 

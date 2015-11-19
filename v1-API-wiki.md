@@ -31,9 +31,9 @@
 	- a-z
 	- A-Z
 	- 0-9
-	- !#$%&'*+-/=?^_`{|}~
+	<!-- - !#$%&'*+-/=?^_`{|}~
 - Sample:
-	- !#$%&'*+7OPLKJHGFDSAZjhgfdsazxcvbnm
+	- !#$%&'*+7OPLKJHGFDSAZjhgfdsazxcvbnm -->
 
 ### email
 - Minimal length is 3
@@ -43,13 +43,13 @@
 	- a-z
 	- A-Z
 	- 0-9
-	- !#$%&'*+-/=?^_`{|}~
+	<!-- - !#$%&'*+-/=?^_`{|}~ -->
 
 ### address
 
 ### phone
 
-### name
+### text
 
 ### access_token
 - Random string with length of 255
@@ -78,11 +78,11 @@
 
 	- Response
 
-		|Param  |Optional|Type           |Sample                   |Remark|
-		|-------|--------|---------------|-------------------------|------|
-		|email  |no      |[email](#email)|`email":"louis@email.com`|      |
-		|slum_id|?       |int            |`slum_id:14214`          |      |
-		|token  |no      |[token]()      |?                        |[Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)|
+		|Param  |Optional|Type                         |Sample                   |Remark|
+		|-------|--------|-----------------------------|-------------------------|------|
+		|email  |no      |[email](#email)              |`email":"louis@email.com`|      |
+		|slum_id|?       |integer                      |`slum_id:14214`          |      |
+		|token  |no      |[access token](#access_token)|?                        |[Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)|
 
 	- Logic
 		1. Basic-Auth decoder into email and password
@@ -102,7 +102,7 @@
 		|-------------|--------|-------------------------------|---------------------------------|------|
 		|refresh_token|no      |[refresh token](#refresh_token)|                                 |      |
 		|device_id    |no      |[device id](#device_id)        |                                 |      |
-		|token                   |no      |[access token](#access_token)|||
+		|token        |no      |[access token](#access_token)  |                                 |      |
 
 	- Response
 	- Logic
@@ -111,30 +111,30 @@
 - [Sign up] `POST /v1/user/`
 	- Request
 
-		|Param           |Optional|Type         |Sample                           |Remark|
-		|----------------|--------|-------------|---------------------------------|------|
-		|token                   |no      |[access token](#access_token)|||
-		|email           |no      |email        |`"email":"louis@email.com"`      ||
-		|password        |no      |password     |`"password":"asdfwecqpomasl12r2"`||
-		|first_name      |no      |[name](#name)|||
-		|gender          |yes     |text         |||
-		|honorific       |yes     |text         |||
-		|middle_name     |yes     |text         |||
-		|last_name       |yes     |text         |||
-		|phone_country_id|yes     ||||
-		|phone_number    |yes     ||||
-		|birthday        |yes     ||||
-		|create_id       |yes     ||||
+		|Param           |Optional|Type                         |Sample                           |Remark|
+		|----------------|--------|-----------------------------|---------------------------------|------|
+		|token           |no      |[access token](#access_token)|                                 |      |
+		|email           |no      |email                        |`"email":"louis@email.com"`      |      |
+		|password        |no      |password                     |`"password":"asdfwecqpomasl12r2"`|      |
+		|first_name      |no      |[text](#text)                |                                 |      |
+		|gender          |yes     |text                         |                                 |      |
+		|honorific       |yes     |text                         |                                 |      |
+		|middle_name     |yes     |text                         |                                 |      |
+		|last_name       |yes     |text                         |                                 |      |
+		|phone_country_id|yes     |                             |                                 |      |
+		|phone_number    |yes     |                             |                                 |      |
+		|birthday        |yes     |                             |                                 |      |
+		|create_id       |yes     |                             |                                 |      |
 
 - `{TODO copy requests from POST}` [Update user info] `PUT /v1/user/`
 	- Request
 
-		|Param|Optional|Type|Sample|Remark|
-		|---|---|---|---|---|
-		|token                   |no      |[access token](#access_token)|||
-		|email|yes|email|`"email":"louis@email.com"`||
-		|password|yes|password|`"password":"asdfwecqpomasl12r2"`||
-		|name|no|[name](#name)|||
+		|Param   |Optional|Type                         |Sample                           |Remark|
+		|--------|--------|-----------------------------|---------------------------------|------|
+		|token   |no      |[access token](#access_token)|                                 |      |
+		|email   |yes     |email                        |`"email":"louis@email.com"`      |      |
+		|password|yes     |password                     |`"password":"asdfwecqpomasl12r2"`|      |
+		|name    |no      |[text](#text)                |                                 |      |
 
 	- Response
 
@@ -196,9 +196,9 @@
 - [Revoke token] `DELETE /v1/users/token`
 	- Request
 
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
-		|token                   |no      |[access token](#access_token)|||
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
 
 	- Response
 
@@ -210,10 +210,10 @@
 - [Block device] `POST /v1/users/block_device`
 	- Request
 
-		|Param        |Optional|Type                   |Sample|Remark|
-		|-------------|--------|-----------------------|------|------|
-		|device_id    |no      |[device id](#device_id)|||
-		|token        |no      |||current user token|
+		|Param        |Optional|Type                   |Sample|Remark            |
+		|-------------|--------|-----------------------|------|------------------|
+		|device_id    |no      |[device id](#device_id)|      |                  |
+		|token        |no      |                       |      |current user token|
 
 	- Response
 
@@ -283,24 +283,24 @@
 - [Update patient info] `PUT /v1/patients/`
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token        |no      |[access token](#access_token)|||
-		|name         |yes     |[name](#name)       |      |      |
-		|email        |yes     |[email](#email)     |      |      |
-		|phone        |yes     |[phone](#phone)     |      |      |
-		|birthday     |yes     |[birthday](birthday)|      |      |
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|name         |yes     |[text](#text)                |      |      |
+		|email        |yes     |[email](#email)              |      |      |
+		|phone        |yes     |[phone](#phone)              |      |      |
+		|birthday     |yes     |[birthday](birthday)         |      |      |
 
 	- Response
 	- Sample
 - [Add new visit]
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token                   |no      |[access token](#access_token)|||
-		|patient_id   |||||
-		|date         |||||
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|patient_id   |        |                             |      |      |
+		|date         |        |                             |      |      |
 
 	- Response
 	- Sample
@@ -308,44 +308,44 @@
 - [Add new triage record] `POST /v1/patients/triage`
 	- Request
 
-		|Param                   |Optional|Type                         |Sample|Remark|
-		|------------------------|--------|-----------------------------|------|------|
-		|token                   |no      |[access token](#access_token)|||
-		|user_id                 |no      |int|||
-		|time                    |no      |time|||
-		|visit_id                |no      |int|||
-		|start_time              |no      |timestamp|||
-		|end_time                |no      |timestamp|||
-		|distolic                |yes     |integer|||
-		|systolic                |yes     |integer|||
-		|heart_rate              |yes     |integer|||
-		|weight                  |yes     |integer|||
-		|height                  |yes     |integer|||
-		|temperature_celsius     |yes     |integer|||
-		|spo2                    |yes     |integer|||
-		|martial_status          |yes     |integer|||
-		|respiratory_rate        |yes     |integer|||
-		|last_deworming_date     |yes     |date|||
-		|currently_pregnant      |yes     |integer||carrying how many babies (0 .. inf)|
-		|currently_breast_feeding|yes     |boolean|||
-		|amount_of_child         |yes     |integer|||
-		|amount_of_miscarrage    |yes     |integer|||
-		|amount_of_aboration     |yes     |integer|||
-		|last_menstural_period   |yes     |timestamp|||
+		|Param                   |Optional|Type                         |Sample|Remark                             |
+		|------------------------|--------|-----------------------------|------|-----------------------------------|
+		|token                   |no      |[access token](#access_token)|      |                                   |
+		|user_id                 |no      |integer                      |      |                                   |
+		|time                    |no      |time                         |      |                                   |
+		|visit_id                |no      |integer                      |      |                                   |
+		|start_time              |no      |timestamp                    |      |                                   |
+		|end_time                |no      |timestamp                    |      |                                   |
+		|distolic                |yes     |integer                      |      |                                   |
+		|systolic                |yes     |integer                      |      |                                   |
+		|heart_rate              |yes     |integer                      |      |                                   |
+		|weight                  |yes     |integer                      |      |                                   |
+		|height                  |yes     |integer                      |      |                                   |
+		|temperature_celsius     |yes     |integer                      |      |                                   |
+		|spo2                    |yes     |integer                      |      |                                   |
+		|martial_status          |yes     |integer                      |      |                                   |
+		|respiratory_rate        |yes     |integer                      |      |                                   |
+		|last_deworming_date     |yes     |date                         |      |                                   |
+		|currently_pregnant      |yes     |integer                      |      |carrying how many babies (0 .. inf)|
+		|currently_breast_feeding|yes     |boolean                      |      |                                   |
+		|amount_of_child         |yes     |integer                      |      |                                   |
+		|amount_of_miscarrage    |yes     |integer                      |      |                                   |
+		|amount_of_aboration     |yes     |integer                      |      |                                   |
+		|last_menstural_period   |yes     |timestamp                    |      |                                   |
 
 	- Response
 	- Sample
 - [Add new consultation record]
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token                   |no      |[access token](#access_token)|||
-		|user_id      |no      ||||
-		|time         |no      ||||
-		|visit_id     |no      ||||
-		|start_time   |no      ||||
-		|end_time     |no      ||||
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|user_id      |no      |                             |      |      |
+		|time         |no      |                             |      |      |
+		|visit_id     |no      |                             |      |      |
+		|start_time   |no      |                             |      |      |
+		|end_time     |no      |                             |      |      |
 
 
 	- Response
@@ -353,14 +353,14 @@
 - [Add new pharmacy record]
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token        |no      |[access token](#access_token)|||
-		|user_id      |no||||
-		|time         |no||||
-		|visit_id     |no||||
-		|start_time   |no||||
-		|end_time     |no||||
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|user_id      |no      |                             |      |      |
+		|time         |no      |                             |      |      |
+		|visit_id     |no      |                             |      |      |
+		|start_time   |no      |                             |      |      |
+		|end_time     |no      |                             |      |      |
 
 	- Response
 	- Sample
@@ -372,17 +372,17 @@
 - [Get list of inventory items] `GET /v1/inventory/`
 	- Request
 
-		|Param        |Optional|Type                         |Sample|Remark|
-		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
-		|limit|||||
-		|offset|||||
-		|any_receipt_id|||||
-		|name|||||
-		|any_expiry_date|||||
-		|any_batch_number|||||
-		|treatment_id|||||
-		|sort_by|||||
+		|Param           |Optional|Type                         |Sample|Remark|
+		|----------------|--------|-----------------------------|------|------|
+		|token           |no      |[access token](#access_token)|      |      |
+		|limit           |        |                             |      |      |
+		|offset          |        |                             |      |      |
+		|any_receipt_id  |        |                             |      |      |
+		|name            |        |                             |      |      |
+		|any_expiry_date |        |                             |      |      |
+		|any_batch_number|        |                             |      |      |
+		|treatment_id    |        |                             |      |      |
+		|sort_by         |        |                             |      |      |
 
 	- Response
 	- Sample
@@ -393,16 +393,14 @@
 
 - [Add an inventory update] `POST /v1/inventory/`
 	- Request
-		
+
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token|no||||
-		|remark|yes||||
-		|user_id|||||
-		|new_value|||||
-		||||||
-		||||||
-		
+		|token        |no      |                             |      |      |
+		|remark       |yes     |                             |      |      |
+		|user_id      |        |                             |      |      |
+		|new_value    |        |                             |      |      |
+
 	- Response
 	- Sample
 
@@ -422,15 +420,15 @@
 
 - [Get list of diagnosis] `GET /v1/diagnosis/`
 	- Request
-		
+
 		|Param            |Optional|Type                         |Sample|Remark|
 		|-----------------|--------|-----------------------------|------|------|
-		|token            |no      |[access token](#access_token)|||
-		|chief_complain_id|yes     |integer                      ||
-		|treatment_id     |yes     |integer                      |||
-		|name             |yes     |text                         |||
-		|sort_by|||||
- 
+		|token            |no      |[access token](#access_token)|      |      |
+		|chief_complain_id|yes     |integer                      |      |      |
+		|treatment_id     |yes     |integer                      |      |      |
+		|name             |yes     |text                         |      |      |
+		|sort_by          |yes     |                             |      |      |
+
  - [Get a diagnosis] `GET /v1/diagnosis/:id`
 
 ---
@@ -439,34 +437,35 @@
 
 - [Get list of chief complains] `GET /v1/chief_complain/`
 	- Request
-		
+
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|token|||||
-		|diagnosis_id||||
-		|name|||||
-		|sort_by|||||
-		
+		|token        |        |                    |      |      |
+		|diagnosis_id |        |                    |      |      |
+		|name         |        |                    |      |      |
+		|sort_by      |        |                    |      |      |
+
 ---
 
 ### `treatment.js`
 
 - [Get list of treatments] `GET /v1/treatment/`
 	- Request
-		
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token|||||
-		|diagnosis_id||||
-		|name|||||
-		|form|||||
-		|frequency|||||
-		|dosage|||||
-		|concentration|||||
-		|sort_by|||||
-		
-- [Get a treatment] `GET /v1/treatment/:id`	- Request	
-	
+
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|diagnosis_id |yes     |text                         |      |      |
+		|name         |yes     |text                         |      |      |
+		|form         |yes     |[form](#form)                |      |      |
+		|frequency    |yes     |integer                      |      |      |
+		|frequency_per|yes     |integer                      |      |      |
+		|dosage       |yes     |integer                      |      |      |
+		|concentration|yes     |integer                      |      |      |
+		|sort_by      |yes     |[Sort-by text](#sort_by_text)|      |      |
+
+- [Get a treatment] `GET /v1/treatment/:id`	- Request
+
 ---
 
 ### `location.js`
@@ -474,47 +473,50 @@
 - [Get list of slums] `GET /v1/location/slum/`
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token|yes|access token||if no token, only returns list of slum names|
-		|name|||||
-		|english_name|||||
-		|native_name|||||
-		|location_near|yes|geo||Override `sort_by`|
-		|country_id|||||
-		|sort_by|||||
+		|Param        |Optional|Type                         |Sample|Remark                                      |
+		|-------------|--------|-----------------------------|------|--------------------------------------------|
+		|token        |no      |access token                 |      |if no token, only returns list of slum names|
+		|name         |yes     |text                         |      |search in both english and native name      |
+		|english_name |yes     |text                         |      |                                            |
+		|native_name  |yes     |text                         |      |                                            |
+		|location_near|yes     |geo                          |      |Override `sort_by`                          |
+		|country_id   |yes     |text                         |      |                                            |
+		|sort_by      |yes     |[Sort-by text](#sort_by_text)|      |                                            |
+
+	- Response
+		- Default sort by `slum_id`
 
 - [Get a slum] `GET /v1/location/slum/:id`
 	- Request
 
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|token|no|access token|||
+		|token        |no      |access token        |      |      |
 
 - [Get list of countries] `GET /v1/location/country/`
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token|no||||
-		|english_name|||||
-		|native_name|||||
-		|name|||||
-		|phone_country_code|||||
-		|phont_number_format|||||
-		|sort_by|||||
+		|Param              |Optional|Type                |Sample|Remark|
+		|-------------------|--------|--------------------|------|------|
+		|token              |no      |                    |      |      |
+		|english_name       |yes     |                    |      |      |
+		|native_name        |yes     |                    |      |      |
+		|name               |yes     |                    |      |      |
+		|phone_country_code |yes     |                    |      |      |
+		|phont_number_format|yes     |                    |      |      |
+		|sort_by            |yes     |                    |      |      |
 
 - [Get a countru] `GET /v1/location/country/:id`
 	- Request
 
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|token|no|access token|||
-	
+		|token        |no      |access token        |      |      |
+
 ---
 
 ### `statistic.js`
-	
+
 ---
 
 ### `static.js`

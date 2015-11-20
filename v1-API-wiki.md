@@ -53,6 +53,7 @@
 
 ### access_token
 - Random string with length of 255
+- [Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)
 
 ### refresh_token
 - Random string with length of 255
@@ -82,7 +83,7 @@
 		|-------|--------|-----------------------------|-------------------------|------|
 		|email  |no      |[email](#email)              |`email":"louis@email.com`|      |
 		|slum_id|?       |integer                      |`slum_id:14214`          |      |
-		|token  |no      |[access token](#access_token)|?                        |[Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)|
+		|token  |no      |[access token](#access_token)|?                        |      |
 
 	- Logic
 		1. Basic-Auth decoder into email and password
@@ -163,9 +164,9 @@
 - [Forget password] `GET /v1/users/forget_password`
 	- Request
 
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
-		|token                   |no      |[access token](#access_token)|||
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
 
 	- Response
 
@@ -178,10 +179,10 @@
 - [Logout] `DELETE /v1/users/logout`
 	- Request
 
-		|Param        |Optional|Type                   |Sample|Remark|
-		|-------------|--------|-----------------------|------|------|
-		|token        |no      |access token           |      |      |
-		|device_id    |no      |[device id](#device_id)|      |      |
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|device_id    |no      |[device id](#device_id)      |      |      |
 
 	- Response
 
@@ -381,7 +382,7 @@
 		|name            |        |                             |      |      |
 		|any_expiry_date |        |                             |      |      |
 		|any_batch_number|        |                             |      |      |
-		|treatment_id    |        |                             |      |      |
+		|medication_id    |        |                             |      |      |
 		|sort_by         |        |                             |      |      |
 
 	- Response
@@ -406,6 +407,16 @@
 
 - [Create new inventory item] `PUT /v1/inventory/`
 	- Request
+
+	|Param        |Optional|Type                         |Sample|Remark|
+	|-------------|--------|-----------------------------|------|------|
+	|name|||||
+	|batch_number|||||
+	|barcode_number|||||
+	||||||
+	||||||
+	||||||
+
 	- Response
 	- Sample
 
@@ -425,7 +436,7 @@
 		|-----------------|--------|-----------------------------|------|------|
 		|token            |no      |[access token](#access_token)|      |      |
 		|chief_complain_id|yes     |integer                      |      |      |
-		|treatment_id     |yes     |integer                      |      |      |
+		|medication_id     |yes     |integer                      |      |      |
 		|name             |yes     |text                         |      |      |
 		|sort_by          |yes     |                             |      |      |
 
@@ -447,9 +458,9 @@
 
 ---
 
-### `treatment.js`
+### `medication.js`
 
-- [Get list of treatments] `GET /v1/treatment/`
+- [Get list of medications] `GET /v1/medication/`
 	- Request
 
 		|Param        |Optional|Type                         |Sample|Remark|
@@ -458,13 +469,11 @@
 		|diagnosis_id |yes     |text                         |      |      |
 		|name         |yes     |text                         |      |      |
 		|form         |yes     |[form](#form)                |      |      |
-		|frequency    |yes     |integer                      |      |      |
-		|frequency_per|yes     |integer                      |      |      |
 		|dosage       |yes     |integer                      |      |      |
 		|concentration|yes     |integer                      |      |      |
 		|sort_by      |yes     |[Sort-by text](#sort_by_text)|      |      |
 
-- [Get a treatment] `GET /v1/treatment/:id`	- Request
+- [Get a medication] `GET /v1/medication/:id`	- Request
 
 ---
 
@@ -475,7 +484,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark                                      |
 		|-------------|--------|-----------------------------|------|--------------------------------------------|
-		|token        |no      |access token                 |      |if no token, only returns list of slum names|
+		|token        |no      |[access token](#access_token)|      |if no token, only returns list of slum names|
 		|name         |yes     |text                         |      |search in both english and native name      |
 		|english_name |yes     |text                         |      |                                            |
 		|native_name  |yes     |text                         |      |                                            |
@@ -489,29 +498,29 @@
 - [Get a slum] `GET /v1/location/slum/:id`
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token        |no      |access token        |      |      |
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
 
 - [Get list of countries] `GET /v1/location/country/`
 	- Request
 
-		|Param              |Optional|Type                |Sample|Remark|
-		|-------------------|--------|--------------------|------|------|
-		|token              |no      |                    |      |      |
-		|english_name       |yes     |                    |      |      |
-		|native_name        |yes     |                    |      |      |
-		|name               |yes     |                    |      |      |
-		|phone_country_code |yes     |                    |      |      |
-		|phont_number_format|yes     |                    |      |      |
-		|sort_by            |yes     |                    |      |      |
+		|Param              |Optional|Type                         |Sample|Remark|
+		|-------------------|--------|-----------------------------|------|------|
+		|token              |no      |[access token](#access_token)|      |      |
+		|english_name       |yes     |                             |      |      |
+		|native_name        |yes     |                             |      |      |
+		|name               |yes     |                             |      |      |
+		|phone_country_code |yes     |                             |      |      |
+		|phont_number_format|yes     |                             |      |      |
+		|sort_by            |yes     |                             |      |      |
 
-- [Get a countru] `GET /v1/location/country/:id`
+- [Get a country] `GET /v1/location/country/:id`
 	- Request
 
-		|Param        |Optional|Type                |Sample|Remark|
-		|-------------|--------|--------------------|------|------|
-		|token        |no      |access token        |      |      |
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
 
 ---
 

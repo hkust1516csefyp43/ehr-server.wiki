@@ -2,11 +2,11 @@
 
 ## How to access it
 
-| Environment    | HTTP  | Host                  | Port | Example                               | Remark                    |
-|----------------|-------|-----------------------|------|---------------------------------------|---------------------------|
-| Remote@Heroku  | https | ehr-api.herokuapp.com | 443  | [Link](https://ehr-api.herokuapp.com) |                           |
-| Local@WebStorm | http  | localhost             | 3000 | [Link](http://localhost:3000)         |                           |
-| Raspberry Pi   | http  | TBC                   | TBC  |                                       | It will be a static value |
+|Environment   |HTTP |Host                 |Port|Example                              |Remark|
+|--------------|-----|---------------------|----|-------------------------------------|------|
+|Remote@Heroku |https|ehr-api.herokuapp.com|443 |[Link](https://ehr-api.herokuapp.com)|      |
+|Local@WebStorm|http |localhost            |3000|[Link](http://localhost:3000)        |      |
+|Raspberry Pi  |http |TBC                  |TBC |                                     |      |
 
 ## How to test API
 
@@ -59,11 +59,11 @@
 - Random string with length of 255
 
 ### station_integer
-| station      | id  |
-|--------------|-----|
-| Triage       | `1` |
-| Consultation | `2` |
-| Pharmacy     | `3` |
+| station     |id |
+|-------------|---|
+| Triage      |`1`|
+| Consultation|`2`|
+| Pharmacy    |`3`|
 
 ## Detail
 ### `user.js`
@@ -170,9 +170,6 @@
 
 	- Response
 
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
-
 	- Sample
 
 
@@ -185,15 +182,16 @@
 		|device_id    |no      |[device id](#device_id)      |      |      |
 
 	- Response
-
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
-
 	- Sample
 
 - [Get list of tokens] `GET /v1/users/token`
 	- Request
-
+		
+		|Param        |Optional|Type                         |Sample|Remark|
+		|-------------|--------|-----------------------------|------|------|
+		|token        |no      |[access token](#access_token)|      |      |
+		|user_id      |yes     |                             |      |      |
+		
 - [Revoke token] `DELETE /v1/users/token`
 	- Request
 
@@ -436,7 +434,7 @@
 		|-----------------|--------|-----------------------------|------|------|
 		|token            |no      |[access token](#access_token)|      |      |
 		|chief_complain_id|yes     |integer                      |      |      |
-		|medication_id     |yes     |integer                      |      |      |
+		|medication_id    |yes     |integer                      |      |      |
 		|name             |yes     |text                         |      |      |
 		|sort_by          |yes     |                             |      |      |
 
@@ -456,6 +454,11 @@
 		|name         |        |                    |      |      |
 		|sort_by      |        |                    |      |      |
 
+- [Get a chief complain by id] `GET /v1/chief_complain/:id`
+- [Update a chief complain by id] `PUT /v1/chief_complain/:id`
+- [Add a chief complain] `POST /v1/chief_complain/`
+- [Delete a chief complain by id] `DELETE /v1/chief_complain/`
+
 ---
 
 ### `medication.js`
@@ -472,9 +475,14 @@
 		|dosage       |yes     |integer                      |      |      |
 		|concentration|yes     |integer                      |      |      |
 		|sort_by      |yes     |[Sort-by text](#sort_by_text)|      |      |
+		|offset       |yes     |                             |      |      |
+		|limit        |yes     |                             |      |      |
+		
 
 - [Get a medication] `GET /v1/medication/:id`	- Request
-
+- [Update a medication by id]
+- [Add a medication]
+- [Delete a medication]
 ---
 
 ### `location.js`
@@ -501,6 +509,10 @@
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
 		|token        |no      |[access token](#access_token)|      |      |
+
+- [Add a slum] `POST /v1/location/slum/`
+- [Update a slum by id] `PUT /v1/location/slum/:id`
+- [Delete a slum by id] `DELETE /v1/location/slum/:id`
 
 - [Get list of countries] `GET /v1/location/country/`
 	- Request

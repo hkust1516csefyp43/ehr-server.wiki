@@ -69,10 +69,13 @@
 |Status code|Meaning                                                  |
 |-----------|---------------------------------------------------------|
 |`200`      |Successful                                               |
-|`400`      |Somthing's wrong                                         |
-|`401`      |You have not provide token to me                         |
+|`201`      |Something create (account, visit, patient, etc)          |
+|`400`      |Somthing's wrong (Usually bugs)                          |
 |`403`      |You have no permission (permission = false in role table)|
 |`409`      |Some kind of conflict                                    |
+|`497`      |Token does not exist                                     |
+|`498`      |Token expired                                            |
+|`499`      |You have not provide token to me                         |
 
 ## Detail
 ### `user.js`

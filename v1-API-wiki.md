@@ -65,6 +65,15 @@
 | Consultation|`2`|
 | Pharmacy    |`3`|
 
+## Status code
+|Status code|Meaning                                                  |
+|-----------|---------------------------------------------------------|
+|`200`      |Successful                                               |
+|`400`      |Somthing's wrong                                         |
+|`401`      |You have not provide token to me                         |
+|`403`      |You have no permission (permission = false in role table)|
+|`409`      |Some kind of conflict                                    |
+
 ## Detail
 ### `user.js`
 
@@ -483,6 +492,7 @@
 - [Update a medication by id]
 - [Add a medication]
 - [Delete a medication]
+
 ---
 
 ### `location.js`

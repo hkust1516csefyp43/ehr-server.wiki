@@ -239,13 +239,35 @@
 		|Param        |Optional|Type          |Sample|Remark|
 		|-------------|--------|--------------|------|------|
 
-	- Response
+	- Sample response
 
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
+- [Get list of roles] `GET /v1/users/role/`
 
-	- Sample
+	- Request
 
+		| Param               | Optional | Type         | Sample | Remark |
+		|---------------------|----------|--------------|--------|--------|
+		| token               | no       | access token |        |        |
+		| name                | yes      | text         |        |        |
+		| read_patient_record | yes      | boolean      |        |        |
+		| add_to_inventory    | yes      | boolean      |        |        |
+		| add_slum            | yes      | boolean      |        |        |
+		| add_comment         | yes      | boolean      |        |        |
+		| revoke_any_token    | yes      | boolean      |        |        |
+		| read_inventory      | yes      | boolean      |        |        |
+		| reset_any_password  | yes      | boolean      |        |        |
+		| add_patient         | yes      | boolean      |        |        |
+		| delete_patient      | yes      | boolean      |        |        |
+		| add_visit           | yes      | boolean      |        |        |
+		| add_triage          | yes      | boolean      |        |        |
+		| add_consultation    | yes      | boolean      |        |        |
+		| add_pharmacy        | yes      | boolean      |        |        |
+		| add_medication      | yes      | boolean      |        |        |
+		| delete_medication   | yes      | boolean      |        |        |
+
+- [Get a role by id] `GET /v1/users/role/:id`
+- [Update a role by id] `PUT /v1/users/role/:id`
+- [Add a new role] `POST /v1/users/role/`
 
 ---
 

@@ -273,16 +273,66 @@
 		|email           |yes     |[email](#email)                    |`email=louis@mail.com`|                    |
 		|related_to_id   |yes     |integer                            |`related_to_id=1`     |                    |
 		|phone_country_id|yes     |integer                            |`phone_country_id=1`  |                    |
-		|country_id      |yes     |integer                            |`country_id=1`        |                    |
+		|phone_number      |yes     |text                            |`phone_number=1`        |                    |
 		|limit           |yes     |integer                            |`limit=30`            |default value is 500|
 		|offset          |yes     |integer                            |`offset=30`           |default value is 0  |
 		|sort_by|||||
 
 	- Sample response
 
-		```
+		```json
 		[
-			{}
+		  {
+		    "patient_id": "1",
+		    "honorific": null,
+		    "first_name": "Adam",
+		    "middle_name": null,
+		    "last_name": "Levine",
+		    "phone_country_id": "855",
+		    "phone_number": "1234567890",
+		    "address": "asfasdfadsfasdasdf",
+		    "date_of_birth": null,
+		    "gender": "male",
+		    "photo": null,
+		    "slum_id": "1",
+		    "blood_type": null,
+		    "create_timestamp": "2015-11-23T16:04:12.704Z",
+		    "last_seen": "2015-11-23T16:04:12.704Z"
+		  },
+		  {
+		    "patient_id": "2",
+		    "honorific": null,
+		    "first_name": "Madam",
+		    "middle_name": null,
+		    "last_name": "Levine",
+		    "phone_country_id": "855",
+		    "phone_number": "987654321",
+		    "address": "asfasdfadsfasdasdf",
+		    "date_of_birth": null,
+		    "gender": "female",
+		    "photo": null,
+		    "slum_id": "1",
+		    "blood_type": null,
+		    "create_timestamp": "2015-11-23T16:04:53.725Z",
+		    "last_seen": "2015-11-23T16:04:53.725Z"
+		  },
+		  {
+		    "patient_id": "3",
+		    "honorific": null,
+		    "first_name": "Random",
+		    "middle_name": null,
+		    "last_name": "Levine",
+		    "phone_country_id": "855",
+		    "phone_number": "7301849635",
+		    "address": "asfasdfadsfasdasdf",
+		    "date_of_birth": null,
+		    "gender": "agender",
+		    "photo": null,
+		    "slum_id": "1",
+		    "blood_type": null,
+		    "create_timestamp": "2015-11-23T16:06:46.026Z",
+		    "last_seen": "2015-11-23T16:06:46.026Z"
+		  }
 		]
 		```
 
@@ -465,6 +515,24 @@
 		|diagnosis_id |        |                    |      |      |
 		|name         |        |                    |      |      |
 		|sort_by      |        |                    |      |      |
+	- Sample response
+
+	```json
+	[
+	  {
+	    "chief_complain_id": "1",
+	    "name": "testing"
+	  },
+	  {
+	    "chief_complain_id": "2",
+	    "name": "testing2"
+	  },
+	  {
+	    "chief_complain_id": "3",
+	    "name": "testing3"
+	  }
+	]
+	```
 
 - [Get a chief complain by id] `GET /v1/chief_complain/:id`
 - [Update a chief complain by id] `PUT /v1/chief_complain/:id`

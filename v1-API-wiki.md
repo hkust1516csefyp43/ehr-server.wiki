@@ -517,21 +517,21 @@
 		|sort_by      |        |                    |      |      |
 	- Sample response
 
-	```json
-	[
-	  {
-	    "chief_complain_id": "1",
-	    "name": "testing"
-	  },
-	  {
-	    "chief_complain_id": "2",
-	    "name": "testing2"
-	  },
-	  {
-	    "chief_complain_id": "3",
-	    "name": "testing3"
-	  }
-	]
+		```json
+		[
+		  {
+		    "chief_complain_id": "1",
+		    "name": "testing"
+		  },
+		  {
+		    "chief_complain_id": "2",
+		    "name": "testing2"
+		  },
+		  {
+		    "chief_complain_id": "3",
+		    "name": "testing3"
+		  }
+		]
 	```
 
 - [Get a chief complain by id] `GET /v1/chief_complain/:id`
@@ -642,3 +642,16 @@
 			- front end DON'T need to update that table
 	- Sample
 		- `https://ehr-testing.heroku.com/v1/static/update?table_id=1&last_update=1445403911769`
+
+- [System status] `GET /static/status/`
+	- Request
+		- no params
+	- Sample response
+		
+		```json
+			{
+				"ms_since_start":132581,
+				"port":11584,
+				"query_count":0
+			}
+		```

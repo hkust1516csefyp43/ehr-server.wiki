@@ -2,11 +2,11 @@
 
 ## How to access it
 
-|Environment   |HTTP |Host                 |Port|Example                              |Remark|
-|--------------|-----|---------------------|----|-------------------------------------|------|
-|Remote@Heroku |https|ehr-api.herokuapp.com|443 |[Link](https://ehr-api.herokuapp.com)|      |
-|Local@WebStorm|http |localhost            |3000|[Link](http://localhost:3000)        |      |
-|Raspberry Pi  |http |TBC                  |TBC |                                     |      |
+| Environment                                    | HTTP  | Host                  | Port | Remark |
+|------------------------------------------------|-------|-----------------------|------|--------|
+| [Remote@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com | 443  |        |
+| [Local@WebStorm](http://localhost:3000)        | http  | localhost             | 3000 |        |
+| Raspberry Pi                                   | http  | TBC                   | TBC  |        |
 
 ## How to test API
 
@@ -77,6 +77,104 @@
 |`498`      |Token expired                                            |
 |`499`      |You have not provide token to me                         |
 
+## Permissions
+### Rules on creating new permission
+- nouns should be singular
+- If the action are listed in the following table, it must start with their corresponding prefix
+
+	| Action               | Prefix | Example       |
+	|----------------------|--------|---------------|
+	| add/create/insert    |`add`   |`add_patient`  |
+	| delete/remove/revoke |`delete`|`delete_token` |
+	| read/get/see/check   |`get`   |`get_inventory`|
+	| modify/update/edit   |`edit`  |`edit_any_user`|
+
+### List of permissions
+
+- `get_patient`
+- `add_patient`
+- `edit_patient`
+- `delete_patient`
+
+- `add_inventory`
+- `get_inventory`
+- `edit_inventory`
+- `delete_inventory`
+
+- `add_inventory_update`
+- `get_inventory_update`
+- `edit_inventory_update`
+- `delete_inventory_update`
+
+- `add_comment`
+- `delete_comment`
+- `edit_comment`
+- `get_comment`
+
+- `add_visit`
+- `get_visit`
+- `edit_visit`
+- `delete_visit`
+
+- `add_triage`
+- `get_triage`
+- `edit_triage`
+- `delete_triage`
+
+- `add_consultation`
+- `get_consultation`
+- `edit_consultation`
+- `delete_consultation`
+
+- `add_pharmacy`
+- `get_pharmacy`
+- `edit_pharmacy`
+- `delete_pharmacy`
+
+- `add_slum`
+- `delete_slum`
+- `edit_slum`
+
+- `add_medication`
+- `edit_medication`
+- `get_medication`
+- `delete_medication`
+
+- `add_country`
+- `edit_country`
+- `delete_country`
+
+- `get_token`
+- `delete_token`
+
+- `add_user`
+
+- `edit_any_user`
+- `delete_any_user`
+
+- `add_relationship`
+- `get_relationship`
+- `edit_relationship`
+- `delete_relationship`
+
+- `add_role`
+- `edit_role`
+- `delete_role`
+
+- `add_photo`
+- `get_photo`
+- `delete_photo`
+
+- `add_diagnosis`
+- `get_diagnosis`
+- `edit_diagnosis`
+- `delete_diagnosis`
+
+- `add_receipt`
+- `get_receipt`
+- `edit_receipt`
+- `delete_receipt`
+
 ## Detail
 ### `user.js`
 
@@ -124,27 +222,27 @@
 - [Sign up] `POST /v1/user/`
 	- Request
 
-		|Param           |Optional|Type                         |Sample                           |Remark|
-		|----------------|--------|-----------------------------|---------------------------------|------|
-		|token           |no      |[access token](#access_token)|                                 |      |
-		|email           |no      |email                        |`"email":"louis@email.com"`      |      |
-		|password        |no      |password                     |`"password":"asdfwecqpomasl12r2"`|      |
-		|first_name      |no      |[text](#text)                |                                 |      |
-		|gender          |yes     |text                         |                                 |      |
-		|honorific       |yes     |text                         |                                 |      |
-		|middle_name     |yes     |text                         |                                 |      |
-		|last_name       |yes     |text                         |                                 |      |
-		|phone_country_id|yes     |                             |                                 |      |
-		|phone_number    |yes     |                             |                                 |      |
-		|birthday        |yes     |                             |                                 |      |
-		|create_id       |yes     |                             |                                 |      |
+		| Param            | Optional | Type                          | Sample | Remark                    |
+		|------------------|----------|-------------------------------|--------|---------------------------|
+		| token            | no       | [access token](#access_token) |        | Permission:`add_user` |
+		| email            | no       | email                         |        |                           |
+		| password         | no       | password                      |        |                           |
+		| first_name       | no       | [text](#text)                 |        |                           |
+		| gender           | yes      | text                          |        |                           |
+		| honorific        | yes      | text                          |        |                           |
+		| middle_name      | yes      | text                          |        |                           |
+		| last_name        | yes      | text                          |        |                           |
+		| phone_country_id | yes      |                               |        |                           |
+		| phone_number     | yes      |                               |        |                           |
+		| birthday         | yes      |                               |        |                           |
+		| create_id        | yes      |                               |        |                           |
 
 - `{TODO copy requests from POST}` [Update user info] `PUT /v1/user/`
 	- Request
 
 		|Param   |Optional|Type                         |Sample                           |Remark|
 		|--------|--------|-----------------------------|---------------------------------|------|
-		|token   |no      |[access token](#access_token)|                                 |      |
+		|token   |no      |[access token](#access_token)|                                 |Permission: ``|
 		|email   |yes     |email                        |`"email":"louis@email.com"`      |      |
 		|password|yes     |password                     |`"password":"asdfwecqpomasl12r2"`|      |
 		|name    |no      |[text](#text)                |                                 |      |
@@ -201,7 +299,7 @@
 		
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: `get_token`|
 		|user_id      |yes     |                             |      |      |
 		
 - [Revoke token] `DELETE /v1/users/token`
@@ -210,11 +308,6 @@
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
 		|token        |no      |[access token](#access_token)|      |      |
-
-	- Response
-
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
 
 	- Sample
 
@@ -225,11 +318,6 @@
 		|-------------|--------|-----------------------|------|------------------|
 		|device_id    |no      |[device id](#device_id)|      |                  |
 		|token        |no      |                       |      |current user token|
-
-	- Response
-
-		|Param        |Optional|Type          |Sample|Remark|
-		|-------------|--------|--------------|------|------|
 
 	- Sample
 
@@ -247,7 +335,7 @@
 
 		| Param               | Optional | Type         | Sample | Remark |
 		|---------------------|----------|--------------|--------|--------|
-		| token               | no       | access token |        |        |
+		| token               | no       | access token |        |Permission: none|
 		| name                | yes      | text         |        |        |
 		| read_patient_record | yes      | boolean      |        |        |
 		| add_to_inventory    | yes      | boolean      |        |        |
@@ -281,24 +369,24 @@
 - [Get list of patients] `GET /v1/patients/`
 	- Request
 
-		|Param           |Optional|Type                               |Sample                |Remark              |
-		|----------------|--------|-----------------------------------|----------------------|--------------------|
-		|token           |no      |[access token](#access_token)      |`token=?`             |                    |
-		|next_station    |yes     |[station integer](#station_integer)|`next_station=1`      |                    |
-		|age             |yes     |integer                            |`age=18`              |                    |
-		|age_ot          |yes     |integer                            |`age_ot=18`           |ot = older then     |
-		|age_yt          |yes     |integer                            |`age_yt=18`           |yt = younger then   |
-		|slum_id         |yes     |integer                            |`slum_id=2`           |                    |
-		|gender          |yes     |text                               |`gender=male`         |                    |
-		|blood_type      |yes     |text                               |`blood_type=o`        |                    |
-		|country_id      |yes     |integer                            |`country_id=1`        |                    |
-		|email           |yes     |[email](#email)                    |`email=louis@mail.com`|                    |
-		|related_to_id   |yes     |integer                            |`related_to_id=1`     |                    |
-		|phone_country_id|yes     |integer                            |`phone_country_id=1`  |                    |
-		|phone_number      |yes     |text                            |`phone_number=1`        |                    |
-		|limit           |yes     |integer                            |`limit=30`            |default value is 500|
-		|offset          |yes     |integer                            |`offset=30`           |default value is 0  |
-		|sort_by|||||
+		| Param            | Optional | Type                                | Sample                 | Remark                    |
+		|------------------|----------|-------------------------------------|------------------------|---------------------------|
+		| token            | no       | [access token](#access_token)       | `token=?`              | Permission: `get_patient` |
+		| next_station     | yes      | [station integer](#station_integer) | `next_station=1`       |                           |
+		| age              | yes      | integer                             | `age=18`               |                           |
+		| age_ot           | yes      | integer                             | `age_ot=18`            | ot = older then           |
+		| age_yt           | yes      | integer                             | `age_yt=18`            | yt = younger then         |
+		| slum_id          | yes      | integer                             | `slum_id=2`            |                           |
+		| gender           | yes      | text                                | `gender=male`          |                           |
+		| blood_type       | yes      | text                                | `blood_type=o`         |                           |
+		| country_id       | yes      | integer                             | `country_id=1`         |                           |
+		| email            | yes      | [email](#email)                     | `email=louis@mail.com` |                           |
+		| related_to_id    | yes      | integer                             | `related_to_id=1`      |                           |
+		| phone_country_id | yes      | integer                             | `phone_country_id=1`   |                           |
+		| phone_number     | yes      | text                                | `phone_number=1`       |                           |
+		| limit            | yes      | integer                             | `limit=30`             | default value is 500      |
+		| offset           | yes      | integer                             | `offset=30`            | default value is 0        |
+		| sort_by          |          |                                     |                        |                           |
 
 	- Sample response
 
@@ -368,7 +456,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: `edit_patient`|
 		|name         |yes     |[text](#text)                |      |      |
 		|email        |yes     |[email](#email)              |      |      |
 		|phone        |yes     |[phone](#phone)              |      |      |
@@ -381,7 +469,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: `add_visit`|
 		|patient_id   |        |                             |      |      |
 		|date         |        |                             |      |      |
 
@@ -393,7 +481,7 @@
 
 		|Param                   |Optional|Type                         |Sample|Remark                             |
 		|------------------------|--------|-----------------------------|------|-----------------------------------|
-		|token                   |no      |[access token](#access_token)|      |                                   |
+		|token                   |no      |[access token](#access_token)|      |Permission: `add_triage`|
 		|user_id                 |no      |integer                      |      |                                   |
 		|time                    |no      |time                         |      |                                   |
 		|visit_id                |no      |integer                      |      |                                   |
@@ -423,7 +511,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: `add_consultation`|
 		|user_id      |no      |                             |      |      |
 		|time         |no      |                             |      |      |
 		|visit_id     |no      |                             |      |      |
@@ -438,7 +526,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: `add_pharmacy`|
 		|user_id      |no      |                             |      |      |
 		|time         |no      |                             |      |      |
 		|visit_id     |no      |                             |      |      |
@@ -457,14 +545,14 @@
 
 		|Param           |Optional|Type                         |Sample|Remark|
 		|----------------|--------|-----------------------------|------|------|
-		|token           |no      |[access token](#access_token)|      |      |
+		|token           |no      |[access token](#access_token)|      |Permission: `get_inventory`|
 		|limit           |        |                             |      |      |
 		|offset          |        |                             |      |      |
 		|any_receipt_id  |        |                             |      |      |
 		|name            |        |                             |      |      |
 		|any_expiry_date |        |                             |      |      |
 		|any_batch_number|        |                             |      |      |
-		|medication_id    |        |                             |      |      |
+		|medication_id   |        |                             |      |      |
 		|sort_by         |        |                             |      |      |
 
 	- Response
@@ -479,7 +567,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |                             |      |      |
+		|token        |no      |                             |      |Permission: `add_inventory`|
 		|remark       |yes     |                             |      |      |
 		|user_id      |        |                             |      |      |
 		|new_value    |        |                             |      |      |
@@ -490,14 +578,15 @@
 - [Create new inventory item] `PUT /v1/inventory/`
 	- Request
 
-	|Param        |Optional|Type                         |Sample|Remark|
-	|-------------|--------|-----------------------------|------|------|
-	|name|||||
-	|batch_number|||||
-	|barcode_number|||||
-	||||||
-	||||||
-	||||||
+		| Param          | Optional | Type         | Sample | Remark         |
+		|----------------|----------|--------------|--------|----------------|
+		| token          | no       | access token |        | Permission: `modify_` |
+		| name           |          |              |        |                |
+		| batch_number   |          |              |        |                |
+		| barcode_number |          |              |        |                |
+		|                |          |              |        |                |
+		|                |          |              |        |                |
+		|                |          |              |        |                |
 
 	- Response
 	- Sample
@@ -516,7 +605,7 @@
 
 		|Param            |Optional|Type                         |Sample|Remark|
 		|-----------------|--------|-----------------------------|------|------|
-		|token            |no      |[access token](#access_token)|      |      |
+		|token            |no      |[access token](#access_token)|      |Permission: ``|
 		|chief_complain_id|yes     |integer                      |      |      |
 		|medication_id    |yes     |integer                      |      |      |
 		|name             |yes     |text                         |      |      |
@@ -533,7 +622,7 @@
 
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|token        |        |                    |      |      |
+		|token        |        |                    |      |Permission: ``|
 		|diagnosis_id |        |                    |      |      |
 		|name         |        |                    |      |      |
 		|sort_by      |        |                    |      |      |
@@ -570,7 +659,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: ``|
 		|diagnosis_id |yes     |text                         |      |      |
 		|name         |yes     |text                         |      |      |
 		|form         |yes     |[form](#form)                |      |      |
@@ -595,7 +684,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark                                      |
 		|-------------|--------|-----------------------------|------|--------------------------------------------|
-		|token        |no      |[access token](#access_token)|      |if no token, only returns list of slum names|
+		|token        |no      |[access token](#access_token)|      |if no token, only returns list of slum names <br> Permission: ``|
 		|name         |yes     |text                         |      |search in both english and native name      |
 		|english_name |yes     |text                         |      |                                            |
 		|native_name  |yes     |text                         |      |                                            |
@@ -611,7 +700,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: ``|
 
 - [Add a slum] `POST /v1/location/slum/`
 - [Update a slum by id] `PUT /v1/location/slum/:id`
@@ -622,7 +711,7 @@
 
 		|Param              |Optional|Type                         |Sample|Remark|
 		|-------------------|--------|-----------------------------|------|------|
-		|token              |no      |[access token](#access_token)|      |      |
+		|token              |no      |[access token](#access_token)|      |Permission: ``|
 		|english_name       |yes     |                             |      |      |
 		|native_name        |yes     |                             |      |      |
 		|name               |yes     |                             |      |      |
@@ -635,7 +724,7 @@
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |      |
+		|token        |no      |[access token](#access_token)|      |Permission: ``|
 
 ---
 
@@ -655,7 +744,7 @@
 
 		|Param        |Optional|Type                |Sample|Remark|
 		|-------------|--------|--------------------|------|------|
-		|table_id|No|?|
+		|table_id|No|?|||
 
 	- Response
 		- `0`

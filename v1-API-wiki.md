@@ -95,81 +95,63 @@
 - `add_patient`
 - `edit_patient`
 - `delete_patient`
-
 - `add_inventory`
 - `get_inventory`
 - `edit_inventory`
 - `delete_inventory`
-
 - `add_inventory_update`
 - `get_inventory_update`
 - `edit_inventory_update`
 - `delete_inventory_update`
-
 - `add_comment`
-- `delete_comment`
-- `edit_comment`
+- `delete_any_comment`
+- `edit_any_comment`
 - `get_comment`
-
 - `add_visit`
 - `get_visit`
 - `edit_visit`
 - `delete_visit`
-
 - `add_triage`
 - `get_triage`
 - `edit_triage`
 - `delete_triage`
-
 - `add_consultation`
 - `get_consultation`
 - `edit_consultation`
 - `delete_consultation`
-
 - `add_pharmacy`
 - `get_pharmacy`
 - `edit_pharmacy`
 - `delete_pharmacy`
-
 - `add_slum`
 - `delete_slum`
 - `edit_slum`
-
 - `add_medication`
 - `edit_medication`
 - `get_medication`
 - `delete_medication`
-
 - `add_country`
 - `edit_country`
 - `delete_country`
-
 - `get_token`
 - `delete_token`
-
 - `add_user`
-
 - `edit_any_user`
 - `delete_any_user`
-
 - `add_relationship`
 - `get_relationship`
 - `edit_relationship`
 - `delete_relationship`
-
 - `add_role`
 - `edit_role`
 - `delete_role`
-
 - `add_photo`
 - `get_photo`
 - `delete_photo`
-
 - `add_diagnosis`
 - `get_diagnosis`
 - `edit_diagnosis`
 - `delete_diagnosis`
-
 - `add_receipt`
 - `get_receipt`
 - `edit_receipt`
@@ -178,7 +160,7 @@
 ## Detail
 ### `user.js`
 
-- [Login] `GET /v1/user/`
+- {John} [Login] `GET /v1/user/`
 	- Request
 
 		|Param   |Optional|Type                 |Sample                           |Remark|
@@ -186,6 +168,7 @@
 		|email   |no      |[email](#email)      |`email:louis@email.com`          |      |
 		|password|no      |[password](#password)|`password:asdfwecqpomasl12r2`    |      |
 		|slum_id |?       |integer              |`slum_id:14214`                  |      |
+		|time    |no      |time                 |                                 |Set time for server app|
 
 	- Response
 
@@ -361,11 +344,6 @@
 
 ### `patient.js`
 
-- [Get all info of a patient] `GET /v1/patients/:id`
-	- Request
-	- Response
-	- Sample
-
 - [Get list of patients] `GET /v1/patients/`
 	- Request
 
@@ -445,13 +423,19 @@
 		  }
 		]
 		```
-
+- [Get patient by id] `GET /v1/patients/:id`
+	- Request
+		`TODO copy from GET /v1/patients/`
+	- Response
+	- Sample
+	
 - [Add new patient] `POST /v1/patients/`
 	- Request
+		`TODO copy from GET /v1/patients/ + Permission: add_patient`
 	- Response
 	- Sample
 
-- [Update patient info] `PUT /v1/patients/`
+- [Update patient info] `PUT /v1/patients/:id`
 	- Request
 
 		|Param        |Optional|Type                         |Sample|Remark|
@@ -464,7 +448,14 @@
 
 	- Response
 	- Sample
-- [Add new visit]
+
+- [Delete patient by id] `DELETE /v1/patients/:id`
+
+---
+
+### `visit.js`
+
+- [Add new visit] `POST /v1/visit/`
 	- Request
 
 		|Param        |Optional|Type                         |Sample|Remark|
@@ -473,15 +464,14 @@
 		|patient_id   |        |                             |      |      |
 		|date         |        |                             |      |      |
 
-	- Response
-	- Sample
+	- Sample response
 
-- [Add new triage record] `POST /v1/patients/triage`
+- [Add new triage record] `POST /v1/visit/triage/:visit_id`
 	- Request
 
 		|Param                   |Optional|Type                         |Sample|Remark                             |
 		|------------------------|--------|-----------------------------|------|-----------------------------------|
-		|token                   |no      |[access token](#access_token)|      |Permission: `add_triage`|
+		|token                   |no      |[access token](#access_token)|      |Permission: `add_triage`, `edit_visit`|
 		|user_id                 |no      |integer                      |      |                                   |
 		|time                    |no      |time                         |      |                                   |
 		|visit_id                |no      |integer                      |      |                                   |
@@ -504,14 +494,14 @@
 		|amount_of_aboration     |yes     |integer                      |      |                                   |
 		|last_menstural_period   |yes     |timestamp                    |      |                                   |
 
-	- Response
-	- Sample
-- [Add new consultation record]
+	- Sample response
+	
+- [Add new consultation record] `POST /v1/visit/consulatation/:visit_id`
 	- Request
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |Permission: `add_consultation`|
+		|token        |no      |[access token](#access_token)|      |Permission: `add_consultation`, `edit_visit`|
 		|user_id      |no      |                             |      |      |
 		|time         |no      |                             |      |      |
 		|visit_id     |no      |                             |      |      |
@@ -521,12 +511,12 @@
 
 	- Response
 	- Sample
-- [Add new pharmacy record]
+- [Add new pharmacy record] `POST /v1/visit/pharmacy/:visit_id`
 	- Request
 
 		|Param        |Optional|Type                         |Sample|Remark|
 		|-------------|--------|-----------------------------|------|------|
-		|token        |no      |[access token](#access_token)|      |Permission: `add_pharmacy`|
+		|token        |no      |[access token](#access_token)|      |Permission: `add_pharmacy`, `edit_visit`|
 		|user_id      |no      |                             |      |      |
 		|time         |no      |                             |      |      |
 		|visit_id     |no      |                             |      |      |
@@ -611,13 +601,16 @@
 		|name             |yes     |text                         |      |      |
 		|sort_by          |yes     |                             |      |      |
 
- - [Get a diagnosis] `GET /v1/diagnosis/:id`
+ - [Get a diagnosis by id] `GET /v1/diagnosis/:id`
+ - [Add a diagnosis] `POST /v1/diagnosis/`
+ - [Edit a diagnosis by id] `PUT /v1/diagnosis/:id`
+ - [Delete a diagnosis by id] `DELETE /v1/diagnosis/:id`
 
 ---
 
 ### `chief_complain.js`
 
-- [Get list of chief complains] `GET /v1/chief_complain/`
+- {DONE - Louis} [Get list of chief complains] `GET /v1/chief_complain/`
 	- Request
 
 		|Param        |Optional|Type                |Sample|Remark|
@@ -645,10 +638,10 @@
 		]
 	```
 
-- [Get a chief complain by id] `GET /v1/chief_complain/:id`
-- [Update a chief complain by id] `PUT /v1/chief_complain/:id`
-- [Add a chief complain] `POST /v1/chief_complain/`
-- [Delete a chief complain by id] `DELETE /v1/chief_complain/`
+- {DONE - Louis} [Get a chief complain by id] `GET /v1/chief_complain/:id`
+- {DONE - Louis} [Update a chief complain by id] `PUT /v1/chief_complain/:id`
+- {DONE - Louis} [Add a chief complain] `POST /v1/chief_complain/`
+- {DONE - Louis} [Delete a chief complain by id] `DELETE /v1/chief_complain/`
 
 ---
 
@@ -729,6 +722,8 @@
 ---
 
 ### `statistic.js`
+
+`TODO: figure out what kind of statistic they actually want`
 
 ---
 

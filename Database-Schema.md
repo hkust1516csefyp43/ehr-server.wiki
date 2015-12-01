@@ -1,8 +1,3 @@
-## SQL for creating tables (vX.X)
-```sql
-(INSERT the whole thing from vertabelo to here)
-```
-
 ## Tips on making changes to the schema
 - Use `text` instead of `character(n)` for performance reason
 - Considering usering `smallint` when possible
@@ -16,156 +11,338 @@
 	
 ## Data Types
 
-|Data type |Documentation                   |
-|----------|--------------------------------|
-|text      | |
-|smallint  | |
-|integer   | |
-|bigint    | |
-|boolean   | |
-|date      | |
-|timestamp | |
-|timestampz| |
+| Data type                                                                               | Value                                                  |
+|-----------------------------------------------------------------------------------------|--------------------------------------------------------|
+| text                                                                                    | Any string                                             |
+| [smallint](http://www.postgresql.org/docs/current/static/datatype-numeric.html)         | 2 byte of -32768 to +32767                             |
+| [integer](http://www.postgresql.org/docs/current/static/datatype-numeric.html)          | 4 byte of -2147483648 to +2147483647                   |
+| [bigint](http://www.postgresql.org/docs/current/static/datatype-numeric.html)           | 8 byte of -9223372036854775808 to +9223372036854775807 |
+| [real](http://www.postgresql.org/docs/current/static/datatype-numeric.html)             | 8 byte of -9223372036854775808 to +9223372036854775807 |
+| [double precision](http://www.postgresql.org/docs/current/static/datatype-numeric.html) | 8 byte of -9223372036854775808 to +9223372036854775807 |
+| [boolean](http://www.postgresql.org/docs/current/static/datatype-boolean.html)          | 1 byte of `true` or `false`                            |
+| [date](http://www.postgresql.org/docs/current/static/datatype-datetime.html)            | 4 byte of                                              |
+| [timestamp](http://www.postgresql.org/docs/current/static/datatype-datetime.html)       | time                                                   |
+| [timestampz](http://www.postgresql.org/docs/current/static/datatype-datetime.html)      | time with timezone                                     |
 
 ## Explaination of each table
 
-### `Countries`
+### `1. Countries`
 - Store information of a "country"
 
-|Column             |Data Type |Nullable|PK|FK|Remark|
-|-------------------|----------|--------|--|--|------|
-|country_id         |text      |        |  |  |      |
-|english_name       |text      |        |  |  |      |
-|native_name        |text      |        |  |  |      |
-|phone_country_code |smallint  |        |  |  |      |
-|phone_number_syntax|text      |        |  |  |      |
-|create_timestamp   |timestampz|No      |  |  |      |
+| Column              | Data Type  | Nullable | PK  | FK | Remark |
+|---------------------|------------|----------|-----|----|--------|
+| country_id          | text       | No       | Yes |    |        |
+| english_name        | text       | No       |     |    |        |
+| native_name         | text       | Yes      |     |    |        |
+| phone_country_code  | smallint   | Yes      |     |    |        |
+| phone_number_syntax | text       | Yes      |     |    |        |
+| create_timestamp    | timestampz | No       |     |    |        |
 
-### `Slums`
+### `2. Slums`
 - Store information of a "slum"
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
+| Column       | Data Type  | Nullable | PK | FK | Remark |
+|--------------|------------|----------|----|----|--------|
+| slum_id      | text       | No       |    |    |        |
+| active       | boolean    | No       |    |    |        |
+| english_name | text       | No       |    |    |        |
+| native_name  | text       | Yes      |    |    |        |
+| latitude     | real       | Yes      |    |    |        |
+| longitude    | real       | Yes      |    |    |        |
+| country_id   | text       | Yes      |    |    |        |
+| last_visit   | timestampz | Yes      |    |    |        |
 
-### `Relationships`
+### `3. Relationships`
 - Define relationships between patients
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
+| Column               | Data Type  | Nullable | PK | FK | Remark                                       |
+|----------------------|------------|----------|----|----|----------------------------------------------|
+| relationship_id      | text       |          |    |    |                                              |
+| patient_1_id         | text       |          |    |    |                                              |
+| patient_2_id         | text       |          |    |    |                                              |
+| relationship_type_id | text       |          |    |    | Patient 1 is patient 2's (Relationship Type) |
+| create_timestamp     | timestampz | No       |    |    |                                              |
 
-### `Patients`
+### `4. RelationshipTypes`
+
+| Column               | Data Type | Nullable | PK  | FK | Remark                                        |
+|----------------------|-----------|----------|-----|----|-----------------------------------------------|
+| relationship_type_id | text      | No       | Yes |    |                                               |
+| description          | text      | No       |     |    | e.g. "Son", "Mother", "Father", "Friend", etc |
+
+### `5. Genders`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+| gender_id |           |          |    |    |        |
+| gender    |           |          |    |    |        |
+
+### `6. Patients`
 - (It is pretty self-explanatory)
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column           | Data Type | Nullable | PK | FK | Remark |
+|------------------|-----------|----------|----|----|--------|
+| patient_id       |           |          |    |    |        |
+| honorific        |           |          |    |    |        |
+| first_name       |           |          |    |    |        |
+| middle_name      |           |          |    |    |        |
+| last_name        |           |          |    |    |        |
+| phone_country_id |           |          |    |    |        |
+| phone_number     |           |          |    |    |        |
+| address          |           |          |    |    |        |
+| email            |           |          |    |    |        |
+| birth_year       |           |          |    |    |        |
+| birth_month      |           |          |    |    |        |
+| birth_date       |           |          |    |    |        |
+| gender_id        |           |          |    |    |        |
+| photo_id         |           |          |    |    |        |
+| slum_id          |           |          |    |    |        |
+| blood_type       |           |          |    |    |        |
+| create_timestamp |           |          |    |    |        |
+| last_seen        |           |          |    |    |        |
+
+### `7. Users`
+
+| Column             | Data Type | Nullable | PK | FK | Remark |
+|--------------------|-----------|----------|----|----|--------|
+| user_id            |           |          |    |    |        |
+| honorific          |           |          |    |    |        |
+| first_name         |           |          |    |    |        |
+| middle_name        |           |          |    |    |        |
+| last_name          |           |          |    |    |        |
+| phone_country_id   |           |          |    |    |        |
+| phone_number       |           |          |    |    |        |
+| photo_id           |           |          |    |    |        |
+| address            |           |          |    |    |        |
+| email              |           |          |    |    |        |
+| gender_id          |           |          |    |    |        |
+| salt               |           |          |    |    |        |
+| processed_password |           |          |    |    |        |
+| birth_year         |           |          |    |    |        |
+| birth_month        |           |          |    |    |        |
+| birth_date         |           |          |    |    |        |
+| role_id            |           |          |    |    |        |
+| email              |           |          |    |    |        |
+| gender_id          |           |          |    |    |        |
+| create_timestamp   |           |          |    |    |        |
+| last_seen          |           |          |    |    |        |
+
+### `8. Comments`
+
+| Column           | Data Type  | Nullable | PK  | FK  | Remark |
+|------------------|------------|----------|-----|-----|--------|
+| comment_id       | text       | No       | Yes |     |        |
+| user_id          | text       | No       |     |     |        |
+| comment          | text       | No       |     |     |        |
+| create_timestamp | timestampz | No       |     |     |        |
+| visit_id         | text       | No       |     |     |        |
+
+### `9. Visits`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|visit_id||||||
+|consultation_id||||||
+|triage_id||||||
+|pharmacy_id||||||
+|patient_id||||||
+|date||||||
+|tag_number||||||
+|next_station||||||
+
+### `10. Triages`
+
+| Column                   | Data Type | Nullable | PK | FK | Remark  |
+|--------------------------|-----------|----------|----|----|---------|
+| triage_id                |           |          |    |    |         |
+| user_id                  |           |          |    |    |         |
+| start_time               |           |          |    |    |         |
+| end_time                 |           |          |    |    |         |
+| diastolic                |           |          |    |    |         |
+| systolic                 |           |          |    |    |         |
+| heart_rate               |           |          |    |    |         |
+| weight                   |           |          |    |    |         |
+| height                   |           |          |    |    |         |
+| temperature              |           |          |    |    | Celsius |
+| spo2                     |           |          |    |    |         |
+| martial-status           |           |          |    |    |         |
+| raspiratory_rate         |           |          |    |    |         |
+| last_deworming_date      |           |          |    |    |         |
+| currently_pregnant       |           |          |    |    |         |
+| currently_breast_feeding |           |          |    |    |         |
+| amount_of_child          |           |          |    |    |         |
+| amount_of_miscarriage    |           |          |    |    |         |
+| amount_of_abortion       |           |          |    |    |         |
+| last_menstrual_period    | date      |          |    |    |         |
+
+### `11. Consultations`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|consultation_id||||||
+|user_id||||||
+|start_time||||||
+|end_time||||||
+|medication_remark||||| The remark session O2O is currently using -_-|
+|diagnosis_id||||||
+|perscription_id||||||
+
+### `12. Pharmacies`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|pharmacy_id||||||
+|user_id||||||
+|start_time||||||
+|end_time||||||
+
+### `13. Roles`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|role_id||||||
+|get_patient||||||
+|add_patient||||||
+|edit_patient||||||
+|delete_patient||||||
+|add_inventory||||||
+|get_inventory||||||
+|edit_inventory||||||
+|delete_inventory||||||
+|add_inventory_update||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
 |||||||
 
-### `Users`
+### `14. Tokens`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|token_id||||||
+|user_id||||||
+|expiry_timestamp||||||
+|device_id||||||
+|access_token|boolean||||Is this token an access token|
+
+### `15. Inventories`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|inventory_id||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
 |||||||
 
-### `Comments`
+### `16. InventoryUpdates`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|inventory_update_id||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
 |||||||
 
-### `Visits`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+### `17. Medications`
+
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
+|medication_id||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
 |||||||
 
-### `Triages`
+### `18. Receipts`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Consultations`
+### `19. Diagnoses`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Pharmacies`
+### `20. DiagnosisHistories`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Roles`
+### `21. Chief_complains`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Tokens`
+### `22. ChiefComplainsVsDiagnoses`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Inventories`
+### `23. BlockedDevices`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Inventory_updates`
+### `24. Perscriptions`
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
+| Column    | Data Type | Nullable | PK | FK | Remark |
+|-----------|-----------|----------|----|----|--------|
 |||||||
 
-### `Medications`
+## SQL for creating tables (v2.0)
+```sql
+(INSERT the whole thing from vertabelo to here)
+```
 
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
+## SQL for inserting static values
+```sql
+//Insert role admin
+//Insert countries
+```
 
-### `Receipts`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
-
-### `Diagnoses`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
-
-### `Diagnosis_histories`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
-
-### `Chief_complains`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
-
-### `Chief_complains_vs_diagnoses`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
-
-### `Blocked_devices`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
-
-### `Perscriptions`
-
-|Column|Data Type|Nullable|PK|FK|Remark|
-|------|------|--------|--|--|------|
-|||||||
+## SQL for inserting One-2-One specific values
+```sql
+//Create other roles
+//Insert slums 
+//Create admin user
+//Insert chief complains
+//Insert diagnosis
+```

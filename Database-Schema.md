@@ -139,16 +139,16 @@
 
 ### `9. Visits`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|visit_id||||||
-|consultation_id||||||
-|triage_id||||||
-|pharmacy_id||||||
-|patient_id||||||
-|date||||||
-|tag_number||||||
-|next_station||||||
+| Column          | Data Type | Nullable | PK | FK | Remark |
+|-----------------|-----------|----------|----|----|--------|
+| visit_id        |           |          |    |    |        |
+| consultation_id |           |          |    |    |        |
+| triage_id       |           |          |    |    |        |
+| pharmacy_id     |           |          |    |    |        |
+| patient_id      |           |          |    |    |        |
+| date            |           |          |    |    |        |
+| tag_number      |           |          |    |    |        |
+| next_station    |           |          |    |    |        |
 
 ### `10. Triages`
 
@@ -177,177 +177,167 @@
 
 ### `11. Consultations`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|consultation_id||||||
-|user_id||||||
-|start_time||||||
-|end_time||||||
-|medication_remark||||| The remark session O2O is currently using -_-|
-|diagnosis_id||||||
-|perscription_id||||||
+| Column            | Data Type | Nullable | PK | FK | Remark                                        |
+|-------------------|-----------|----------|----|----|-----------------------------------------------|
+| consultation_id   |           |          |    |    |                                               |
+| user_id           |           |          |    |    |                                               |
+| start_time        |           |          |    |    |                                               |
+| end_time          |           |          |    |    |                                               |
+| medication_remark |           |          |    |    | The remark session O2O is currently using -_- |
+| diagnosis_id      |           |          |    |    |                                               |
+| perscription_id   |           |          |    |    |                                               |
 
 ### `12. Pharmacies`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|pharmacy_id||||||
-|user_id||||||
-|start_time||||||
-|end_time||||||
+| Column      | Data Type | Nullable | PK | FK | Remark |
+|-------------|-----------|----------|----|----|--------|
+| pharmacy_id |           |          |    |    |        |
+| user_id     |           |          |    |    |        |
+| start_time  |           |          |    |    |        |
+| end_time    |           |          |    |    |        |
 
 ### `13. Roles`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|role_id||||||
-|get_patient||||||
-|add_patient||||||
-|edit_patient||||||
-|delete_patient||||||
-|add_inventory||||||
-|get_inventory||||||
-|edit_inventory||||||
-|delete_inventory||||||
-|add_inventory_update||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
+| Column               | Data Type | Nullable | PK | FK | Remark |
+|----------------------|-----------|----------|----|----|--------|
+| role_id              |           |          |    |    |        |
+| get_patient          |           |          |    |    |        |
+| add_patient          |           |          |    |    |        |
+| edit_patient         |           |          |    |    |        |
+| delete_patient       |           |          |    |    |        |
+| add_inventory        |           |          |    |    |        |
+| get_inventory        |           |          |    |    |        |
+| edit_inventory       |           |          |    |    |        |
+| delete_inventory     |           |          |    |    |        |
+| add_inventory_update |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
+|                      |           |          |    |    |        |
 
 ### `14. Tokens`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|token_id||||||
-|user_id||||||
-|expiry_timestamp||||||
-|device_id||||||
-|access_token|boolean||||Is this token an access token|
+| Column           | Data Type | Nullable | PK | FK | Remark                        |
+|------------------|-----------|----------|----|----|-------------------------------|
+| token_id         |           |          |    |    |                               |
+| user_id          |           |          |    |    |                               |
+| expiry_timestamp |           |          |    |    |                               |
+| device_id        |           |          |    |    |                               |
+| access_token     | boolean   |          |    |    | Is this token an access token |
 
 ### `15. Inventories`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|inventory_id||||||
-|name||||||
-|batch_number||||||
-|barcode_number||||||
-|expiry_date||||||
-|medication_id||||||
+| Column         | Data Type | Nullable | PK | FK | Remark |
+|----------------|-----------|----------|----|----|--------|
+| inventory_id   |           |          |    |    |        |
+| name           |           |          |    |    |        |
+| batch_number   |           |          |    |    |        |
+| barcode_number |           |          |    |    |        |
+| expiry_date    |           |          |    |    |        |
+| medication_id  |           |          |    |    |        |
 
 ### `16. InventoryUpdates`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|inventory_update_id||||||
-|inventory_id||||||
-|new_value||||||
-|create_timestamp||||||
-|remark||||||
-|user_id||||||
-|receipt_id||||||
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| inventory_update_id |           |          |    |    |        |
+| inventory_id        |           |          |    |    |        |
+| new_value           |           |          |    |    |        |
+| create_timestamp    |           |          |    |    |        |
+| remark              |           |          |    |    |        |
+| user_id             |           |          |    |    |        |
+| receipt_id          |           |          |    |    |        |
 
 
 ### `17. Medications`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|medication_id||||||
-|name||||||
-|usage||||||
-|form||||||
-|concentration||||||
-|webmd_url||||||
-|diagnosis_id||||||
+| Column        | Data Type | Nullable | PK | FK | Remark |
+|---------------|-----------|----------|----|----|--------|
+| medication_id |           |          |    |    |        |
+| name          |           |          |    |    |        |
+| usage         |           |          |    |    |        |
+| form          |           |          |    |    |        |
+| concentration |           |          |    |    |        |
+| webmd_url     |           |          |    |    |        |
+| diagnosis_id  |           |          |    |    |        |
 
 ### `18. Receipts`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|receipt_id||||| Is also the file name|
-|user_id||||||
-|create_timestamp||||||
-|remark||||||
+| Column           | Data Type | Nullable | PK | FK | Remark                |
+|------------------|-----------|----------|----|----|-----------------------|
+| receipt_id       |           |          |    |    | Is also the file name |
+| user_id          |           |          |    |    |                       |
+| create_timestamp |           |          |    |    |                       |
+| remark           |           |          |    |    |                       |
 
 ### `19. Diagnoses`
 
 | Column    | Data Type | Nullable | PK | FK | Remark |
 |-----------|-----------|----------|----|----|--------|
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
+|           |           |          |    |    |        |
+
 
 ### `20. DiagnosisHistories`
 
 | Column    | Data Type | Nullable | PK | FK | Remark |
 |-----------|-----------|----------|----|----|--------|
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
-|||||||
+|           |           |          |    |    |        |
 
 ### `21. Chief_complains`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|chief_complain_id||||||
-|name||||||
+| Column            | Data Type | Nullable | PK | FK | Remark |
+|-------------------|-----------|----------|----|----|--------|
+| chief_complain_id |           |          |    |    |        |
+| name              |           |          |    |    |        |
 
 ### `22. ChiefComplainsVsDiagnoses`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|ccd_id||||||
-|chief_complain_id||||||
-|diagnosis_id||||||
+| Column            | Data Type | Nullable | PK | FK | Remark |
+|-------------------|-----------|----------|----|----|--------|
+| ccd_id            |           |          |    |    |        |
+| chief_complain_id |           |          |    |    |        |
+| diagnosis_id      |           |          |    |    |        |
 
 ### `23. BlockedDevices`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|blocked_device_id||||| the device_id|
-|victim_id|||||The account this device was using|
-|user_id|||||The user who blocked this device|
-|create_timestamp||||||
+| Column            | Data Type | Nullable | PK | FK | Remark                            |
+|-------------------|-----------|----------|----|----|-----------------------------------|
+| blocked_device_id |           |          |    |    | the device_id                     |
+| victim_id         |           |          |    |    | The account this device was using |
+| user_id           |           |          |    |    | The user who blocked this device  |
+| create_timestamp  |           |          |    |    |                                   |
 
 ### `24. Perscriptions`
 
-| Column    | Data Type | Nullable | PK | FK | Remark |
-|-----------|-----------|----------|----|----|--------|
-|perscription_id||||||
-|medication_id||||||
-|frequency||||||
-|dosage||||||
-|duration||||||
-|remark||||||
+| Column          | Data Type | Nullable | PK | FK | Remark |
+|-----------------|-----------|----------|----|----|--------|
+| perscription_id |           |          |    |    |        |
+| medication_id   |           |          |    |    |        |
+| frequency       |           |          |    |    |        |
+| dosage          |           |          |    |    |        |
+| duration        |           |          |    |    |        |
+| remark          |           |          |    |    |        |
 
 ## SQL for creating tables (v2.0)
 ```sql

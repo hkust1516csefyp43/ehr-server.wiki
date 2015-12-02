@@ -1,24 +1,75 @@
 # Setup guide for dummies
 
-(TODO write a tutorial for people who knows little to nothing about programming)
+TODO write a tutorial for people who knows little to nothing about programming
+TODO connect to LEDs and buttons
 
 ## Hardware you'll need
 ### Must-have
 1. Raspberry Pi
 - Power Supply
-- Monitor
+- Monitor with HDMI
 - USB keyboard
 - Micro SDHC Card
--
+- Another computer
+- MicroSDHC Card reader
 
 ### Optional Hardware
 1. USB mouse
 - Case for Raspberry Pi
 
-## Step-by-step guide
+## Step-by-step guide A
+https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 
-### Chapter 1: Setup the Raspberry Pi
+## Step-by-step guide B 
 
-### Chapter 2: Change some of the codes to suit your need
+1. Install Raspbian Jessie Lite to the MicroSDHC Card using another computer
 
-### Chapter 3: Put the program into the Pi
+	https://www.raspberrypi.org/downloads/raspbian/
+	https://www.raspberrypi.org/documentation/installation/installing-images/mac.md
+
+2. Startup your newly installed Raspberry Pi
+
+3. Initial setups
+
+	Change keyboard layout
+		http://raspberrypi.stackexchange.com/questions/10060/raspbian-keyboard-layout
+	raspi-config
+		https://www.raspberrypi.org/documentation/configuration/raspi-config.md
+		Enable SSH
+		Disable Overscan if needed
+		Expand storage
+		Overclock if wanted
+		Raname if wanted
+	Wi-Fi if needed
+		https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
+	RHC
+	Fix IP
+		https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/
+		from now on, everything can be done though ssh in another computer
+	
+4. Update Raspbian Jessie
+	
+	sudo apt-get update
+	sudo apt-get upgrade
+
+5. Install things to run the server app
+
+	Git
+		http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
+	Postgres
+		http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/
+		create superuser pi
+		http://stackoverflow.com/a/18708583/2384934
+	Node.js + npm 
+
+6. Download and setup the server app
+
+	git clone
+	npm install
+	npm start
+
+7. Startup script
+
+8. Create mirror of SD card (Do this using SSH)
+
+	https://www.raspberrypi.org/documentation/linux/filesystem/backup.md

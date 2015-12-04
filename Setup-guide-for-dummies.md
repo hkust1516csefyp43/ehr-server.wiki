@@ -43,6 +43,7 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 	Wi-Fi if needed
 		https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
 	RHC
+		https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi/
 	Fix IP
 		https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/
 		from now on, everything can be done though ssh in another computer
@@ -59,7 +60,7 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 	Postgres
 		http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/
 		create superuser pi
-		http://stackoverflow.com/a/18708583/2384934
+			http://stackoverflow.com/a/18708583/2384934
 	Node.js + npm 
 
 6. Download and setup the server app
@@ -69,6 +70,14 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 	npm start
 
 7. Startup script
+	
+	https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=59960
+	
+	```
+	cd
+	cd ehr-server/
+	npm start
+	```
 
 8. Create mirror of SD card (Do this using SSH)
 

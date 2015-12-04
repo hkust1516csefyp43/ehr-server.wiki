@@ -756,8 +756,10 @@
 		
 		```json
 			{
-				"ms_since_start":132581,
-				"port":11584,
+				"node":"v4.1.0",
+				"npm":"3.3.12",
+				"running_for":"4 seconds 618 milliseconds",
+				"port":3000,
 				"query_count":0
 			}
 		```

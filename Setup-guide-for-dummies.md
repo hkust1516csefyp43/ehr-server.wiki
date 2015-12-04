@@ -62,6 +62,8 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 		create superuser pi
 			http://stackoverflow.com/a/18708583/2384934
 	Node.js + npm 
+	forever (global)
+		http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
 
 6. Download and setup the server app
 

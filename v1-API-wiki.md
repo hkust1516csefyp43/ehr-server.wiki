@@ -755,20 +755,20 @@
 	- Sample response
 		
 		```json
-	{
-		"app": "0.4.0",
-		"node": "4.1.0",
-		"npm": "3.3.12",
-		"port": 3000,
-		"query_count": 0,
-		"running_for": {
-			"year": 0,
-			"week": 0,
-			"day": 0,
-			"hour": 0,
-			"minute": 0,
-			"second": 3,
-			"millisecond": 15
+		{
+			"app": "0.4.0",
+			"node": "4.1.0",
+			"npm": "3.3.12",
+			"port": 3000,
+			"query_count": 0,
+			"running_for": {
+				"year": 0,
+				"week": 0,
+				"day": 0,
+				"hour": 0,
+				"minute": 0,
+				"second": 3,
+				"millisecond": 15
+			}
 		}
-	}
 		```

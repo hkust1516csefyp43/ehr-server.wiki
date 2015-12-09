@@ -18,16 +18,21 @@ TODO connect to LEDs and buttons
 - Case for Raspberry Pi
 
 ## Step-by-step guide A
-https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
+We have created a image of a clean Portable Server. You can simple clone the data into your choice of memory card and get everything up and running in no time
+	
+	https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 
 ## Step-by-step guide B 
 
 1. Install Raspbian Jessie Lite to the MicroSDHC Card using another computer
 
-	https://www.raspberrypi.org/downloads/raspbian/
-	https://www.raspberrypi.org/documentation/installation/installing-images/mac.md
+	Since Raspberry Pi basically a computer, it will need an Operating System to make it up and running. In your day to day computer, it would be Windows or Mac OS X. But this guy runs a specific OS called "Raspbian", and here's how you can download and install it into your memory card:
+		https://www.raspberrypi.org/downloads/raspbian/
+		https://www.raspberrypi.org/documentation/installation/installing-images/mac.md
 
 2. Startup your newly installed Raspberry Pi
+
+	To start 
 
 3. Initial setups
 
@@ -66,10 +71,11 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 		http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
 
 6. Download and setup the server app
-
-	git clone
-	npm install
+	```bash
+	git clone			   //it will run for a while
+	sudo npm install        //it will run for quite a while
 	npm start
+	```
 
 7. Startup script
 	
@@ -81,6 +87,6 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 	npm start
 	```
 
-8. Create mirror of SD card (Do this using SSH)
-
+8. Create mirror of SD card
 	https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
+	Physically get the disk out

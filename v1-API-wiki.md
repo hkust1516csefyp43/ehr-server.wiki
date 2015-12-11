@@ -2,13 +2,15 @@
 
 ## How to access it
 
-| Environment                                    | HTTP  | Host                  | Port | Remark |
-|------------------------------------------------|-------|-----------------------|------|--------|
-| [Remote@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com | 443  |        |
-| [Local@WebStorm](http://localhost:3000)        | http  | localhost             | 3000 |        |
-| Raspberry Pi                                   | http  | TBC                   | TBC  |        |
+| Environment                                    | HTTP  | Host                  | Port |
+|------------------------------------------------|-------|-----------------------|------|
+| [Remote@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com | 443  |
+| [Local@WebStorm](http://localhost:3000)        | http  | localhost             | 3000 |
+| Raspberry Pi                                   | http  | 192.168.0.123         | 3000 |
 
-## How to test API
+## Useful tools
+
+### Testing
 
 #### Postman
 
@@ -20,6 +22,34 @@
 - What is it?
 - How to install it?
 - How to use it?
+
+### Coding
+
+#### JSHint
+
+[GitHub Page](https://github.com/jshint/jshint)
+
+Usage: Find errors in JavaScript codes
+
+Installation: 
+```
+sudo npm install -g ???
+```
+
+Sample:
+
+```bash
+jshint v1/		//check every *.js file in folder "v1"
+jshint database.js //just check that file
+```
+
+#### PgSanity
+
+[GitHub Page](https://github.com/markdrago/pgsanity)
+
+Usage: Find errors in PostgreSQL *.sql file
+
+Installation: [Link to installation guide]()
 
 ## Data format
 

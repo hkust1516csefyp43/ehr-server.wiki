@@ -215,10 +215,10 @@
 | Column           | Data Type | Nullable | PK  | FK              | Remark                        |
 |------------------|-----------|----------|-----|-----------------|-------------------------------|
 | token            | TEXT      | No       | Yes |                 |                               |
-| user_id          | TEXT      |          |     | `Users.user_id` |                               |
-| expiry_timestamp | twtz      |          |     |                 |                               |
-| device_id        | TEXT      |          |     |                 |                               |
-| access_token     | BOOLEAN   |          |     |                 | Is this token an access token |
+| user_id          | TEXT      | No       |     | `Users.user_id` |                               |
+| expiry_timestamp | twtz      | No       |     |                 |                               |
+| device_id        | TEXT      | No       |     |                 |                               |
+| access_token     | BOOLEAN   | No       |     |                 | Is this token an access token |
 
 ### `15. Inventories`
 
@@ -243,75 +243,133 @@
 | remark              | TEXT      | Yes      |     |                             |        |
 | receipt_id          | TEXT      | Yes      |     | `Receipts.reciept_id`       |        |
 
+### `17. Medicines`
 
-### `17. Medications`
+Usage: connecting differen form/concentration of the same medication
 
-| Column        | Data Type | Nullable | PK  | FK                       | Remark |
-|---------------|-----------|----------|-----|--------------------------|--------|
-| medication_id | TEXT      | No       | Yes |                          |        |
-| name          | TEXT      |          |     |                          |        |
-| usage         |           |          |     |                          |        |
-| form          |           |          |     |                          |        |
-| concentration |           |          |     |                          |        |
-| webmd_url     | TEXT      |          |     |                          |        |
-| diagnosis_id  | TEXT      |          |     | `Diagnoses.diagnosis_id` |        |
+| Column      | Data Type | Nullable | PK  | FK | Remark |
+|-------------|-----------|----------|-----|----|--------|
+| medicine_id | TEXT      | No       | Yes |    |        |
+| name        | TEXT      | No       |     |    |        |
 
-### `18. Receipts`
+### `18. Medications`
+
+Remark: Store different concentration(strength)/form of the same drug here
+
+| Column             | Data Type | Nullable | PK  | FK                                   | Remark      |
+|--------------------|-----------|----------|-----|--------------------------------------|-------------|
+| medication_id      | TEXT      | No       | Yes |                                      |             |
+| medicine_id        | TEXT      | No       |     | `Medicines.medicine_id`              |             |
+| medication_form_id | TEXT      | No       |     | `MedicationForms.medication_form_id` |             |
+| usage              | TEXT      | Yes      |     |                                      | Description |
+| concentration      | SMALLINT  | Yes      |     |                                      |             |
+| webmd_url          | TEXT      | Yes      |     |                                      |             |
+
+### `19. Receipts`
 
 | Column           | Data Type | Nullable | PK  | FK              | Remark                |
 |------------------|-----------|----------|-----|-----------------|-----------------------|
 | receipt_id       | TEXT      | No       | Yes |                 | Is also the file name |
-| user_id          | TEXT      |          |     | `Users.user_id` |                       |
-| create_timestamp | twtz      |          |     |                 |                       |
-| remark           | TEXT      |          |     |                 |                       |
+| user_id          | TEXT      | No       |     | `Users.user_id` |                       |
+| create_timestamp | twtz      | No       |     |                 |                       |
+| remark           | TEXT      | Yes      |     |                 |                       |
 
-### `19. Diagnoses`
+### `20. Diagnoses`
 
 | Column       | Data Type | Nullable | PK  | FK | Remark |
 |--------------|-----------|----------|-----|----|--------|
 | diagnosis_id | TEXT      | No       | Yes |    |        |
+| name         ||||||
+| description  ||||||
+| webmd_url    ||||||
 
+### `21. DiagnosisHistories`
 
-### `20. DiagnosisHistories`
+| Column               | Data Type | Nullable | PK  | FK                       | Remark |
+|----------------------|-----------|----------|-----|--------------------------|--------|
+| diagnosis_history_id | TEXT      | No       | Yes |                          |        |
+| visit_id             | TEXT      | No       |     | `Visits.visit_id`        |        |
+| which_station_id     | SMALLINT  | No       |     |                          | 1T2C3P |
+| disgnosis_id         | TEXT      | Yes      |     | `Diagnoses.diagnosis_id` |        |
+| remission_date       | DATE      | Yes      |     |                          |        |
+| is_under_treatment   | BOOLEAN   | Yes      |     |                          |        |
+| treatment_start_date | DATE      | Yes      |     |                          |        |
+| remark               | TEXT      | Yes      |     |                          |        |
 
-| Column               | Data Type | Nullable | PK  | FK | Remark |
-|----------------------|-----------|----------|-----|----|--------|
-| diagnosis_history_id | TEXT      | No       | Yes |    |        |
-
-### `21. Chief_complains`
+### `22. ChiefComplains`
 
 | Column            | Data Type | Nullable | PK  | FK | Remark |
 |-------------------|-----------|----------|-----|----|--------|
 | chief_complain_id | TEXT      | No       | Yes |    |        |
-| name              | TEXT      |          |     |    |        |
+| name              | TEXT      | No       |     |    |        |
 
-### `22. ChiefComplainsVsDiagnoses`
+### `23. ChiefComplainsVsDiagnoses`
 
 | Column            | Data Type | Nullable | PK  | FK                                 | Remark |
 |-------------------|-----------|----------|-----|------------------------------------|--------|
 | ccd_id            | TEXT      | No       | Yes |                                    |        |
-| chief_complain_id | TEXT      |          |     | `ChiefComplains.chief_complain_id` |        |
-| diagnosis_id      | TEXT      |          |     | `Diagnoses.diagnosis_id`           |        |
+| chief_complain_id | TEXT      | No       |     | `ChiefComplains.chief_complain_id` |        |
+| diagnosis_id      | TEXT      | No       |     | `Diagnoses.diagnosis_id`           |        |
 
-### `23. BlockedDevices`
+### `24. BlockedDevices`
 
 | Column            | Data Type                | Nullable | PK  | FK              | Remark                            |
 |-------------------|--------------------------|----------|-----|-----------------|-----------------------------------|
 | blocked_device_id | TEXT                     | No       | Yes |                 | the device_id                     |
-| victim_id         | TEXT                     |          |     | `Users.user_id` | The account this device was using |
-| user_id           | TEXT                     |          |     | `Users.user_id` | The user who blocked this device  |
-| create_timestamp  | twtz                     |          |     |                 |                                   |
+| victim_id         | TEXT                     | No       |     | `Users.user_id` | The account this device was using |
+| user_id           | TEXT                     | No       |     | `Users.user_id` | The user who blocked this device  |
+| create_timestamp  | twtz                     | No       |     |                 |                                   |
 
-### `24. Perscriptions`
+### `25. Perscriptions`
 
-| Column          | Data Type | Nullable | PK  | FK                          | Remark |
-|-----------------|-----------|----------|-----|-----------------------------|--------|
-| perscription_id | TEXT      | No       | Yes |                             |        |
-| medication_id   | TEXT      | No       |     | `Medications.medication_id` |        |
-| frequency       |           |          |     |                             |        |
-| dosage          |           |          |     |                             |        |
-| duration        |           |          |     |                             |        |
-| remark          | TEXT      | Yes      |     |                             |        |
+| Column                    | Data Type | Nullable | PK  | FK                                               | Remark                                                    |
+|---------------------------|-----------|----------|-----|--------------------------------------------------|-----------------------------------------------------------|
+| perscription_id           | TEXT      | No       | Yes |                                                  |                                                           |
+| consultation_id           | TEXT      | No       |     | `Consultations.consultation_id`                  |                                                           |
+| medication_id             | TEXT      | No       |     | `Medications.medication_id`                      |                                                           |
+| perscription_frequency_id | TEXT      | No       |     | `PerscriptionFrequencies.perscription_frequency` | How many hours between each dose <br> `NULL` == once only |
+| dosage                    | REAL      | No       |     |                                                  | per dose, not total                                       |
+| duration                  | INTEGER   | No       |     |                                                  | How many hours in total <br> e.g. 7 days = `168`          |
+| medication_route_id       | TEXT      | No       |     | `MedicationRoutes.medication_route_id`           |                                                           |
+| start_date                | DATE      | No       |     |                                                  | When should the patient start take the medication         |
+| create_timestamp          | twtz      | No       |     |                                                  |                                                           |
+| remark                    | TEXT      | Yes      |     |                                                  |                                                           |
+
+### `26. MedicationForms`
+
+Usage: Limit the choices of forms of medications
+e.g. `syrup` >> must be `mL` or `bottle`, unless someone POST a new one allowing it in `bag`
+
+ `TODO: add create_timestamp & user_id?`
+
+| Column             | Data Type | Nullable | PK  | FK | Remark                      |
+|--------------------|-----------|----------|-----|----|-----------------------------|
+| medication_form_id | TEXT      | No       | Yes |    |                             |
+| form               | TEXT      | No       |     |    | e.g. powder/tablet/bottle   |
+| unit               | TEXT      | No       |     |    | e.g. mL/bottle/bag/pill(粒) |
+
+### `27. MedicationsVsDiagnoses`
+| Column        | Data Type | Nullable | PK  | FK                          | Remark |
+|---------------|-----------|----------|-----|-----------------------------|--------|
+| md_id         | TEXT      | No       | Yes |                             |        |
+| medication_id | TEXT      | No       |     | `Medications.medication_id` |        |
+| diagnosis_id  | TEXT      | No       |     | `Diagnoses.diagnosis_id`    |        |
+
+### `28. MedicationRoutes`
+Usage: Limit the amount of choices 
+
+| Column              | Data Type | Nullable | PK  | FK | Remark              |
+|---------------------|-----------|----------|-----|----|---------------------|
+| medication_route_id | TEXT      | No       | Yes |    | e.g. `PO`/`PR`/`IM`       |
+| description         | TEXT      | No       |     |    | e.g. `PO` == `by mouth` |
+
+### `29. PerscriptionFrequencies`
+| Column                 | Data Type | Nullable | PK  | FK | Remark                                                                     |
+|------------------------|-----------|----------|-----|----|----------------------------------------------------------------------------|
+| perscription_frequency | TEXT      | No       | Yes |    | e.g. BID/TID/QID/Daily                                                     |
+| description            | TEXT      | No       |     |    | e.g. BID == Twice a day                                                    |
+| actual_amount_per_day  | REAL      | No       |     |    | Usage: inventory calculation </br> e.g. `1` >> consume 1 unit of medication per day (daily/every bedtime/etc); `0.1428` >> consume 0.1428 unit of medication per day (weekly/every sunday/etc) |
+
 
 ## SQL for creating tables (v2.0)
 ```sql
@@ -322,6 +380,8 @@
 ```sql
 //Insert role admin
 //Insert countries
+//Insert Medication routes
+//Insert Perscription frequencies
 ```
 
 ## SQL for inserting One-2-One specific values
@@ -331,4 +391,5 @@
 //Create admin user
 //Insert chief complains
 //Insert diagnosis
+//Insert medication forms
 ```

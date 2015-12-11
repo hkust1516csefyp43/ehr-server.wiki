@@ -150,40 +150,40 @@
 
 ### `10. Triages`
 
-| Column                   | Data Type | Nullable | PK  | FK              | Remark                                               |
-|--------------------------|-----------|----------|-----|-----------------|------------------------------------------------------|
-| triage_id                | TEXT      | No       | Yes |                 |                                                      |
-| user_id                  | TEXT      |          |     | `Users.user_id` |                                                      |
-| start_time               |           |          |     |                 |                                                      |
-| end_time                 |           |          |     |                 |                                                      |
-| diastolic                |           |          |     |                 |                                                      |
-| systolic                 |           |          |     |                 |                                                      |
-| heart_rate               |           |          |     |                 |                                                      |
-| weight                   |           |          |     |                 |                                                      |
-| height                   |           |          |     |                 |                                                      |
-| temperature              |           |          |     |                 | In celsius                                           |
-| spo2                     |           |          |     |                 |                                                      |
-| martial-status           | SMALLINT  |          |     |                 | How many child(ren) you are currently carrying (0..N)|
-| raspiratory_rate         |           |          |     |                 |                                                      |
-| last_deworming_date      |           |          |     |                 |                                                      |
-| currently_pregnant       |           |          |     |                 |                                                      |
-| currently_breast_feeding |           |          |     |                 |                                                      |
-| amount_of_child          |           |          |     |                 |                                                      |
-| amount_of_miscarriage    |           |          |     |                 |                                                      |
-| amount_of_abortion       |           |          |     |                 |                                                      |
-| last_menstrual_period    | DATE      |          |     |                 |                                                      |
+| Column                   | Data Type | Nullable | PK  | FK              | Remark                                                        |
+|--------------------------|-----------|----------|-----|-----------------|---------------------------------------------------------------|
+| triage_id                | TEXT      | No       | Yes |                 |                                                               |
+| user_id                  | TEXT      | No       |     | `Users.user_id` |                                                               |
+| start_time               | twtz      | No       |     |                 |                                                               |
+| end_time                 | twtz      | No       |     |                 |                                                               |
+| diastolic                | SMALLINT  | Yes      |     |                 |                                                               |
+| systolic                 | SMALLINT  | Yes      |     |                 |                                                               |
+| heart_rate               | SMALLINT  | Yes      |     |                 |                                                               |
+| weight                   | REAL      | Yes      |     |                 | In kg                                                         |
+| height                   | REAL      | Yes      |     |                 | In m                                                          |
+| temperature              | REAL      | Yes      |     |                 | In celsius                                                    |
+| spo2                     | SMALLINT  | Yes      |     |                 | In %                                                          |
+| martial_status           | SMALLINT  | Yes      |     |                 | 0 == never married, +1 = married, -1 = married, divorced, etc |
+| raspiratory_rate         | SMALLINT  | Yes      |     |                 | How many beats/minute                                         |
+| last_deworming_date      | DATE      | Yes      |     |                 |                                                               |
+| currently_pregnant       | SMALLINT  | Yes      |     |                 | How many child(ren) you are currently carrying (0..N)         |
+| currently_breast_feeding | BOOLEAN   | Yes      |     |                 |                                                               |
+| amount_of_child          | SMALLINT  | Yes      |     |                 |                                                               |
+| amount_of_miscarriage    | SMALLINT  | Yes      |     |                 |                                                               |
+| amount_of_abortion       | SMALLINT  | Yes      |     |                 |                                                               |
+| last_menstrual_period    | DATE      | Yes      |     |                 |                                                               |
 
 ### `11. Consultations`
 
 | Column            | Data Type | Nullable | PK  | FK                              | Remark                                        |
 |-------------------|-----------|----------|-----|---------------------------------|-----------------------------------------------|
 | consultation_id   | TEXT      | No       | Yes |                                 |                                               |
-| user_id           | TEXT      |          |     | `Users.user_id`                 |                                               |
-| start_time        |           |          |     |                                 |                                               |
-| end_time          |           |          |     |                                 |                                               |
-| medication_remark | TEXT      |          |     |                                 | The remark session O2O is currently using -_- |
-| diagnosis_id      | TEXT      |          |     | `Diagnoses.diagnosis_id`        |                                               |
-| perscription_id   | TEXT      |          |     | `Perscriptions.perscription_id` |                                               |
+| user_id           | TEXT      | No       |     | `Users.user_id`                 |                                               |
+| start_time        | twtz      | No       |     |                                 |                                               |
+| end_time          | twtz      | No       |     |                                 |                                               |
+| medication_remark | TEXT      | Yes      |     |                                 | The remark session O2O is currently using -_- |
+| diagnosis_id      | TEXT      | Yes      |     | `Diagnoses.diagnosis_id`        |                                               |
+| perscription_id   | TEXT      | Yes      |     | `Perscriptions.perscription_id` |                                               |
 
 ### `12. Pharmacies`
 
@@ -222,26 +222,26 @@
 
 ### `15. Inventories`
 
-| Column         | Data Type | Nullable | PK  | FK                          | Remark |
-|----------------|-----------|----------|-----|-----------------------------|--------|
-| inventory_id   | TEXT      | No       | Yes |                             |        |
-| name           | TEXT      |          |     |                             |        |
-| batch_number   | TEXT      |          |     |                             |        |
-| barcode_number | TEXT      |          |     |                             |        |
-| expiry_date    |           |          |     |                             |        |
-| medication_id  | TEXT      |          |     | `Medications.medication_id` |        |
+| Column         | Data Type | Nullable | PK  | FK                          | Remark                                                                         |
+|----------------|-----------|----------|-----|-----------------------------|--------------------------------------------------------------------------------|
+| inventory_id   | TEXT      | No       | Yes |                             |                                                                                |
+| name           | TEXT      | No       |     |                             |                                                                                |
+| batch_number   | TEXT      | Yes      |     |                             |                                                                                |
+| barcode_number | TEXT      | Yes      |     |                             |                                                                                |
+| expiry_date    | twtz      | Yes      |     |                             | Cause some may come with an exact exipry time -_-  <br> Null >> no expiry date |
+| medication_id  | TEXT      | Yes      |     | `Medications.medication_id` |                                                                                |
 
 ### `16. InventoryUpdates`
 
 | Column              | Data Type | Nullable | PK  | FK                          | Remark |
 |---------------------|-----------|----------|-----|-----------------------------|--------|
 | inventory_update_id | TEXT      | No       | Yes |                             |        |
-| inventory_id        | TEXT      |          |     | `Inventories.inventory_id`  |        |
-| new_value           |           |          |     |                             |        |
-| create_timestamp    |           |          |     |                             |        |
-| remark              | TEXT      |          |     |                             |        |
-| user_id             | TEXT      |          |     | `Users.user_id`             |        |
-| receipt_id          | TEXT      |          |     | `Receipts.reciept_id`       |        |
+| inventory_id        | TEXT      | No       |     | `Inventories.inventory_id`  |        |
+| user_id             | TEXT      | No       |     | `Users.user_id`             |        |
+| new_value           | INTEGER   | No       |     |                             |        |
+| create_timestamp    | twtz      | No       |     |                             |        |
+| remark              | TEXT      | Yes      |     |                             |        |
+| receipt_id          | TEXT      | Yes      |     | `Receipts.reciept_id`       |        |
 
 
 ### `17. Medications`

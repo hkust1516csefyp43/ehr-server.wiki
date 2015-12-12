@@ -41,16 +41,16 @@
 ### `2. Slums`
 - Store information of a "slum"
 
-| Column       | Data Type  | Nullable | PK  | FK | Remark           |
-|--------------|------------|----------|-----|----|------------------|
-| slum_id      | TEXT       | No       | Yes |    |                  |
-| active       | BOOLEAN    | No       |     |    | Default = `true` |
-| english_name | TEXT       | No       |     |    |                  |
-| native_name  | TEXT       | Yes      |     |    |                  |
-| latitude     | real       | Yes      |     |    |                  |
-| longitude    | real       | Yes      |     |    |                  |
-| country_id   | TEXT       | Yes      |     |    |                  |
-| last_visit   | twtz       | Yes      |     |    |                  |
+| Column       | Data Type | Nullable | PK  | FK                     | Remark           |
+|--------------|-----------|----------|-----|------------------------|------------------|
+| slum_id      | TEXT      | No       | Yes |                        |                  |
+| active       | BOOLEAN   | No       |     |                        | Default = `true` |
+| english_name | TEXT      | No       |     |                        |                  |
+| native_name  | TEXT      | Yes      |     |                        |                  |
+| latitude     | real      | Yes      |     |                        |                  |
+| longitude    | real      | Yes      |     |                        |                  |
+| country_id   | TEXT      | Yes      |     | `Countries.country_id` |                  |
+| last_visit   | twtz      | Yes      |     |                        |                  |
 
 ### `3. Relationships`
 - Define relationships between patients
@@ -94,9 +94,9 @@
 | birth_year       | INTEGER   | Yes      |     |                        | Patient can don't know their birth year  |
 | birth_month      | INTEGER   | Yes      |     |                        | Patient can don't know their birth month |
 | birth_date       | INTEGER   | Yes      |     |                        | Patient can don't know their birth date  |
-| gender_id        | TEXT      | Yes      |     |                        |                                          |
+| gender_id        | TEXT      | Yes      |     | `Genders.gender_id`    |                                          |
 | photo_id         | TEXT      | Yes      |     |                        |                                          |
-| slum_id          | TEXT      | Yes      |     |                        |                                          |
+| slum_id          | TEXT      | Yes      |     | `Slums.slum_id`        |                                          |
 | blood_type       | TEXT      | Yes      |     |                        |                                          |
 | create_timestamp |           | No       |     |                        |                                          |
 | last_seen        |           | No       |     |                        |                                          |
@@ -127,13 +127,13 @@
 
 ### `8. Comments`
 
-| Column           | Data Type | Nullable | PK  | FK              | Remark |
-|------------------|-----------|----------|-----|-----------------|--------|
-| comment_id       | TEXT      | No       | Yes |                 |        |
-| user_id          | TEXT      | No       |     | `Users.user_id` |        |
-| comment          | TEXT      | No       |     |                 |        |
-| create_timestamp | twtz      | No       |     |                 |        |
-| visit_id         | TEXT      | No       |     |                 |        |
+| Column           | Data Type | Nullable | PK  | FK                | Remark |
+|------------------|-----------|----------|-----|-------------------|--------|
+| comment_id       | TEXT      | No       | Yes |                   |        |
+| user_id          | TEXT      | No       |     | `Users.user_id`   |        |
+| comment          | TEXT      | No       |     |                   |        |
+| create_timestamp | twtz      | No       |     |                   |        |
+| visit_id         | TEXT      | No       |     | `Visits.visit_id` |        |
 
 ### `9. Visits`
 
@@ -182,8 +182,6 @@
 | start_time        | twtz      | No       |     |                                 |                                               |
 | end_time          | twtz      | No       |     |                                 |                                               |
 | medication_remark | TEXT      | Yes      |     |                                 | The remark session O2O is currently using -_- |
-| diagnosis_id      | TEXT      | Yes      |     | `Diagnoses.diagnosis_id`        |                                               |
-| perscription_id   | TEXT      | Yes      |     | `Perscriptions.perscription_id` |                                               |
 
 ### `12. Pharmacies`
 
@@ -330,7 +328,7 @@ Remark: Store different concentration(strength)/form of the same drug here
 | perscription_frequency_id | TEXT      | No       |     | `PerscriptionFrequencies.perscription_frequency` | How many hours between each dose <br> `NULL` == once only |
 | dosage                    | REAL      | No       |     |                                                  | per dose, not total                                       |
 | duration                  | INTEGER   | No       |     |                                                  | How many hours in total <br> e.g. 7 days = `168`          |
-| medication_route_id       | TEXT      | No       |     | `MedicationRoutes.medication_route_id`           |                                                           |
+| medication_route          | TEXT      | No       |     | `MedicationRoutes.medication_route`              |                                                           |
 | start_date                | DATE      | No       |     |                                                  | When should the patient start take the medication         |
 | create_timestamp          | twtz      | No       |     |                                                  |                                                           |
 | remark                    | TEXT      | Yes      |     |                                                  |                                                           |
@@ -360,7 +358,7 @@ Usage: Limit the amount of choices
 
 | Column              | Data Type | Nullable | PK  | FK | Remark              |
 |---------------------|-----------|----------|-----|----|---------------------|
-| medication_route_id | TEXT      | No       | Yes |    | e.g. `PO`/`PR`/`IM`       |
+| medication_route    | TEXT      | No       | Yes |    | e.g. `PO`/`PR`/`IM`       |
 | description         | TEXT      | No       |     |    | e.g. `PO` == `by mouth` |
 
 ### `29. PerscriptionFrequencies`
@@ -370,16 +368,30 @@ Usage: Limit the amount of choices
 | description            | TEXT      | No       |     |    | e.g. BID == Twice a day                                                    |
 | actual_amount_per_day  | REAL      | No       |     |    | Usage: inventory calculation </br> e.g. `1` >> consume 1 unit of medication per day (daily/every bedtime/etc); `0.1428` >> consume 0.1428 unit of medication per day (weekly/every sunday/etc) |
 
+### `30. TriagesVsChiefComplains`
+| Column            | Data Type | Nullable | PK  | FK                  | Remark |
+|-------------------|-----------|----------|-----|---------------------|--------|
+| tcc_id            | TEXT      | No       | Yes |                     |        |
+| triage_id         | TEXT      | No       |     | `Triages.triage_id` |        |
+| chief_complain_id | TEXT      | No       |     |                     |        |
+
+### `31. ConsultationsVsDiagnoses`
+| Column          | Data Type | Nullable | PK  | FK                              | Remark |
+|-----------------|-----------|----------|-----|---------------------------------|--------|
+| cd_id           | TEXT      | No       | Yes |                                 |        |
+| consultation_id | TEXT      | No       |     | `Consultations.consultation_id` |        |
+| diagnosis_id    | TEXT      | No       |     | `Diagnoses.diagnosis_id`        |        |
 
 ## SQL for creating tables (v2.0)
 ```sql
-(INSERT the whole thing from vertabelo to here)
+(INSERT the whole thing to here)
 ```
 
 ## SQL for inserting static values
 ```sql
 //Insert role admin
 //Insert countries
+//Create admin user
 //Insert Medication routes
 //Insert Perscription frequencies
 ```
@@ -388,7 +400,6 @@ Usage: Limit the amount of choices
 ```sql
 //Create other roles
 //Insert slums 
-//Create admin user
 //Insert chief complains
 //Insert diagnosis
 //Insert medication forms

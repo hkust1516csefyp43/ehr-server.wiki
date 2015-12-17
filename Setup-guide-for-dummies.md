@@ -52,6 +52,9 @@ We have created a image of a clean Portable Server. You can simple clone the dat
 	Fix IP
 		https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/
 		from now on, everything can be done though ssh in another computer
+	setup clock
+		http://feilipu.me/2014/12/21/ds3231-for-raspberry-pi/
+		http://www.drewkeller.com/blog/adding-hardware-clock-raspberry-pi-ds3231
 	
 4. Update Raspbian Jessie
 	

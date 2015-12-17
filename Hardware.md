@@ -2,7 +2,7 @@
 ## Provided by SIGHT@HKUST
 | Hardware                  | Quantity | Aprox. Price | Remark                                |
 |---------------------------|----------|--------------|---------------------------------------|
-| Fingerprint sensor        | 1        | USD$    50.0 | https://www.adafruit.com/products/751 |
+| Fingerprint sensor        | 1        | USD$    50.0 | https://www.adafruit.com/products/751 <br> Expensive shipping|
 | USD total                 |          | USD$    50.0 |                                       |
 | Arduino Uno               | 1        | RMB$    41.5 | Taobao: https://goo.gl/hbRJeQ         |
 | Raspberry Pi 2 Model B    | 1        | RMB$   184.9 | Taobao: https://goo.gl/wHqrG5         |

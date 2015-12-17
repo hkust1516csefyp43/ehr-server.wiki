@@ -382,6 +382,20 @@ Usage: Limit the amount of choices
 | consultation_id | TEXT      | No       |     | `Consultations.consultation_id` |        |
 | diagnosis_id    | TEXT      | No       |     | `Diagnoses.diagnosis_id`        |        |
 
+### `32. Allergens`
+
+The other type of allergen is medication allegens (in the `Medications` table)
+
+[Wikipedia](https://en.wikipedia.org/wiki/Allergen)
+
+`TODO more information about each allergen`
+
+| Column              | Data Type | Nullable | PK  | FK | Remark |
+|---------------------|-----------|----------|-----|----|--------|
+| allergen_id | TEXT      | No       | Yes |    |        |
+| name                | TEXT      | No       |     |    |        |
+| type | TEXT | Yes ||| Default = `Other` |
+
 ## SQL for creating tables (v2.0)
 ```sql
 (INSERT the whole thing to here)

@@ -150,28 +150,28 @@
 
 ### `10. Triages`
 
-| Column                   | Data Type | Nullable | PK  | FK              | Remark                                                        |
-|--------------------------|-----------|----------|-----|-----------------|---------------------------------------------------------------|
-| triage_id                | TEXT      | No       | Yes |                 |                                                               |
-| user_id                  | TEXT      | No       |     | `Users.user_id` |                                                               |
-| start_time               | twtz      | No       |     |                 |                                                               |
-| end_time                 | twtz      | No       |     |                 |                                                               |
-| diastolic                | SMALLINT  | Yes      |     |                 |                                                               |
-| systolic                 | SMALLINT  | Yes      |     |                 |                                                               |
-| heart_rate               | SMALLINT  | Yes      |     |                 |                                                               |
-| weight                   | REAL      | Yes      |     |                 | In kg                                                         |
-| height                   | REAL      | Yes      |     |                 | In m                                                          |
-| temperature              | REAL      | Yes      |     |                 | In celsius                                                    |
-| spo2                     | SMALLINT  | Yes      |     |                 | In %                                                          |
-| martial_status           | SMALLINT  | Yes      |     |                 | 0 == never married, +1 = married, -1 = married, divorced, etc |
-| raspiratory_rate         | SMALLINT  | Yes      |     |                 | How many beats/minute                                         |
-| last_deworming_date      | DATE      | Yes      |     |                 |                                                               |
-| currently_pregnant       | SMALLINT  | Yes      |     |                 | How many child(ren) you are currently carrying (0..N)         |
-| currently_breast_feeding | BOOLEAN   | Yes      |     |                 |                                                               |
-| amount_of_child          | SMALLINT  | Yes      |     |                 |                                                               |
-| amount_of_miscarriage    | SMALLINT  | Yes      |     |                 |                                                               |
-| amount_of_abortion       | SMALLINT  | Yes      |     |                 |                                                               |
-| last_menstrual_period    | DATE      | Yes      |     |                 |                                                               |
+| Column                   | Data Type | Nullable | PK  | FK                                  | Remark                                                |
+|--------------------------|-----------|----------|-----|-------------------------------------|-------------------------------------------------------|
+| triage_id                | TEXT      | No       | Yes |                                     |                                                       |
+| user_id                  | TEXT      | No       |     | `Users.user_id`                     |                                                       |
+| start_time               | twtz      | No       |     |                                     |                                                       |
+| end_time                 | twtz      | No       |     |                                     |                                                       |
+| diastolic                | SMALLINT  | Yes      |     |                                     |                                                       |
+| systolic                 | SMALLINT  | Yes      |     |                                     |                                                       |
+| heart_rate               | SMALLINT  | Yes      |     |                                     |                                                       |
+| weight                   | REAL      | Yes      |     |                                     | In kg                                                 |
+| height                   | REAL      | Yes      |     |                                     | In m                                                  |
+| temperature              | REAL      | Yes      |     |                                     | In celsius                                            |
+| spo2                     | SMALLINT  | Yes      |     |                                     | In %                                                  |
+| martial_status_id        | TEXT      | Yes      |     | `MaritalStatuses.marital_status_id` |                                                       |
+| raspiratory_rate         | SMALLINT  | Yes      |     |                                     | How many beats/minute                                 |
+| last_deworming_date      | DATE      | Yes      |     |                                     |                                                       |
+| currently_pregnant       | SMALLINT  | Yes      |     |                                     | How many child(ren) you are currently carrying (0..N) |
+| currently_breast_feeding | BOOLEAN   | Yes      |     |                                     |                                                       |
+| amount_of_child          | SMALLINT  | Yes      |     |                                     |                                                       |
+| amount_of_miscarriage    | SMALLINT  | Yes      |     |                                     |                                                       |
+| amount_of_abortion       | SMALLINT  | Yes      |     |                                     |                                                       |
+| last_menstrual_period    | DATE      | Yes      |     |                                     |                                                       |
 
 ### `11. Consultations`
 
@@ -283,6 +283,8 @@ Remark: Store different concentration(strength)/form of the same drug here
 
 ### `21. DiagnosisHistories`
 
+p.s. also include the "Previous Medical History" in the UI
+
 | Column               | Data Type | Nullable | PK  | FK                       | Remark |
 |----------------------|-----------|----------|-----|--------------------------|--------|
 | diagnosis_history_id | TEXT      | No       | Yes |                          |        |
@@ -346,11 +348,14 @@ e.g. `syrup` >> must be `mL` or `bottle`, unless someone POST a new one allowing
 | form               | TEXT      | No       |     |    | e.g. powder/tablet/bottle   |
 | unit               | TEXT      | No       |     |    | e.g. mL/bottle/bag/pill(粒) |
 
-### `27. MedicationsVsDiagnoses`
+### `27. MedicinesVsDiagnoses`
+
+We should probably skip this table for now
+
 | Column        | Data Type | Nullable | PK  | FK                          | Remark |
 |---------------|-----------|----------|-----|-----------------------------|--------|
 | md_id         | TEXT      | No       | Yes |                             |        |
-| medication_id | TEXT      | No       |     | `Medications.medication_id` |        |
+| medication_id | TEXT      | No       |     | `Medicines.medicinen_id` |        |
 | diagnosis_id  | TEXT      | No       |     | `Diagnoses.diagnosis_id`    |        |
 
 ### `28. MedicationRoutes`
@@ -390,11 +395,40 @@ The other type of allergen is medication allegens (in the `Medications` table)
 
 `TODO more information about each allergen`
 
+| Column              | Data Type | Nullable | PK  | FK | Remark            |
+|---------------------|-----------|----------|-----|----|-------------------|
+| allergen_id         | TEXT      | No       | Yes |    |                   |
+| name                | TEXT      | No       |     |    |                   |
+| type                | TEXT      | Yes      |     |    | Default = `Other` |
+
+### `33. MatitalStatuses`
 | Column              | Data Type | Nullable | PK  | FK | Remark |
 |---------------------|-----------|----------|-----|----|--------|
-| allergen_id | TEXT      | No       | Yes |    |        |
-| name                | TEXT      | No       |     |    |        |
-| type | TEXT | Yes ||| Default = `Other` |
+| marital_status_id   | TEXT      | No       | Yes |    |        |
+| marital_status      | TEXT      | No       |     |    |        |
+
+### `34. Screenings`
+| Column       | Data Type | Nullable | PK  | FK | Remark |
+|--------------|-----------|----------|-----|----|--------|
+| screening_id | TEXT      | No       | yes |    |        |
+| screening    | TEXT      | No       |     |    |        |
+
+### `35. TriagesVsScreenings`
+| Column       | Data Type | Nullable | PK  | FK                        | Remark |
+|--------------|-----------|----------|-----|---------------------------|--------|
+| tvs_id       | TEXT      | No       | Yes |                           |        |
+| triage_id    | TEXT      | No       |     | `Triages.triage_id`       |        |
+| screening_id | TEXT      | No       |     | `Screenings.screening_id` |        |
+
+### `36. TriagesVsDrugHistories`
+| Column      | Data Type | Nullable | PK  | FK                      | Remark |
+|-------------|-----------|----------|-----|-------------------------|--------|
+| tvdh_id     | TEXT      | No       | Yes |                         |        |
+| triage_id   | TEXT      | No       |     | `Triages.triage_id`     |        |
+| medicine_id | TEXT      | No       |     | `Medicines.medicine_id` |        |
+
+### `37. TriagesVsAllergens`
+
 
 ## SQL for creating tables (v2.0)
 ```sql

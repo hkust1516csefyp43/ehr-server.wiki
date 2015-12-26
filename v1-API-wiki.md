@@ -2,12 +2,10 @@
 
 ## How to access it
 
-`TODO 3 more app connecting to the same `
-
 | Environment                                              | HTTP  | Host                  | Port |
 |----------------------------------------------------------|-------|-----------------------|------|
-| [Production@Heroku]()                                    | https |                       | 443  |
-| [Stage@Heroku]()                                         | https |                       | 443  |
+| [Production@Heroku]()                                    | https | one2one.herokuapp.com | 443  |
+| [Stage@Heroku]()                                         | https | ehr-121.herokuapp.com | 443  |
 | [Demo/Development@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com | 443  |
 | [Local@WebStorm](http://localhost:3000)                  | http  | localhost             | 3000 |
 | Raspberry Pi                                             | http  | 192.168.0.123         | 3000 |
@@ -54,6 +52,10 @@ jshint database.js //just check that file
 Usage: Find errors in PostgreSQL *.sql file
 
 Installation: [Link to installation guide]()
+
+## Random tips
+- NEVER use `sudo npm install -save XXX`. It alters the permission of package.json and mess everything up
+- 
 
 ## Data format
 
@@ -501,6 +503,8 @@ Installation: [Link to installation guide]()
 - Sample response
 
 #### [Add new triage record] `POST /v1/visit/triage/:visit_id`
+- Logic
+    Add visit first, then attach the visit id to this API, and the backend will automatically attach the 2 together
 - Request
 
 	|Param                   |Optional|Type                         |Sample|Remark                             |

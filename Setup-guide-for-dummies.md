@@ -61,8 +61,11 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
        from now on, everything can be done though ssh in another computer
   6. setup clock
   
-       http://feilipu.me/2014/12/21/ds3231-for-raspberry-pi/
-       http://www.drewkeller.com/blog/adding-hardware-clock-raspberry-pi-ds3231
+       http://feilipu.me/2014/12/21/ds3231-for-raspberry-pi/  
+       http://www.drewkeller.com/blog/adding-hardware-clock-raspberry-pi-ds3231  
+       https://www.raspberrypi.org/documentation/configuration/config-txt.md  
+       http://www.patthoyts.tk/blog/using-a-ds3231-rtc-with-the-raspberry-pi-2.html  
+       [Not sure if this one is correct] https://nicegear.co.nz/blog/using-an-i2c-real-time-clock-rtc-with-a-raspberry-pi/  
 	
 ### 4. Update Raspbian Jessie
 	
@@ -75,9 +78,9 @@ sudo apt-get upgrade
   1. Git  
 		http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
   2. Postgres  
-		http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/
-		create superuser pi
-			http://stackoverflow.com/a/18708583/2384934
+       http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/  
+	   create superuser pi  
+         http://stackoverflow.com/a/18708583/2384934
   3. Node.js + npm 
   4. forever (global)  
 		http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application

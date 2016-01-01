@@ -52,3 +52,19 @@
 
 1. Install SourceTree (Git GUI client)
 2. Try Cloud9 IDE (mostly for website development only)
+
+### For EHR 2014
+#### Windows
+1. Install XAMPP
+2. Make sure everything runs  
+   you may need to change the ssl settings  
+   http://stackoverflow.com/questions/21182512/how-to-stop-vmware-port-error-of-443-on-xampp-control-panel-v3-2-1  
+3. go to phpMyAdmin
+4. Change password of localhost "root" to "1234"
+5. refresheh the browser. You should no longer have permission to access phpMyAdmin
+6. Shut Apache & MySQL down
+7. http://veerasundar.com/blog/2009/01/how-to-change-the-root-password-for-mysql-in-xampp/
+8. Check if you can access phpMyAdmin again
+9. Create new db "sight"
+9. Run the sql script from phpMyAdmin
+11. Done

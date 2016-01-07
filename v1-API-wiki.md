@@ -82,17 +82,22 @@ Installation: [Link to installation guide]()
 	<!-- - !#$%&'*+-/=?^_`{|}~ -->
 
 ### address
+- plain text
 
 ### phone
+- MUST NOT be any kind of number
+    - Phone number may start with "0"
+        - e.g. Phone number of One-2-One -_- 
 
 ### text
+- dah
 
 ### access_token
-- Random string with length of 255
+- Random string with length of (<255)
 - [Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)
 
 ### refresh_token
-- Random string with length of 255
+- Random string with length of (<255)
 
 ### station_integer
 | station     |id |

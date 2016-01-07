@@ -76,14 +76,17 @@ sudo apt-get upgrade
 
 ### 5. Install things to run the server app
   1. Git  
-		http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
+	   http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
   2. Postgres  
        http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/  
 	   create superuser pi  
          http://stackoverflow.com/a/18708583/2384934
   3. Node.js + npm 
+        Verison (that we have tested and works):
+          node.js: 5.2
+          npm:     3.5.2
   4. forever (global)  
-		http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
+        http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
 
 ### 6. Download and setup the server app
 ```

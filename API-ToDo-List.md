@@ -75,3 +75,21 @@
 	20. interim report
 	21. reflective journal
 	22. weekly report
+19. Synchronisation  
+    1. The logic behind syncronization  
+        1. Check if pg is running
+            1. if not, ERROR
+        2. Check if database "sight" exists
+            1. if not, skip to step 6
+        3. Check if schema "vX" exists
+            1. if not, skip to step 6
+        4. Check if there is anything left in the `to_be_sync` table
+            1. if yes, push each of them to heroku (`POST /vX/sync/`)
+        5. destroy the db "sight"
+        6. [`pg:pull`](https://devcenter.heroku.com/articles/heroku-postgresql#pg-push-and-pg-pull) the whole thing  
+            `PGUSER=????? PGPASSWORD=??????? heroku pg:pull HEROKU_POSTGRESQL_MEGENTA sight --app ehr-api`
+    2. System requirement
+        - Raspberry Pi 2 (ARMv7)
+        - `heroku-cli` installed and log-in  
+            `wget -O- https://toolbelt.heroku.com/install-ubuntu.sh | sh`
+        - `postgresql` installed

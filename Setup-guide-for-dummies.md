@@ -7,7 +7,7 @@ TODO connect to LEDs and buttons
 ### Must-have (in long term)
 1. Raspberry Pi
 - Power Supply
-- Micro SDHC Card
+- Micro SD(HC) Card
 
 ### Must-have (for setup)
 1. Monitor with HDMI
@@ -38,10 +38,7 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
    To start `TODO` 
 
 ### 3. Initial setups
-  1. Change keyboard layout
-  
-       http://raspberrypi.stackexchange.com/questions/10060/raspbian-keyboard-layout
-  2. raspi-config
+  2. Change configurations (`sudo raspi-config`)
   
        https://www.raspberrypi.org/documentation/configuration/raspi-config.md  
        Enable SSH  
@@ -49,18 +46,25 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
        Expand storage  
        Overclock if wanted  
        Raname if wanted  
+       Change keyboard layout
+       Change Timezone
+       
   3. Wi-Fi if needed
   
 	   https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
-  4. RHC
-  
-	   https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi/
   5. Fix IP
   
 	   https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/  
        from now on, everything can be done though ssh in another computer
-  6. setup clock
-  
+  6. setup clock  
+     1. Insert the RTC into the raspberry pi (like [this](http://ecx.images-amazon.com/images/I/61XtSzFMn3L._SY355_.jpg))  
+     2. `sudo nano /boot/config.txt` and add `dtoverlay=i2c-rtc,ds3231`
+     3. ???
+     4. set correct time to device be `sudo date -s "3 Nov 2013 10:18:00"` (Change to your date and time)
+     5. Set RTC to match with system clock with `sudo hwclock -w`
+
+
+		http://busybox.net/downloads/BusyBox.html#hwclock .
        http://feilipu.me/2014/12/21/ds3231-for-raspberry-pi/  
        http://www.drewkeller.com/blog/adding-hardware-clock-raspberry-pi-ds3231  
        https://www.raspberrypi.org/documentation/configuration/config-txt.md  
@@ -81,11 +85,23 @@ sudo apt-get upgrade
        http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/  
 	   create superuser pi  
          http://stackoverflow.com/a/18708583/2384934
-  3. Node.js + npm 
-        Verison (that we have tested and works):
-          node.js: 5.2
-          npm:     3.5.2
+  3. Node.js
+
+    Verison (that we have tested and works):  
+      node.js: 5.2  
+      npm:     3.5.2  
+               
+ ```
+  wget https://nodejs.org/dist/v4.0.0/node-v4.0.0-linux-armv7l.tar.gz
+  tar -xvf node-v4.0.0-linux-armv7l.tar.gz
+  cd node-v4.0.0-linux-armv7l
+  sudo cp -R * /usr/local/
+  ```
+  Update npm: `sudo npm install npm -g`
+
+  4. npm
   4. forever (global)  
+	`sudo npm install -g forever`  
         http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
 
 ### 6. Download and setup the server app

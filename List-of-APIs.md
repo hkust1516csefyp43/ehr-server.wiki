@@ -1,6 +1,7 @@
 # List of APIs needed
 
-To ricky: you can reorganize/rename/etc them if necessary. thx
+To ricky: you can reorganize/rename/etc them if necessary. thx. 
+And afterwards can you organize them for me? thanks
 
 - `GET /locations/clinics/`  
     - Get list of clinics name & id
@@ -21,12 +22,12 @@ To ricky: you can reorganize/rename/etc them if necessary. thx
             - clinic_id
             - device_id
         - response
-            - the whole user row - salt - processed_password
+            - the whole user row - salt - processed_password + list of permissions
     - Get user info (e.g. profile page in the app)
         - params/headers
             - access token
         - response
-            - the whole user row - salt - processed_password
+            - the whole user row - salt - processed_password + list of permissions
     - Refresh access token
         - params/headers
             - refresh token
@@ -64,3 +65,21 @@ To ricky: you can reorganize/rename/etc them if necessary. thx
     - Get list of notifications of someone else
         - params
             - access token with permission `access_any_notification`
+- `POST ?`
+    - New consultation
+        - should I just pass the whole prescriptions and other stuff 
+- `POST ?`
+    - upload file
+- `GET ?`
+    - download file
+- `GET ?`
+    - system status
+- `POST ?`
+    - add prescription
+- `PUT`
+    - flag a medication as not available/insufficient/available
+- `POST `
+    - new medication
+- `POST `    
+    - new medication variant (or whatever)
+    

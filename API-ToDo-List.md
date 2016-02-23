@@ -66,15 +66,8 @@
 		9. at least 1 letter
 	10. admin panel
 		11. nothing gets updated until the update button is pressed. 
-12. Ping SIGHT every week -_-
-	13. via viber -_-
 14. Scan everything
 	17. passport
-18. Connect report:
-	19. Learning contract
-	20. interim report
-	21. reflective journal
-	22. weekly report
 19. Synchronisation  
     1. The logic behind syncronization  
         1. Check if pg is running

@@ -1,17 +1,66 @@
 # List of APIs needed
 
-To ricky: you can reorganize them if necessary. thx
+To ricky: you can reorganize/rename/etc them if necessary. thx
 
 - `GET /locations/clinics/`  
-    - Get list of clinics name
+    - Get list of clinics name & id
+        - no params
     - Get list of clinics
-        - params
+        - params/headers
             - access token
 - `GET /locations/clinics/:id`
     - Get a clinic object
-        - params
+        - params/headers
             - access token
             - clinic id
 - `GET /users/`
     - Login
+        - params/headers
+            - username
+            - password
+            - clinic_id
+            - device_id
+        - response
+            - the whole user row - salt - processed_password
     - Get user info (e.g. profile page in the app)
+        - params/headers
+            - access token
+        - response
+            - the whole user row - salt - processed_password
+    - Refresh access token
+        - params/headers
+            - refresh token
+            - (now expired) access token
+            - device_id
+        - response
+            - (new) access token
+- `POST /users/`
+    - create new user
+- `PUT /users/`
+    - update user
+- `GET /patients/`
+    - Get list of patients
+- `GET /patients/:id`
+    - Get all info of a patient
+- `POST /visit/triage/`
+    - New patient & new visit & new triage
+- `POST /visit/triage/:id`
+    - Existing patient & new visit & new triage
+- `PUT ?` 
+    - Set API end points (edit `configs.json`)
+- `GET ?`
+    - Get list of keywords
+        -params
+            - access token
+            - category (optional)
+- `GET ?`
+    - Get list of blood types
+- `GET ?`
+    - Get list of genders
+- `GET ?`
+    - Get list of medications
+- `GET /users/notifications/:id`
+    - Get list of notifications of myself
+    - Get list of notifications of someone else
+        - params
+            - access token with permission `access_any_notification`

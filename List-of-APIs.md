@@ -72,6 +72,15 @@ And can you organize them for me? thanks
 - `POST ?`
     - New consultation
         - should I just pass the whole prescriptions and other stuff
+- `GET ?`
+    - get pdf/doc of a visit
+        - not sure what needs to be include but they want it anyway -_-
+            - libraries that might be useful
+                - https://github.com/open-xml-templating/docxtemplater
+                - https://github.com/Ziv-Barber/officegen
+                - https://github.com/vtloc/officegen
+                - https://github.com/MrRio/jsPDF
+                - https://github.com/kingsquare/node-livedocx
     
 #`medications.js` or sth else
 - `GET ?`
@@ -120,4 +129,7 @@ And can you organize them for me? thanks
             - 
 - `POST ?`
     - add prescription
-
+- `GET ?`
+    - daily report
+        - e.g. how many patients for a day, what kind of diseases they have, etc
+        - will provide excel template asap

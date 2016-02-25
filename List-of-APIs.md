@@ -135,7 +135,8 @@ And can you organize them for me? thanks
             - server app version
             - node.js version
             - system time
-            - 
+            - how long has the system been running
+            - etc
 - `POST ?`
     - add prescription
 - `GET ?`

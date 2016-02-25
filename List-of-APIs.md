@@ -33,12 +33,12 @@ And can you organize them for me? thanks
             - clinic_id
             - device_id
         - response
-            - the whole user row - salt - processed_password + list of permissions
+            - the whole user row - salt - processed_password + list of permissions + list of device_id of myself (same user_id)
     - Get user info (e.g. profile page in the app)
         - params/headers
             - access token
         - response
-            - the whole user row - salt - processed_password + list of permissions
+            - the whole user row - salt - processed_password + list of permissions + list of device_id of myself (same user_id)
     - Refresh access token
         - params/headers
             - refresh token
@@ -55,6 +55,15 @@ And can you organize them for me? thanks
     - Get list of notifications of someone else
         - params
             - access token with permission `access_any_notification`
+- `DELETE ?`
+    - revoke one of my token (same user_id)
+        - params
+            - username
+            - password
+- `?`
+    - add a device_id to blocked list
+- `?`
+    - revoke device_id from blocked list
 
 #`patients.js` or sth else
 - `GET /patients/`

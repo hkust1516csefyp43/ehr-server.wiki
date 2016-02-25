@@ -63,6 +63,8 @@ And can you organize them for me? thanks
     - Get all info of a patient
     
 #`visits.js` or sth else
+- `GET /visit/:id`
+    - get all info related to a visit (incl. all 3 stations if available)
 - `POST /visit/triage/`
     - New patient & new visit & new triage
 - `POST /visit/triage/:id`
@@ -75,30 +77,47 @@ And can you organize them for me? thanks
 - `GET ?`
     - Get list of medications
 - `PUT ?`
+    - edit medication variant (or whatever)
     - flag a medication variant (or whatever) as not available/insufficient/available
+- `PUT ?`
+    - edit a medication
 - `POST ?`
     - new medication
 - `POST ?`    
     - new medication variant (or whatever)
 
 #`TBC`
-- `PUT ?` 
-    - Set API end points (edit `configs.json`)
+- `PUT ?`
+    - Set API end points (edit `config.json`)
+        - Not sure if only 1 API for the whole `config.json` or 1 for each item 
 - `GET ?`
     - Get list of keywords
-        -params
+        - params
             - access token
             - category (optional)
+- `POST ?`
+    - Add new keyword
+- `PUT ?:id`
+    - edit a keyword
+- `DELETE ?:id`
+    - Delete keyword
 - `GET ?`
     - Get list of blood types
 - `GET ?`
     - Get list of genders
 - `POST ?`
+    - add new gender
+- `POST ?`
     - upload file
 - `GET ?`
     - download file
 - `GET ?`
-    - system status
+    - get system status
+        - response
+            - server app version
+            - node.js version
+            - system time
+            - 
 - `POST ?`
     - add prescription
 

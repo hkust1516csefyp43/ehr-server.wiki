@@ -19,6 +19,8 @@ And can you organize them for me? thanks
     - add clinics
 - `POST /locations/countries/`
     - add country
+- `PUT ?`
+    - update clinics (including deactiviating clinic)
 - `GET /locations/countries/`
     - get list of countries
 - `GET /locations/countries/:id`
@@ -60,10 +62,14 @@ And can you organize them for me? thanks
         - params
             - username
             - password
-- `?`
+- `POST ?`
     - add a device_id to blocked list
-- `?`
+- `DELETE ?`
     - revoke device_id from blocked list
+- `?`
+    - Logout (i.e. remove access & refresh tokens)
+- `POST ?`
+    - Add emergency contact
 
 #`patients.js` or sth else
 - `GET /patients/`
@@ -72,15 +78,23 @@ And can you organize them for me? thanks
     - Get all info of a patient
     
 #`visits.js` or sth else
-- `GET /visit/:id`
+- `GET /visits/:id`
     - get all info related to a visit (incl. all 3 stations if available)
-- `POST /visit/triage/`
+- `POST /visits/triages/`
     - New patient & new visit & new triage
-- `POST /visit/triage/:id`
+- `POST /visits/triages/:id`
     - Existing patient & new visit & new triage
-- `POST ?`
+- `POST /visits/consultations/`
     - New consultation
         - should I just pass the whole prescriptions and other stuff
+- `POST /visits/pharmacies/` 
+    - New pharmacy
+- `PUT /visits/triages/`
+- `PUT /visits/consultations/`
+- `PUT /visits/pharmacies/`
+- `DELETE /visits/triages/`
+- `DELETE /visits/consultations/`
+- `DELETE /visits/pharmacies/
 - `GET ?`
     - get pdf/doc of a visit
         - not sure what needs to be include but they want it anyway -_-
@@ -94,6 +108,12 @@ And can you organize them for me? thanks
 #`medications.js` or sth else
 - `GET ?`
     - Get list of medications
+- `GET ?:id`
+    - Get a medication and its variants
+- `GET ?`
+    - Get list of medicaiton variants of all medications
+- `GET ?:id`
+    - Get a medication variant
 - `PUT ?`
     - edit medication variant (or whatever)
     - flag a medication variant (or whatever) as not available/insufficient/available
@@ -103,6 +123,11 @@ And can you organize them for me? thanks
     - new medication
 - `POST ?`    
     - new medication variant (or whatever)
+- `DELETE ?:id`
+    - delete medication
+        - need to check if there is any medication variants left
+- `DELETE ?:id`
+    - delete medication variant
 
 #`TBC`
 - `PUT ?`
@@ -143,3 +168,9 @@ And can you organize them for me? thanks
     - daily report
         - e.g. how many patients for a day, what kind of diseases they have, etc
         - will provide excel template asap
+- `GET ?`
+    - monthly report
+- `?`
+    - Sync with cloud
+- `?`
+    - Get from cloud

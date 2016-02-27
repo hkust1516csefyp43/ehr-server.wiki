@@ -50,14 +50,22 @@ And can you organize them for me? thanks
             - (new) access token
 - `POST /users/`
     - create new user
-- `PUT /users/`
+- `PUT /users/:id`
     - update user
 - `GET /users/notifications/:id`
     - Get list of notifications of myself
     - Get list of notifications of someone else
         - params
             - access token with permission `access_any_notification`
-- `DELETE ?`
+- `PUT /users/notifications/:id`
+    - edit notification (incl. mark as read)
+- `POST /users/notifications/`            
+    - add notification (global)
+    - add notification (multiple users)
+    - add notification (1 user)
+- `DELETE /users/notifications/:id`
+    - delete notification
+- `DELETE /users/token/:id`
     - revoke one of my token (same user_id)
         - params
             - username
@@ -70,18 +78,34 @@ And can you organize them for me? thanks
     - Logout (i.e. remove access & refresh tokens)
 - `POST ?`
     - Add emergency contact
+- `GET /users/roles/`
+- `PUT /users/roles/:id`
+- `POST /users/roles/`
+- `DELETE /users/roles/:id` 
 
 #`patients.js` or sth else
 - `GET /patients/`
     - Get list of patients
 - `GET /patients/:id`
     - Get all info of a patient
+- `POST /patients/`
+    - add new patient
+- `PUT /patients/:id`
+    - update patient's static info
+- [not sure] `DELETE /patients/:id`
+    - declare patient is dead
+- `POST /documents/:id`
+    - add new document and attach to a patient (:id)
+- `GET /documents/:id`
+    - get a document by document_id
+- `PUT /documents/:id`
+    - edit a document by document_id
     
 #`visits.js` or sth else
 - `GET /visits/:id`
-    - get all info related to a visit (incl. all 3 stations if available)
-- `POST /visits/triages/`
-    - New patient & new visit & new triage
+    - get list of visits for a patient
+- `GET /visits/:uid/:vid`
+    - get all info of a visit
 - `POST /visits/triages/:id`
     - Existing patient & new visit & new triage
 - `POST /visits/consultations/`
@@ -106,27 +130,25 @@ And can you organize them for me? thanks
                 - https://github.com/kingsquare/node-livedocx
     
 #`medications.js` or sth else
-- `GET ?`
+- `GET /medications/`
     - Get list of medications
-- `GET ?:id`
+- `GET /medications/:id`
     - Get a medication and its variants
-- `GET ?`
+- `GET /medications/variants/`
     - Get list of medicaiton variants of all medications
-- `GET ?:id`
-    - Get a medication variant
-- `PUT ?`
+- `PUT /medications/variants/:id`
     - edit medication variant (or whatever)
     - flag a medication variant (or whatever) as not available/insufficient/available
-- `PUT ?`
+- `PUT /medications/:id`
     - edit a medication
-- `POST ?`
+- `POST /medications/`
     - new medication
-- `POST ?`    
+- `POST /medications/:id`
     - new medication variant (or whatever)
-- `DELETE ?:id`
+- `DELETE /medications/:id`
     - delete medication
         - need to check if there is any medication variants left
-- `DELETE ?:id`
+- `DELETE /medications/variants/:id`
     - delete medication variant
 
 #`TBC`
@@ -174,3 +196,5 @@ And can you organize them for me? thanks
     - Sync with cloud
 - `?`
     - Get from cloud
+- `GET ?/ehr.apk/`
+    - Get ehr.apk (the latest version)

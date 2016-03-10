@@ -1,13 +1,17 @@
 # Setup guide for dummies
 
-TODO write a tutorial for people who knows little to nothing about programming
-TODO connect to LEDs and buttons
-
 ## Hardware you'll need
 ### Must-have (in long term)
 1. Raspberry Pi
-- Power Supply
-- Micro SD(HC) Card
+    - 2 Model B
+    - 3 Model B
+- Power Supply for Raspberry Pi
+    - Please check the Raspberry Pi Foundation for the specification
+- Micro SDHC/SDXC Card  
+   - At least 8GB
+- Ethernet cable (RJ-45) or Wi-Fi dongle
+    - Cat5 is enough
+    - Not all Wi-Fi dongle works. Check with your vender to ensure compatibility.
 
 ### Must-have (for setup)
 1. Monitor with HDMI
@@ -20,8 +24,8 @@ TODO connect to LEDs and buttons
 1. Case for Raspberry Pi
 
 ## Step-by-step guide A
-We have created a image of a clean Portable Server. You can simple clone the data into your choice of memory card and get everything up and running in no time
-
+`TODO`   
+We have created a image of a clean Portable Server. You can simple clone the data into your choice of memory card and get everything up and running in no time  
 https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 
 ## Step-by-step guide B 
@@ -29,33 +33,41 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 ### 1. Operating System Installation
 
    Since Raspberry Pi basically a computer, it will need an Operating System to make it up and running. In your day to day computer, it would be Windows or Mac OS X. But this guy runs a specific OS called "Raspbian", and here's how you can download and install it into your memory card:
-   
    https://www.raspberrypi.org/downloads/raspbian/
    https://www.raspberrypi.org/documentation/installation/installing-images/mac.md
+   
+   You can also user NOOBS to install Raspbian Jessie to your Raspberry Pi:
 
 ### 2. Startup your newly installed Raspberry Pi
 
-   To start `TODO` 
+   1. Plug in MicroSDHC card to the Raspberry Pi
+   2. Plug in Keyboard, mouse (and Wi-Fi dongle/ethernet cable)
+   3. Plug in power  
+      It will power on the moment it got power 
+   4. You are good to go!
+      Feel free to explore a bit, such as type `startx` to enter the desktop environment.    
 
 ### 3. Initial setups
-  2. Change configurations (`sudo raspi-config`)
-  
-       https://www.raspberrypi.org/documentation/configuration/raspi-config.md  
-       Enable SSH  
-       Disable Overscan if needed  
-       Expand storage  
-       Overclock if wanted  
-       Raname if wanted  
-       Change keyboard layout
-       Change Timezone
+  1. After a minute or 2 of lines of things flying across the screen, login with username `pi` and password `raspberry`
+  2. Change configurations (`sudo raspi-config`)  `TODO now there GUI for that`  
+    Type this into the screen:  
+         `sudo raspi-config`
+    A blue-ish screen will show up, with dozens of options. This allows you to configure the basics of the Pi. Click [here](https://www.raspberrypi.org/documentation/configuration/raspi-config.md) to learn more. Now please do the following: 
+       2. Enable SSH  
+       4. Expand storage
+       7. Change keyboard layout
+       8. Change Timezone  
+       3. Disable Overscan if needed  
+       5. Overclock if wanted  
+       6. Raname if wanted  
        
-  3. Wi-Fi if needed
-  
-	   https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
-  5. Fix IP
-  
+  3. Wi-Fi if needed  
+  Setting up the server software requires internet access. If you only have access to Wi-Fi, you can get a Wi-Fi dongle for Raspberry Pi 2 Model B. Wi-Fi has been built in for Raspbery Pi 3 Model B.  
+  https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md  
+  You can also set it up through the desktop environment
+  5. Fix IP  
 	   https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/  
-       from now on, everything can be done though ssh in another computer
+       from now on, everything can be done though ssh in another computer within your local network (iff your network environment allows it)
   6. setup clock  
      1. Insert the RTC into the raspberry pi (like [this](http://ecx.images-amazon.com/images/I/61XtSzFMn3L._SY355_.jpg))  
      2. `sudo nano /boot/config.txt` and add `dtoverlay=i2c-rtc,ds3231`

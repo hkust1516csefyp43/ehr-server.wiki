@@ -5,7 +5,6 @@
 | Environment                                              | HTTP  | Host                  | Port |
 |----------------------------------------------------------|-------|-----------------------|------|
 | [Production@Heroku]()                                    | https | one2one.herokuapp.com | 443  |
-| [Stage@Heroku]()                                         | https | ehr-121.herokuapp.com | 443  |
 | [Demo/Development@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com | 443  |
 | [Local@WebStorm](http://localhost:3000)                  | http  | localhost             | 3000 |
 | Raspberry Pi                                             | http  | 192.168.0.123         | 3000 |
@@ -16,14 +15,7 @@
 
 #### Postman
 
-- What is it?
-- How to install it?
-- How to use it?
-
 #### JMeter
-- What is it?
-- How to install it?
-- How to use it?
 
 ### Coding
 
@@ -56,8 +48,6 @@ Installation: [Link to installation guide]()
 ## Random tips
 
 - NEVER use `sudo npm install -save XXX`. It alters the permission of package.json and mess everything up
-
-- 
 
 ## Data format
 

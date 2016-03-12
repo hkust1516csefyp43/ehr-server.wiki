@@ -1,31 +1,54 @@
-# Setup guide for dummies
-
 This document is here to guide (almost) everyone to setup their EHR/Easymed server.
 
-## The core concept
+The core concept
+==================
 EHR/Easymed is a system that allows users to access patients' medical history, even in places where internet access is not available (You do need hardware for that though). The system consists of 2 sides: mobile apps and server software. 
 
-### Server software
-
-### Mobile apps
-The iOS and Android mobile apps will 
-
-### How does it work?
+## How does it work?
 If internet access is available, the mobile apps can just go to the internet to access the medical record. But when it is not available/not stable enough/not fast enough, you can follow this guide to setup your own portable server to use it in those places.   
 
 Imagine this: you are in a small town, origionally there are people from UPS/FedEx/etc to deliver mails for you guys, allowing you guys to communicate with people outside your small town. But one day, a horriable storm causes landslides, which block those companies to deliver mails and packages from and to your town. It is not forever, but in the meantime you guys still needs mails and packages to be deliver within the slum, and some of the citizens form a group to do that. You can call them, and they will deliver the mail and package to anywhere within this town. 
 
-This is basically how this system works during offline mode: the server hardware set(local mailman) will enable different devices(citizens) to pass data from one to another, even when internet is not available. More specifically, your iOS/Android-powered devices connects to the server hardware set's Wi-Fi router, and it will communicate with the server to get the data it wants. 
+This is basically how this system works during offline mode: the server hardware set(local mailman) will enable different devices(citizens) to pass data from one to another, even when internet is not available. More specifically, your iOS/Android-powered devices connects to the server hardware set's Wi-Fi router, and it will communicate with the server to get the data it wants.
 
-## Hardware you'll need
-### Must-have (in long term)
-These are the hardwares you will need in the server hardware set:
-1. Raspberry Pi (2 or 3) Model B  
-    (insert link and image here)  
-    >TL;DR: Raspbery Pi is basically a computer, and it will be running the server software. Get the Pi 2 or Pi 3.
+
+## Server software
+TBC
+<!--- TODO -->
+
+## Mobile apps
+The iOS and Android mobile apps will ......
+<!--- TODO -->
+
+## Server hardware set (SHS)
+This set contains a bunch of electronics to work together, they include:
+- Wireless router
+- Battery for Wireless router
+- Raspberry Pi
+- Battery for Raspberry Pi
+- Ethernet Cable
+
+We will explain how they work together below.
+<!--- TODO insert a graph of which connect to which -->
+
+## Mobile devices
+i.e. smartphones and tablets with Wi-Fi capability
+You will need to install the mobile app on your iOS/Android powered devices. The requirements are listed as below: 
+
+For Android devices, we only support those running Android 4.0.3 or newer. If you want to check what version your device is, click [here](http://whatismyandroidversion.com) to see.   
+For iOS devices, we only support those running iOS 9 or newer. Please refer to [the list on the right from wikipedia](https://en.wikipedia.org/wiki/IOS_9) on which device is competiable. Of course the device is compatible doesn't mean it is running that. Go check if it is runnin the latest version in `Settings>General>About` 
+
+Hardware you'll need
+=========================
+## Must-have (in long term)
+These are the hardwares you will need in the SHS:  
+- Raspberry Pi (2 or 3) Model B  
+  (insert link and image here)  
+    > TL;DR: Raspbery Pi is basically a computer, and it will be running the server software. Get the Pi 2 or Pi 3.
     
-     Raspberry Pi are a series of Single Board Computer (SBC) that are design to be hackable and affordable. Since they are computer (hence SBC), they have basically the same components as your modern smartphone. You will load a Operating System (e.g. Windows 7/8/10, Mac OS X) to the Pi. The  operating is call Raspbian (more specifically, Raspbian Jessie, but we wil talk about that later), and it will allow you to load our software on top of it.  
-     Currently there are a 8 different models of Raspberry Pi, and theoretically it works on all of them. But due to a lot of reasons (see list below), we only suggest to use it on 2 of the models: Raspberry Pi 2 Model B and Raspberry Pi 3 Model B.  
+   Raspberry Pi are a series of Single Board Computer (SBC) that are design to be hackable and affordable. Since they are computer (hence SBC), they have basically the same components as your modern smartphone. You will load a Operating System (e.g. Windows 7/8/10, Mac OS X) to the Pi. The  operating is call Raspbian (more specifically, Raspbian Jessie, but we wil talk about that later), and it will allow you to load our software on top of it.  
+   
+   Currently there are a 8 different models of Raspberry Pi, and theoretically it works on all of them. But due to a lot of reasons (see list below), we only suggest to use it on 2 of the models: Raspberry Pi 2 Model B and Raspberry Pi 3 Model B.  
 
 | Device                      | Suggest | Tested | Reason                                                                                                                                                         |
 |-----------------------------|---------|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -38,36 +61,36 @@ These are the hardwares you will need in the server hardware set:
 | Raspberry Pi 2 Model B      | ✅       | ✅      | Comparatively good performance, have all that ports we need                                                                                                    |
 | Raspberry Pi 3 Model B      | ✅       | ❌      | It is so new that we haven't got one ourselves yet. It should deliver the best performance among all these devices.                                            |
 
-
 - Power Supply for Raspberry Pi
-    
     - Please check the Raspberry Pi Foundation for the specification
 - Micro SDHC/SDXC Card  
    - At least 8GB
 - Ethernet cable (RJ-45) or Wi-Fi dongle
     - Cat5 is enough
-    - Not all Wi-Fi dongle works. Check with your vender to ensure compatibility.
+    - Not all Wi-Fi dongle works. Check with your vender to ensure compatibility. (paste link here)
 - Router w/ Wi-Fi capability
 
-### Must-have (for setup)
-These are the hardware you will need to setup the server hardware set. 
+## Must-have (for setup)
+These are the hardware you will need to setup the SHS 
 1. Monitor with HDMI
 -  USB keyboard
 -  USB mouse
 - Another computer
 - MicroSDHC Card reader
 
-### Optional Hardware
+## Optional Hardware
 1. Case for Raspberry Pi
 
-## Step-by-step guide A
+Step-by-step guide A
+===============================
 `TODO`   
 We have created a image of a clean Portable Server. You can simple clone the data into your choice of memory card and get everything up and running in no time  
 https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 
-## Step-by-step guide B 
+Step-by-step guide B
+=============================== 
 
-### 1. Operating System Installation
+## 1. Operating System Installation
 
    Since Raspberry Pi basically a computer, it will need an Operating System to make it up and running. In your day to day computer, it would be Windows or Mac OS X. But this guy runs a specific OS called "Raspbian", and here's how you can download and install it into your memory card:
    https://www.raspberrypi.org/downloads/raspbian/
@@ -75,7 +98,7 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
    
    You can also user NOOBS to install Raspbian Jessie to your Raspberry Pi:
 
-### 2. Startup your newly installed Raspberry Pi
+## 2. Startup your newly installed Raspberry Pi
 
    1. Plug in MicroSDHC card to the Raspberry Pi
    2. Plug in Keyboard, mouse (and Wi-Fi dongle/ethernet cable)
@@ -84,7 +107,7 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
    4. You are good to go!
       Feel free to explore a bit, such as type `startx` to enter the desktop environment.    
 
-### 3. Initial setups
+## 3. Initial setups
   1. After a minute or 2 of lines of things flying across the screen, login with username `pi` and password `raspberry`
   2. Change configurations (`sudo raspi-config`)  `TODO now there GUI for that`  
     Type this into the screen:  
@@ -120,14 +143,14 @@ https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
        http://www.patthoyts.tk/blog/using-a-ds3231-rtc-with-the-raspberry-pi-2.html  
        [Not sure if this one is correct] https://nicegear.co.nz/blog/using-an-i2c-real-time-clock-rtc-with-a-raspberry-pi/  
 	
-### 4. Update Raspbian Jessie
+## 4. Update Raspbian Jessie
 	
 ```
 sudo apt-get update
 sudo apt-get upgrade
 ```
 
-### 5. Install things to run the server app
+## 5. Install things to run the server app
   1. Git  
 	   http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
   2. Postgres  
@@ -152,14 +175,14 @@ sudo apt-get upgrade
 	`sudo npm install -g forever`  
         http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
 
-### 6. Download and setup the server app
+## 6. Download and setup the server app
 ```
 git clone			   //it will run for a while
 sudo npm install        //it will run for quite a while
 npm start
 ```
 
-### 7. Startup script
+## 7. Startup script
 
    https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=59960
 ```
@@ -168,11 +191,12 @@ cd ehr-server/
 npm start
 ```
 
-### 8. Create mirror of SD card
+## 8. Create mirror of SD card
    https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
    Physically get the disk out
     
-## Optional things you can do
+Optional things you can do
+====================
 
 1. USB Tethering
 

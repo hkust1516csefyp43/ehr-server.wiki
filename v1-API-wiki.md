@@ -1,3 +1,6 @@
+#Deprecated
+Please refer to v2 API wiki from now on
+
 # Basic information
 
 ## How to access it

@@ -1,19 +1,56 @@
 # Setup guide for dummies
 
+This document is here to guide (almost) everyone to setup their EHR/Easymed server.
+
+## The core concept
+EHR/Easymed is a system that allows users to access patients' medical history, even in places where internet access is not available (You do need hardware for that though). The system consists of 2 sides: mobile apps and server software. 
+
+### Server software
+
+### Mobile apps
+The iOS and Android mobile apps will 
+
+### How does it work?
+If internet access is available, the mobile apps can just go to the internet to access the medical record. But when it is not available/not stable enough/not fast enough, you can follow this guide to setup your own portable server to use it in those places.   
+
+Imagine this: you are in a small town, origionally there are people from UPS/FedEx/etc to deliver mails for you guys, allowing you guys to communicate with people outside your small town. But one day, a horriable storm causes landslides, which block those companies to deliver mails and packages from and to your town. It is not forever, but in the meantime you guys still needs mails and packages to be deliver within the slum, and some of the citizens form a group to do that. You can call them, and they will deliver the mail and package to anywhere within this town. 
+
+This is basically how this system works during offline mode: the server hardware set(local mailman) will enable different devices(citizens) to pass data from one to another, even when internet is not available. More specifically, your iOS/Android-powered devices connects to the server hardware set's Wi-Fi router, and it will communicate with the server to get the data it wants. 
+
 ## Hardware you'll need
 ### Must-have (in long term)
-1. Raspberry Pi
-    - 2 Model B
-    - 3 Model B
+These are the hardwares you will need in the server hardware set:
+1. Raspberry Pi (2 or 3) Model B  
+    (insert link and image here)  
+    >TL;DR: Raspbery Pi is basically a computer, and it will be running the server software. Get the Pi 2 or Pi 3.
+    
+     Raspberry Pi are a series of Single Board Computer (SBC) that are design to be hackable and affordable. Since they are computer (hence SBC), they have basically the same components as your modern smartphone. You will load a Operating System (e.g. Windows 7/8/10, Mac OS X) to the Pi. The  operating is call Raspbian (more specifically, Raspbian Jessie, but we wil talk about that later), and it will allow you to load our software on top of it.  
+     Currently there are a 8 different models of Raspberry Pi, and theoretically it works on all of them. But due to a lot of reasons (see list below), we only suggest to use it on 2 of the models: Raspberry Pi 2 Model B and Raspberry Pi 3 Model B.  
+
+| Device                      | Suggest | Tested | Reason                                                                                                                                                         |
+|-----------------------------|---------|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Raspberry Pi Model A        | ❌       | ❌      | Slow and lack ports                                                                                                                                            |
+| Raspberry Pi Model A+       | ❌       | ❌      | Slow and lack ports                                                                                                                                            |
+| Raspberry Pi Compute Module | ❌       | ❌      | No ports, bad performance and only can be purchased in batches of 100                                                                                          |
+| Raspberry Pi Zero           | ❌       | ❌      | It is super cheap, but it is A) super hard to get, B) perform not as good as 2 and 3, and C) it lacks so many ports that it may cost even more then the 2 or 3 |
+| Raspberry Pi Model B        | ❌       | ❌      | Slow and lack ports                                                                                                                                            |
+| Raspberry Pi Model B+       | ❌       | ❌      | Comparatively slow. If you are really trying to save any dollar you have, you can consider this one. (USD$25 vs USD$35 of 2 and 3)                             |
+| Raspberry Pi 2 Model B      | ✅       | ✅      | Comparatively good performance, have all that ports we need                                                                                                    |
+| Raspberry Pi 3 Model B      | ✅       | ❌      | It is so new that we haven't got one ourselves yet. It should deliver the best performance among all these devices.                                            |
+
+
 - Power Supply for Raspberry Pi
+    
     - Please check the Raspberry Pi Foundation for the specification
 - Micro SDHC/SDXC Card  
    - At least 8GB
 - Ethernet cable (RJ-45) or Wi-Fi dongle
     - Cat5 is enough
     - Not all Wi-Fi dongle works. Check with your vender to ensure compatibility.
+- Router w/ Wi-Fi capability
 
 ### Must-have (for setup)
+These are the hardware you will need to setup the server hardware set. 
 1. Monitor with HDMI
 -  USB keyboard
 -  USB mouse
@@ -97,11 +134,10 @@ sudo apt-get upgrade
        http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/  
 	   create superuser pi  
          http://stackoverflow.com/a/18708583/2384934
-  3. Node.js
-
+  3. Node.js  
     Verison (that we have tested and works):  
-      node.js: 5.2  
-      npm:     3.5.2  
+         node.js: 5.2  
+         npm:     3.5.2  
                
  ```
   wget https://nodejs.org/dist/v4.0.0/node-v4.0.0-linux-armv7l.tar.gz
@@ -109,8 +145,8 @@ sudo apt-get upgrade
   cd node-v4.0.0-linux-armv7l
   sudo cp -R * /usr/local/
   ```
-  Update npm: `sudo npm install npm -g`
-
+  Update npm: `sudo npm install npm -g`  
+`TODO new tutorial for Pi2/3`: http://thisdavej.com/beginners-guide-to-installing-node-js-on-a-raspberry-pi/
   4. npm
   4. forever (global)  
 	`sudo npm install -g forever`  

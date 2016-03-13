@@ -1,13 +1,9 @@
 # TODO list / notes
 1. Ask how they actually want to use everything
-   1. UI
-   2. Is every field in last year's implementation actually reasonable
    3. blood suger @ triage?
    4. some people just come to triage to get measure
 	   1. API have a next_station input param?
    5. how to deal with super old paper record?
-   6. is tag number the best solution?
-	   1. how about fingerprint scanner for every station (if it works)
    7. What have failed
 	   1. network (router, wifi on computer, etc)
 	   2. fingerprint
@@ -30,34 +26,7 @@
 			   12. e.g. water proof everything
 2. Before final deliverary, use cache library to increase API performance
    1. be careful about the logic (data integrity)
-3. Fingerprint logic
-	1. Enrollment
-		1. Phone send signal to scanner (via bluetooth)
-		2. Start enrollment process
-		3. User ask patient to scan fingerprint (guided by the app)
-		4. User ask patient to lift finger
-		5. User ask patient to place the same finger for confirmation
-		6. if match, continue;
-		7. if not, allow user to skip to another finger or cancel
-		8. if scanned at least 3 finger (or force proceed), continue;
-		9. if not, go back to step 3
-		10. phone send every template to db
-	2. Search
-		1.  Phone ask user to minimize possible choices
-			- which finger (compulsary?)
-			- gender
-			- name
-			- age (or age range)
-			- last visit
-			- etc
-		2. phone gets templates from server
-		3. phone send signal to scanner (via bluetooth) to scan fingerprint
-		4. phone sends a template to fingerprint scanner
-		5. check if that template match the fingerprint
-		6. if not, go to 4 and repeat until no more fingerprints
-		7. TBC
-4. check [node pg native](https://github.com/brianc/node-pg-native
-)
+4. check [node pg native](https://github.com/brianc/node-pg-native)
    1. increase performance?
 5. Some of last year's implamentation
 	6. Reports in xlsx

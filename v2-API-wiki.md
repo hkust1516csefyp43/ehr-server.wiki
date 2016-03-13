@@ -64,7 +64,7 @@ Installation: [Link to installation guide]()
 - Sample:
 	- !#$%&'*+7OPLKJHGFDSAZjhgfdsazxcvbnm -->
 
-### email
+### email (text)
 - Minimal length is 3
 - Must contain "@" not as the first nor last character
 - "." Must not be the first nor last character
@@ -74,20 +74,21 @@ Installation: [Link to installation guide]()
 	- 0-9
 	<!-- - !#$%&'*+-/=?^_`{|}~ -->
 
-### address
+### address (text)
 
-### phone
+### phone (text)
+- No standard format
 
 ### text
 
-### access_token
+### access_token (text)
 - Random string with length of 255
 - [Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)
 
-### refresh_token
+### refresh_token (text)
 - Random string with length of 255
 
-### station_integer
+### station_integer (smallint)
 | station     |id |
 |-------------|---|
 | Triage      |`1`|

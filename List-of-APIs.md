@@ -1,8 +1,3 @@
-# List of APIs needed
-
-To ricky: you can reorganize/rename/etc them if necessary.   
-And can you organize them for me? thanks
-
 #`locations.js` or sth else
 - `GET /locations/clinics/`  
     - Get list of clinics name & id
@@ -150,6 +145,18 @@ And can you organize them for me? thanks
         - need to check if there is any medication variants left
 - `DELETE /medications/variants/:id`
     - delete medication variant
+    
+#`blood_types.js`
+- [DONE] `GET /blood_types/`
+    - Get list of blood types
+- [DONE] `GET /blood_types/:id`
+    - Get ablood type by id
+- [Almost DONE] `PUT /blood_types/:id`
+    - Edit a blood type by id
+- [Almost DONE] `POST /blood_types/`
+    - Add a blood type
+- [Delete] `DELETE /blood_types/:id`
+    - Delete a blood type by id
 
 #`TBC`
 - `PUT ?`
@@ -166,8 +173,6 @@ And can you organize them for me? thanks
     - edit a keyword
 - `DELETE ?:id`
     - Delete keyword
-- `GET ?`
-    - Get list of blood types
 - `GET ?`
     - Get list of genders
 - `POST ?`

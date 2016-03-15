@@ -121,5 +121,20 @@ Installation: [Link to installation guide]()
 Detail
 ==================
 
-# `visit.js`
+## By files
 
+## By tasks
+
+| Task                                                             | [HTTPie](https://github.com/jkbrzt/httpie)                              | URL                                                                              | Remark                                 |
+|------------------------------------------------------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------------------------------|
+| Login                                                            |                                                                         |                                                                                  |                                        |
+| Get the list of post-triage station patients from a clinic       | `http localhost:3000/v2/patient/ token==1 next_station==1 clinic_id==2` | https://ehr-testing.herokuapp.com/v2/patient/?token=1&next_station=1&clinic_id=2 | The header will be moved to the header |
+| Get the list of pre-consultation station patients from a clinic  | ditto                                                                   | ditto                                                                            | ditto                                  |
+| Get the list of all patients from a clinic                       | `http localhost:3000/v2/patient/ token==1 clinic_id==2`                 | https://ehr-testing.herokuapp.com/v2/patient/?token=1&clinic_id=2                | The header will be moved to the header |
+| Get the list of post-consultation station patients from a clinic | `http localhost:3000/v2/patient/ token==1 next_station==2 clinic_id==2` | https://ehr-testing.herokuapp.com/v2/patient/?token=1&next_station=2&clinic_id=2 | The header will be moved to the header |
+| Get the list of pre-pharmacy patients from a clinic              | ditto                                                                   | ditto                                                                            | ditto                                  |
+| Get the list of all of today's patients from a clinic            |                                                                         |                                                                                  |                                        |
+| Get the list of blood types                                      | `http localhost:3000/v2/blood_types/ token:1`                           | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
+| Get a blood type by id                                           | `http localhost:3000/v2/blood_types/1 token:1`                          | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
+| Edit a bloog type by id                                          | `http PUT localhost:3000/v2/blood_types/1 token:1 blood_type=O2`        | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
+| Add a new blood type                                             | `http POST localhost:3000/v2/blood_types/ token:1 blood_type=Z`         | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |

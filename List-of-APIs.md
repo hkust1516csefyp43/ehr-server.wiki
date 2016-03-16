@@ -231,9 +231,9 @@ if (access token exist in header) {
 	    "select user.*, role.*, token.* where user_id=the user id in token" >> callback{
         	return result	
         }
-} else if (refresh token exist in header) {
+} else if (refresh token & device_id exist in header) {
 	//give new access token
-    
+    UPDATE access token where device_id = sth1 & refresh_token = sth2
 } else if (username & pw & device_id are all NOT null) {
 	//login logic
     select salt, pp from user where username = username >> callback {

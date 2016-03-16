@@ -222,3 +222,47 @@
     - Get from cloud
 - `GET ?/ehr.apk/`
     - Get ehr.apk (the latest version)
+    
+# `login.js`?
+``` 
+if (access token exist in header) {
+	//get user logic
+    check permission >> callback
+	    "select user.*, role.*, token.* where user_id=the user id in token" >> callback{
+        	return result	
+        }
+} else if (refresh token exist in header) {
+	//give new access token
+    
+} else if (username & pw & device_id are all NOT null) {
+	//login logic
+    select salt, pp from user where username = username >> callback {
+      calculate pp and compare
+      if (correct) {
+          access token = random string
+          refresh token = random string
+          UPDATE access token & refresh_token where device_id=sth >> callback {
+          	if (empty) {	//update failure
+            	INSERT access token & refresh_token where device_id=sth >> callback {
+                	if (!empty) {		//insert successful
+                    	"select user.*, role.*, token.* where user_id=the user id in token" >> callback {
+		                	return result	
+        		        }
+                    } else {			//insert failure
+                    	5XX
+                    }
+                }
+            } else {		//update successful
+            	"select user.*, role.*, token.* where user_id=the user id in token" >> callback {
+                	return result	
+                }
+            }
+          }
+      } else {
+          4XX
+      }
+    }
+} else {
+	4XX
+}
+```

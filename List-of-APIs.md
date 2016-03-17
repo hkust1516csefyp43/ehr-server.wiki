@@ -11,9 +11,21 @@
     - Edit a blood type by id
 - [Almost DONE] `POST /blood_types/`
     - Add a blood type
-- [Delete] `DELETE /blood_types/:id`
+- [?] `DELETE /blood_types/:id`
     - Delete a blood type by id
 
+#`clinics.js`
+- [DONE] `GET /clinics/`
+    - [DONE] get list of clinics name and id
+    - [DONE] get list of clinics
+- [DONE] `GET /clinics/:id`
+    - Get clinic according to id
+- [DONE] `POST /clinics/`
+    - Create new clinic
+- [DONE] `PUT /clinics/:id`
+    - edit clinic according to id
+- [DONE] `DELETE /clinics/:id`
+    - delete clinic according to id
 
 #`suitcases.js`
 - [DONE] `GET /suitcases/`

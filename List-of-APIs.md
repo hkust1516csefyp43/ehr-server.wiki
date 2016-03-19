@@ -37,6 +37,18 @@
     - edit clinic according to id
 - [DONE] `DELETE /clinics/:id`
     - delete clinic according to id
+    
+## `genders.js`
+- [DONE] `GET /genders/`
+- [DONE] `PUT /genders/:id`
+- [DONE] `POST /genders/`
+- [DONE] `DELETE /genders/:id`
+
+## `notifications.js`
+- [DONE] `GET /notifications/`
+- [DONE] `POST /notifications/`
+- [DONE] `PUT /notifications/:id`
+- [DONE] `DELETE /notifications/:id`
 
 ##`suitcases.js`
 - [DONE] `GET /suitcases/`
@@ -52,8 +64,7 @@
 
 Need checking
 ====================
-## `genders.js`
-## `notifications.js`
+None
 
 `TODO`
 ====================

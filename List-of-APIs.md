@@ -1,6 +1,12 @@
 ##`attachments.js`
 
 ##`blocked_devices`
+- [DONE] `GET /blocked_devices`
+- [DONE] `GET /blocked_devices/:id`
+- [DONE] `POST /blocked_devices/`
+- [DONE] `PUT /blocked_devices/:id`
+- [DONE] `DELETE /blocked_devices/:id`
+
 
 ##`blood_types.js`
 - [DONE] `GET /blood_types/`

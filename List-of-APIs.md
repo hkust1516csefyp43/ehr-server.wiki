@@ -50,8 +50,25 @@
 - [DONE] `DELETE /suitcases/:id`
     - Delete a suitcase according to id
 
+Need checking
+====================
+## `genders.js`
+## `notifications.js`
 
-Old stuff
+`TODO`
+====================
+## `comments.js`
+## `documents.js`
+## `emergency_contacts.js`
+## `keywords.js`
+## `medications.js`
+## `medication_variants.js`
+## `relationship_types.js`
+## `relationships.js`
+## `roles.js`
+
+
+Old stuff (i.e. just for reference)
 ====================
 
 

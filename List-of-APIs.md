@@ -1,20 +1,20 @@
-#`attachments.js`
+##`attachments.js`
 
-#`blocked_devices`
+##`blocked_devices`
 
-#`blood_types.js`
+##`blood_types.js`
 - [DONE] `GET /blood_types/`
     - Get list of blood types
 - [DONE] `GET /blood_types/:id`
     - Get ablood type by id
-- [Almost DONE] `PUT /blood_types/:id`
+- [DONE] `PUT /blood_types/:id`
     - Edit a blood type by id
-- [Almost DONE] `POST /blood_types/`
+- [DONE] `POST /blood_types/`
     - Add a blood type
-- [?] `DELETE /blood_types/:id`
+- [DONE] `DELETE /blood_types/:id`
     - Delete a blood type by id
 
-#`clinics.js`
+##`clinics.js`
 - [DONE] `GET /clinics/`
     - [DONE] get list of clinics name and id
     - [DONE] get list of clinics
@@ -27,7 +27,7 @@
 - [DONE] `DELETE /clinics/:id`
     - delete clinic according to id
 
-#`suitcases.js`
+##`suitcases.js`
 - [DONE] `GET /suitcases/`
     - Get list of suitcases
 - [DONE] `GET /suitcases/:id`
@@ -40,6 +40,8 @@
     - Delete a suitcase according to id
 
 
+Old stuff
+====================
 
 
 #`locations.js` or sth else

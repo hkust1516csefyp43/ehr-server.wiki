@@ -82,15 +82,21 @@ None
 
 In Progress
 ====================
-None
+### `keywords.js`
+- [DONE] `GET /keywords/`
+- [DONE] `GET /keywords/:id`
+- [DONE] `PUT /keywords/:id`
 
 `TODO`
 ====================
 ### `comments.js`
+- GET :id is not comment_id but visit_id
+- POST have :id (visit_id)
+    - It will get user_id itself
+- No one can PUT or DELETE comment that is not their >> how?
 ### `documents.js`
 ### `emergency_contacts.js`
     - No DELETE
-### `keywords.js``
 ### `relationships.js`
 ### `roles.js`
 

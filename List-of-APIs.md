@@ -1,11 +1,11 @@
-##`attachments.js`
+###`attachments.js`
 - [DONE] `GET /attachments/`
 - [DONE] `GET /attachments/:id`
 - [DONE] `POST /attachments/`
 - [DONE] `PUT /attachments/:id`
 - [DONE] `DELETE /attachments/:id`
 
-##`blocked_devices`
+###`blocked_devices`
 - [DONE] `GET /blocked_devices/`
 - [DONE] `GET /blocked_devices/:id`
 - [DONE] `POST /blocked_devices/`
@@ -13,7 +13,7 @@
 - [DONE] `DELETE /blocked_devices/:id`
 
 
-##`blood_types.js`
+###`blood_types.js`
 - [DONE] `GET /blood_types/`
     - Get list of blood types
 - [DONE] `GET /blood_types/:id`
@@ -25,7 +25,7 @@
 - [DONE] `DELETE /blood_types/:id`
     - Delete a blood type by id
 
-##`clinics.js`
+###`clinics.js`
 - [DONE] `GET /clinics/`
     - [DONE] get list of clinics name and id
     - [DONE] get list of clinics
@@ -38,19 +38,33 @@
 - [DONE] `DELETE /clinics/:id`
     - delete clinic according to id
     
-## `genders.js`
+###`genders.js`
 - [DONE] `GET /genders/`
 - [DONE] `PUT /genders/:id`
 - [DONE] `POST /genders/`
 - [DONE] `DELETE /genders/:id`
 
-## `notifications.js`
+### `medication_variants.js`
+- [DONE] `GET /medication_variants/`
+- [DONE] `GET /medication_variants/:id`
+- [DONE] `PUT /medication_variants/:id`
+- [DONE] `POST /medication_variants/`
+- [DONE] `DELETE /medication_variants/:id`
+
+### `medications.js`
+- [DONE] `GET /medications/`
+- [DONE] `GET /medications/:id`
+- [DONE] `POST /medications/`
+- [DONE] `PUT /medications/:id`
+- [DONE] `DELETE /medications/:id`
+
+###`notifications.js`
 - [DONE] `GET /notifications/`
 - [DONE] `POST /notifications/`
 - [DONE] `PUT /notifications/:id`
 - [DONE] `DELETE /notifications/:id`
 
-##`suitcases.js`
+###`suitcases.js`
 - [DONE] `GET /suitcases/`
     - Get list of suitcases
 - [DONE] `GET /suitcases/:id`
@@ -66,22 +80,23 @@ Need checking
 ====================
 None
 
+In Progress
+====================
+None
+
 `TODO`
 ====================
-## `comments.js`
-## `documents.js`
-## `emergency_contacts.js`
-## `keywords.js`
-## `medications.js`
-## `medication_variants.js`
-## `relationship_types.js`
-## `relationships.js`
-## `roles.js`
+### `comments.js`
+### `documents.js`
+### `emergency_contacts.js`
+    - No DELETE
+### `keywords.js``
+### `relationships.js`
+### `roles.js`
 
 
 Old stuff (i.e. just for reference)
 ====================
-
 
 #`locations.js` or sth else
 - `GET /locations/clinics/`  

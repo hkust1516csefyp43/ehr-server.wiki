@@ -38,11 +38,35 @@
 - [DONE] `DELETE /clinics/:id`
     - delete clinic according to id
     
+### `comments.js`
+- No `GET /comments/` and `PUT /comments/:id`
+- [DONE] `GET /comments/:vid`
+    - not comment_id but visit_id
+- [DONE] `POST /comments/:vid`
+    - require visit id
+    - will automatically get user_id from token
+- [DONE] `DELETE /comments/:id`
+    - Cannot delete comment that is not yours
+    - will automatically get user_id from token
+    
+### `emergency_contacts.js`
+- [DONE] `GET /emergency_contacts/:uid`
+- [DONE] `PUT /emergency_contacts/:id`
+- [DONE] `POST /emergency_contacts/:uid`
+- [DONE] `DELETE /emergency_contacts/:id`
+
 ###`genders.js`
 - [DONE] `GET /genders/`
 - [DONE] `PUT /genders/:id`
 - [DONE] `POST /genders/`
 - [DONE] `DELETE /genders/:id`
+
+### `keywords.js`
+- [DONE] `GET /keywords/`
+- [DONE] `GET /keywords/:id`
+- [DONE] `PUT /keywords/:id`
+- [DONE] `POST /keywords/`
+- [DONE] `DELETE /keywords/:id`
 
 ### `medication_variants.js`
 - [DONE] `GET /medication_variants/`
@@ -82,21 +106,11 @@ None
 
 In Progress
 ====================
-### `keywords.js`
-- [DONE] `GET /keywords/`
-- [DONE] `GET /keywords/:id`
-- [DONE] `PUT /keywords/:id`
 
+    
 `TODO`
 ====================
-### `comments.js`
-- GET :id is not comment_id but visit_id
-- POST have :id (visit_id)
-    - It will get user_id itself
-- No one can PUT or DELETE comment that is not their >> how?
 ### `documents.js`
-### `emergency_contacts.js`
-    - No DELETE
 ### `relationships.js`
 ### `roles.js`
 

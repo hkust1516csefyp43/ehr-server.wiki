@@ -113,29 +113,18 @@ In Progress
 ### `documents.js`
 ### `relationships.js`
 ### `roles.js`
+- Only admin can edit permissions
 
+### `users.js`
+- PUT
+    - only admin can PUT users.role
 
 Old stuff (i.e. just for reference)
 ====================
 
 #`locations.js` or sth else
-- `GET /locations/clinics/`  
-    - Get list of clinics name & id
-        - no params
-    - Get list of clinics
-        - params/headers
-            - access token
-- `GET /locations/clinics/:id`
-    - Get a clinic object
-        - params/headers
-            - access token
-            - clinic id
-- `POST /locations/clinics/`
-    - add clinics
 - `POST /locations/countries/`
     - add country
-- `PUT ?`
-    - update clinics (including deactiviating clinic)
 - `GET /locations/countries/`
     - get list of countries
 - `GET /locations/countries/:id`
@@ -269,21 +258,6 @@ Old stuff (i.e. just for reference)
 
 
 #`TBC` 
-- `GET /keywords/`
-    - Get list of keywords
-        - params
-            - access token
-            - category (optional)
-- `POST /keywords/`
-    - Add new keyword
-- `PUT /keywords/:id`
-    - edit a keyword
-- `DELETE /keywords/:id`
-    - Delete keyword
-- `GET /gender/`
-    - Get list of genders
-- `POST /gender/`
-    - add new gender
 - `POST ?`
     - upload file
 - `GET ?`

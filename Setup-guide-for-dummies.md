@@ -149,31 +149,103 @@ Step-by-step guide B
 sudo apt-get update
 sudo apt-get upgrade
 ```
+This process could take a really long time. Avoid doing this in places with slow internet access if possible. It took me like 3 hours to finish this in Cambodia. -_-
 
 ## 5. Install things to run the server app
   1. Git  
 	   http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
   2. Postgres  
-       http://c-mobberley.com/wordpress/2013/10/18/raspberry-pi-installation-of-postgresql-its-simple/  
-	   create superuser pi  
-         http://stackoverflow.com/a/18708583/2384934
-  3. Node.js  
-    Verison (that we have tested and works):  
-         node.js: 5.2  
-         npm:     3.5.2  
-               
- ```
-  wget https://nodejs.org/dist/v4.0.0/node-v4.0.0-linux-armv7l.tar.gz
-  tar -xvf node-v4.0.0-linux-armv7l.tar.gz
-  cd node-v4.0.0-linux-armv7l
-  sudo cp -R * /usr/local/
-  ```
-  Update npm: `sudo npm install npm -g`  
-`TODO new tutorial for Pi2/3`: http://thisdavej.com/beginners-guide-to-installing-node-js-on-a-raspberry-pi/
-  4. npm
-  4. forever (global)  
+    1. Install it  
+        Open Terminal and enter this:
+        ```
+        sudo apt-get install postgresql-9.4
+        ```
+        wait a while and you will have PostgreSQL ready
+    2. Enable connecting from other computers  
+        Still in the terminal, type   
+        ```
+        $ iptables -A INPUT -i eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT
+        $ iptables -A OUTPUT -o eth0 -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT
+        $ iptables -A OUTPUT -o eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT
+        $ iptables -A INPUT -i eth0 -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT  
+        ```
+        This will enable other computer to access the PostgreSQL, which will be useful for the next step of setup
+    3. Enable connection to PG crom other computers
+        ```
+            sudo -u postgres psql
+        ```
+        It means sign it to the postgresql software as user "postgres".
+        
+        `SHOW hba_file;` >>get the path of hba_file.conf
+        
+        `\q` to exit pgsql command line
+        
+        still in termain, `sudo nano {the path you just get}`, and you will see a text editor. Append the following to the end of the file: 
+        ```
+        host all all 0.0.0.0/0 trust
+        host all all 192.168.0.0/24 trust
+        ``` 
+        (Actually I don't know which one works so I just type both, and it works)
+        
+        To save the file, Ctrl + X >> Enter (save as same file name) >> Y (confirm overwrite)
+        
+        Afterwards, do this:
+        ```
+        sudo nano postgresql.conf
+        ```
+        and find a line starts with `#listen_addresses='localhost'` (or already have no `#` in the front), and do 2 things
+        1. remove the `#`
+        2. change `localhost` (or some other text) to `*`
+        
+        Save (same as above)
+        
+        Finally, use `sudo invoke-rc.d postgresql restart` to restart pgsql
+    
+    4. Create user and database  
+        Firstly, for Mac OS X, download Postico from [here](https://eggerapps.at/postico/). Postico is a comparatively user-friendly software to access the database. WHile it is downloading, you can go back to Raspberry Pi to setup users in PG. You can spend USD$40 to buy it, but the free version is more than enough. It has all the features, just have a little popup everytime before you shut it down to encourage you do buy it.
+        For Windows, (TBC).
+        
+        1. `sudo -u postgres psql`  
+            Login to the PG
+        2. `create user sight createdb createuser password 'sight';`  
+            Create a user call "sight" with the password "sight"
+        3. `create database sight owner sight;`  
+            Create a database call "sight"  
+            
+        `\q` to leave the PG terminal
+         
+    5. Initial the database
+        - Postico
+            1. Click the `New Favourite` on the bottom left
+            2. Enter host as the (static IP of RPi)
+            3. username, password and database are all "sight" (see above)
+            4. port is 5432
+            5. Connect. If you see popup requesting SSL/certificate/whatever, just hit yes
+            6. You are now in the database
+            7. Go to `SQL Query` on the Top left
+            8. Select the easymed_2_0_0.sql and execute it
+            
+        - (Whatever is available on Windows/Linux)
+        
+        Congradulations! The database setup is finished!
+  3. Node.js & npm
+     Just follow [This page](https://github.com/nodesource/distributions#installation-instructions). In case the page got taken down, here's the important part:  
+     (Remember to add `sudo` before everything!)
+     ```
+     curl -sL https://deb.nodesource.com/setup_5.x | bash -
+     apt-get install -y nodejs
+     ```
+     
+     will loook like
+     
+     ```
+     sudo curl -sL https://deb.nodesource.com/setup_5.x | sudo bash -
+     sudo apt-get install -y nodejs
+     ```
+     
+     
+  4. forever (globally)  
 	`sudo npm install -g forever`  
-        http://stackoverflow.com/questions/27273993/nodejs-forever-how-to-run-my-npm-application
 
 ## 6. Download and setup the server app
 ```

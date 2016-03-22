@@ -12,7 +12,6 @@
 - [DONE] `PUT /blocked_devices/:id`
 - [DONE] `DELETE /blocked_devices/:id`
 
-
 ###`blood_types.js`
 - [DONE] `GET /blood_types/`
     - Get list of blood types

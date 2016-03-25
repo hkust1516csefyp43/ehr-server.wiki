@@ -1,4 +1,13 @@
 ###`attachments.js`
+```
+{
+    "attachment_id": "random_string", 
+    "cloudinary_url": "http://sthsthsth.com", 
+    "create_timestamp": "2016-03-19T10:36:34.525Z", 
+    "file_name": "testing.jpg", 
+    "user_id": "acwaeoiwlin"
+}
+```
 - [DONE] `GET /attachments/`
 - [DONE] `GET /attachments/:id`
 - [DONE] `POST /attachments/`
@@ -6,6 +15,16 @@
 - [DONE] `DELETE /attachments/:id`
 
 ###`blocked_devices`
+```
+{
+    "blocked_device_id": "random_string", 
+    "create_timestamp": "2016-03-19T09:18:57.337Z", 
+    "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+    "remark": "description", 
+    "reporter_id": "2", 
+    "victim_id": "2"
+}
+```
 - [DONE] `GET /blocked_devices/`
 - [DONE] `GET /blocked_devices/:id`
 - [DONE] `POST /blocked_devices/`
@@ -13,6 +32,12 @@
 - [DONE] `DELETE /blocked_devices/:id`
 
 ###`blood_types.js`
+```
+{
+    "blood_type": "O+", 
+    "blood_type_id": "random_string"
+}
+```
 - [DONE] `GET /blood_types/`
     - Get list of blood types
 - [DONE] `GET /blood_types/:id`
@@ -25,6 +50,21 @@
     - Delete a blood type by id
 
 ###`clinics.js`
+```
+{
+    "clinic_id": "random_string", 
+    "country_id": "random_string", 
+    "create_timestamp": "2016-03-07T14:59:07.513Z", 
+    "english_name": "Cannal Side", 
+    "is_active": true, 
+    "is_global": false, 
+    "latitude": null, 
+    "longitude": null, 
+    "native_name": null, 
+    "remark": null, 
+    "suitcase_id": "random_string"
+}
+```
 - [DONE] `GET /clinics/`
     - [DONE] get list of clinics name and id
     - [DONE] get list of clinics
@@ -38,6 +78,15 @@
     - delete clinic according to id
     
 ### `comments.js`
+```
+{
+    "comment": "comment", 
+    "comment_id": "random_string", 
+    "create_timestamp": "2016-03-21T02:12:24.626Z", 
+    "user_id": "random_string", 
+    "visit_id": "random_string"
+}
+```
 - No `GET /comments/` and `PUT /comments/:id`
 - [DONE] `GET /comments/:vid`
     - not comment_id but visit_id
@@ -49,6 +98,17 @@
     - will automatically get user_id from token
     
 ### `countries.js`
+```
+{
+    "country_id": "random_string", 
+    "create_timestamp": "2016-03-07T14:58:41.447Z", 
+    "emoji": "🇰🇭", 
+    "english_name": "Cambodia", 
+    "native_name": "កម្ពុជា", 
+    "phone_country_code": 855, 
+    "phone_number_syntax": "dddddddddd"
+}
+```
 - [DONE] `GET /countries/`
 - [DONE] `GET /countries/:id`
 - [DONE] `POST /countries/`
@@ -56,24 +116,72 @@
 - [DONE] `DELETE /countries/:id`
     
 ### `document_types.js`
+```
+{
+    "document_type_id": "random_string", 
+    "type": "hpi"
+}
+```
 - [DONE] `GET /document_types/`
 - [DONE] `PUT /document_types/:id`
 - [DONE] `POST /document_types/`
 - [DONE] `DELETE /document_types/:id`
 
 ### `emergency_contacts.js`
+```
+{
+    "create_timestamp": "2016-03-21T02:59:46.302Z", 
+    "email_1": null, 
+    "email_2": null, 
+    "email_3": null, 
+    "emergency_contact_id": "D3YOtcO1z6d57Vdw", 
+    "name": "marshell", 
+    "phone_number_1": null, 
+    "phone_number_2": null, 
+    "phone_number_3": null, 
+    "relationship_description": null, 
+    "remark": null, 
+    "user_id": "acwaeoiwlin"
+}
+```
 - [DONE] `GET /emergency_contacts/:uid`
 - [DONE] `PUT /emergency_contacts/:id`
 - [DONE] `POST /emergency_contacts/:uid`
 - [DONE] `DELETE /emergency_contacts/:id`
 
 ###`genders.js`
+```
+{
+    "description": "Male", 
+    "gender_id": "random_string"
+}
+```
 - [DONE] `GET /genders/`
 - [DONE] `PUT /genders/:id`
 - [DONE] `POST /genders/`
 - [DONE] `DELETE /genders/:id`
 
 ### `keywords.js`
+```
+{
+    "advice": true, 
+    "allergen": false, 
+    "chief_complain": false, 
+    "diagnosis": false, 
+    "education": true, 
+    "follow_up": false, 
+    "general": false, 
+    "investigation": false, 
+    "keyword": "drink more water", 
+    "keyword_id": "8", 
+    "medication_form": false, 
+    "medication_frequency": false, 
+    "medication_route": false, 
+    "relationship_type": false, 
+    "screening": false, 
+    "unit": false
+}
+```
 - [DONE] `GET /keywords/`
 - [DONE] `GET /keywords/:id`
 - [DONE] `PUT /keywords/:id`

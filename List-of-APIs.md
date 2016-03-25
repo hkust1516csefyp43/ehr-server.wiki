@@ -173,7 +173,7 @@
     "general": false, 
     "investigation": false, 
     "keyword": "drink more water", 
-    "keyword_id": "8", 
+    "keyword_id": "random_string", 
     "medication_form": false, 
     "medication_frequency": false, 
     "medication_route": false, 
@@ -189,6 +189,19 @@
 - [DONE] `DELETE /keywords/:id`
 
 ### `medication_variants.js`
+```json
+{
+    "form": "tablet", 
+    "medication_id": "3", 
+    "medication_variant_id": "random_string", 
+    "name": "idk", 
+    "remark": null, 
+    "stock": 0, 
+    "strength": "40000", 
+    "suitcase_id": "3", 
+    "user_id": "random_string"
+}
+```
 - [DONE] `GET /medication_variants/`
 - [DONE] `GET /medication_variants/:id`
 - [DONE] `PUT /medication_variants/:id`
@@ -196,6 +209,14 @@
 - [DONE] `DELETE /medication_variants/:id`
 
 ### `medications.js`
+```json
+{
+    "create_timestamp": "2016-03-20T02:45:33.535Z", 
+    "medication": "11", 
+    "medication_id": "random_string", 
+    "user_id": "random_string"
+}
+```
 - [DONE] `GET /medications/`
 - [DONE] `GET /medications/:id`
 - [DONE] `POST /medications/`
@@ -203,12 +224,27 @@
 - [DONE] `DELETE /medications/:id`
 
 ###`notifications.js`
+```json
+{
+    "message": "sth sth sth", 
+    "notification_id": "random_string", 
+    "read": false, 
+    "remind_date": "2016-03-18T00:00:00.000Z", 
+    "user_id": "2"
+}
+```
 - [DONE] `GET /notifications/`
 - [DONE] `POST /notifications/`
 - [DONE] `PUT /notifications/:id`
 - [DONE] `DELETE /notifications/:id`
 
 ###`suitcases.js`
+```json
+{
+    "suitcase_id": "random_string", 
+    "suitcase_name": "Cannal Side"
+}
+```
 - [DONE] `GET /suitcases/`
     - Get list of suitcases
 - [DONE] `GET /suitcases/:id`

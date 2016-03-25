@@ -65,9 +65,10 @@ These are the hardwares you will need in the SHS:
     - Please check the Raspberry Pi Foundation for the specification
 - Micro SDHC/SDXC Card  
    - At least 8GB
+   - If you user 64GB+ card (i.e. micro SDXC), setting up through NOOBS will be more complicated. (paste tutorial to both just command line and NOOBS here)
 - Ethernet cable (RJ-45) or Wi-Fi dongle
     - Cat5 is enough
-    - Not all Wi-Fi dongle works. Check with your vender to ensure compatibility. (paste link here)
+    - Not all Wi-Fi dongle works. Check with your vender to ensure compatibility. (http://elinux.org/RPi_USB_Wi-Fi_Adapters)
 - Router w/ Wi-Fi capability
 
 ## Must-have (for setup)

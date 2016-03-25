@@ -48,6 +48,19 @@
     - Cannot delete comment that is not yours
     - will automatically get user_id from token
     
+### `countries.js`
+- [DONE] `GET /countries/`
+- [DONE] `GET /countries/:id`
+- [DONE] `POST /countries/`
+- [DONE] `PUT /countries/:id`
+- [DONE] `DELETE /countries/:id`
+    
+### `document_types.js`
+- [DONE] `GET /document_types/`
+- [DONE] `PUT /document_types/:id`
+- [DONE] `POST /document_types/`
+- [DONE] `DELETE /document_types/:id`
+
 ### `emergency_contacts.js`
 - [DONE] `GET /emergency_contacts/:uid`
 - [DONE] `PUT /emergency_contacts/:id`
@@ -101,33 +114,27 @@
 
 Need checking
 ====================
-None
+### `consultations.js`
+### `consultaion_attachments.js`
+### `documents.js`
+### `investigations.js`
+### `patients.js`
 
 In Progress
 ====================
-
+Ask Ricky?
     
 `TODO`
 ====================
-### `documents.js`
 ### `relationships.js`
 ### `roles.js`
 - Only admin can edit permissions
-
 ### `users.js`
 - PUT
     - only admin can PUT users.role
 
 Old stuff (i.e. just for reference)
 ====================
-
-#`locations.js` or sth else
-- `POST /locations/countries/`
-    - add country
-- `GET /locations/countries/`
-    - get list of countries
-- `GET /locations/countries/:id`
-    - get info of a country
             
 #`users.js` or sth else
 - `GET /users/`

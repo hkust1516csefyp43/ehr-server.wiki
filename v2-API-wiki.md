@@ -123,6 +123,51 @@ Detail
 
 ## By files
 
+### `clinics.js`
+####`GET /clinics/` (A)
+##### Sample output
+```
+[
+    {
+        "clinic_id": "2", 
+        "english_name": "House Above Water"
+    },
+    {
+        "clinic_id": "5", 
+        "english_name": "Banteay Slaek"
+    }, 
+    {
+        "clinic_id": "cewc3wef", 
+        "english_name": "Cannal Side"
+    }
+]
+```
+####`GET /clinics/` (B)
+
+####`GET /blood_types/`
+
+```
+
+[
+    {
+        "blood_type": "A", 
+        "blood_type_id": "1"
+    }, 
+    {
+        "blood_type": "B", 
+        "blood_type_id": "2"
+    }, 
+    {
+        "blood_type": "AB", 
+        "blood_type_id": "3"
+    }, 
+    {
+        "blood_type": "O2", 
+        "blood_type_id": "4"
+    }
+]
+```
+
 ## By tasks
 
 | Task                                                             | [HTTPie](https://github.com/jkbrzt/httpie)                              | URL                                                                              | Remark                                 |

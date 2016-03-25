@@ -1,5 +1,5 @@
 ###`attachments.js`
-```
+```json
 {
     "attachment_id": "random_string", 
     "cloudinary_url": "http://sthsthsth.com", 
@@ -15,7 +15,7 @@
 - [DONE] `DELETE /attachments/:id`
 
 ###`blocked_devices`
-```
+```json
 {
     "blocked_device_id": "random_string", 
     "create_timestamp": "2016-03-19T09:18:57.337Z", 
@@ -32,7 +32,7 @@
 - [DONE] `DELETE /blocked_devices/:id`
 
 ###`blood_types.js`
-```
+```json
 {
     "blood_type": "O+", 
     "blood_type_id": "random_string"
@@ -50,7 +50,7 @@
     - Delete a blood type by id
 
 ###`clinics.js`
-```
+```json
 {
     "clinic_id": "random_string", 
     "country_id": "random_string", 
@@ -78,7 +78,7 @@
     - delete clinic according to id
     
 ### `comments.js`
-```
+```json
 {
     "comment": "comment", 
     "comment_id": "random_string", 
@@ -98,7 +98,7 @@
     - will automatically get user_id from token
     
 ### `countries.js`
-```
+```json
 {
     "country_id": "random_string", 
     "create_timestamp": "2016-03-07T14:58:41.447Z", 
@@ -116,7 +116,7 @@
 - [DONE] `DELETE /countries/:id`
     
 ### `document_types.js`
-```
+```json
 {
     "document_type_id": "random_string", 
     "type": "hpi"
@@ -128,7 +128,7 @@
 - [DONE] `DELETE /document_types/:id`
 
 ### `emergency_contacts.js`
-```
+```json
 {
     "create_timestamp": "2016-03-21T02:59:46.302Z", 
     "email_1": null, 
@@ -150,7 +150,7 @@
 - [DONE] `DELETE /emergency_contacts/:id`
 
 ###`genders.js`
-```
+```json
 {
     "description": "Male", 
     "gender_id": "random_string"
@@ -162,7 +162,7 @@
 - [DONE] `DELETE /genders/:id`
 
 ### `keywords.js`
-```
+```json
 {
     "advice": true, 
     "allergen": false, 

@@ -134,7 +134,7 @@
     "email_1": null, 
     "email_2": null, 
     "email_3": null, 
-    "emergency_contact_id": "D3YOtcO1z6d57Vdw", 
+    "emergency_contact_id": "random_string", 
     "name": "marshell", 
     "phone_number_1": null, 
     "phone_number_2": null, 
@@ -238,6 +238,20 @@
 - [DONE] `PUT /notifications/:id`
 - [DONE] `DELETE /notifications/:id`
 
+### `relationships.js`
+```json
+{
+    "patient_id_1": "15", 
+    "patient_id_2": "16", 
+    "relationship_id": "1ClZw0m3xIy3Ow5I", 
+    "remark": "batman v superman"
+}
+```
+- [DONE] `GET /relationships/`
+- [DONE] `PUT /relationships/:id`
+- [DONE] `POST /relationships/`
+- [DONE] `DELETE /relationships/:id`
+
 ###`suitcases.js`
 ```json
 {
@@ -263,6 +277,9 @@ Need checking
 ### `documents.js`
 ### `investigations.js`
 ### `patients.js`
+### `pharmacies.js`
+### `prescriptions.js`
+### `related_data.js`
 
 In Progress
 ====================
@@ -270,7 +287,6 @@ Ask Ricky?
     
 `TODO`
 ====================
-### `relationships.js`
 ### `roles.js`
 - Only admin can edit permissions
 ### `users.js`

@@ -295,7 +295,19 @@ Need checking
 ### `patients.js`
 ### `pharmacies.js`
 ### `prescriptions.js`
-
+```json
+{
+    "consultation_id": "random_string", 
+    "medication_id": "random_string", 
+    "prescription_detail": "125 tid 10/7", 
+    "prescription_id": "random_string"
+}
+```
+- [DONE] `GET /prescriptions/`
+- [DONE] `GET /prescriptions/:id`
+- [DONE] `POST /prescriptions/`
+- [DONE] `PUT /prescriptions/:id`
+- [DONE] `DELETE /prescriptions/:id`
 
 In Progress
 ====================

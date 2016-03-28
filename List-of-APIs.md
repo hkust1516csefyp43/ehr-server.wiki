@@ -192,13 +192,13 @@
 ```json
 {
     "form": "tablet", 
-    "medication_id": "3", 
+    "medication_id": "random_string", 
     "medication_variant_id": "random_string", 
     "name": "idk", 
     "remark": null, 
     "stock": 0, 
     "strength": "40000", 
-    "suitcase_id": "3", 
+    "suitcase_id": "random_string", 
     "user_id": "random_string"
 }
 ```
@@ -212,7 +212,7 @@
 ```json
 {
     "create_timestamp": "2016-03-20T02:45:33.535Z", 
-    "medication": "11", 
+    "medication": "a name", 
     "medication_id": "random_string", 
     "user_id": "random_string"
 }
@@ -230,7 +230,7 @@
     "notification_id": "random_string", 
     "read": false, 
     "remind_date": "2016-03-18T00:00:00.000Z", 
-    "user_id": "2"
+    "user_id": "random_string"
 }
 ```
 - [DONE] `GET /notifications/`
@@ -238,13 +238,42 @@
 - [DONE] `PUT /notifications/:id`
 - [DONE] `DELETE /notifications/:id`
 
+### `pharmacies.js`
+```json
+ {
+    "pharmacy_id": "random_string", 
+    "user_id": "random_string", 
+    "visit_id": "random_string"
+}
+```
+- [DONE] `GET /pharmacies/`
+- [DONE] `GET /pharmacies/:id`
+- [DONE] `PUT /pharmacies/:id`
+- [DONE] `POST /pharmacies/`
+- [DONE] `DELETE /pharmacies/:id`
+
+### `prescriptions.js`
+```json
+{
+    "consultation_id": "random_string", 
+    "medication_id": "random_string", 
+    "prescription_detail": "125 tid 10/7", 
+    "prescription_id": "random_string"
+}
+```
+- [DONE] `GET /prescriptions/`
+- [DONE] `GET /prescriptions/:id`
+- [DONE] `POST /prescriptions/`
+- [DONE] `PUT /prescriptions/:id`
+- [DONE] `DELETE /prescriptions/:id`
+
 ### `related_data.js`
 ```json
 {
     "category": 3, 
     "consultation_id": "random_string", 
     "data": "Data 4", 
-    "rd_id": "4", 
+    "rd_id": "random_string", 
     "remark": "remark 4"
 }
 ```
@@ -293,21 +322,6 @@ Need checking
 ### `documents.js`
 ### `investigations.js`
 ### `patients.js`
-### `pharmacies.js`
-### `prescriptions.js`
-```json
-{
-    "consultation_id": "random_string", 
-    "medication_id": "random_string", 
-    "prescription_detail": "125 tid 10/7", 
-    "prescription_id": "random_string"
-}
-```
-- [DONE] `GET /prescriptions/`
-- [DONE] `GET /prescriptions/:id`
-- [DONE] `POST /prescriptions/`
-- [DONE] `PUT /prescriptions/:id`
-- [DONE] `DELETE /prescriptions/:id`
 
 In Progress
 ====================

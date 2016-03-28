@@ -238,12 +238,28 @@
 - [DONE] `PUT /notifications/:id`
 - [DONE] `DELETE /notifications/:id`
 
+### `related_data.js`
+```json
+{
+    "category": 3, 
+    "consultation_id": "random_string", 
+    "data": "Data 4", 
+    "rd_id": "4", 
+    "remark": "remark 4"
+}
+```
+- [DONE] `GET /related_data/`
+- [DONE] `GET /related_data/:id`
+- [DONE] `PUT /related_data/:id`
+- [DONE] `POST /related_data/`
+- [DONE] `DELETE /related_data/:id`
+
 ### `relationships.js`
 ```json
 {
-    "patient_id_1": "15", 
-    "patient_id_2": "16", 
-    "relationship_id": "1ClZw0m3xIy3Ow5I", 
+    "patient_id_1": "random_string", 
+    "patient_id_2": "random_string", 
+    "relationship_id": "random_string", 
     "remark": "batman v superman"
 }
 ```
@@ -279,7 +295,7 @@ Need checking
 ### `patients.js`
 ### `pharmacies.js`
 ### `prescriptions.js`
-### `related_data.js`
+
 
 In Progress
 ====================

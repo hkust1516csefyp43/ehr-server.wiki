@@ -129,8 +129,11 @@ Step-by-step guide B
   https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md  
   You can also set it up through the desktop environment (GUI). Once the RPi detects the Wi-Fi dongle, on the top right corner you will see the icon, and left clicking it will allows you to see a list of Wi-Fi routers available(SSID). Clicking the Wi-Fi hotspot you are using, and enter the password.
   (insert screenshot here)
+  [Tutorial from Raspberry Pi Foundation](https://www.raspberrypi.org/documentation/configuration/wireless/)
+  
   5. Fix IP
-    https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/  
+   In order to ensure the mobile app can find the 
+   https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/  
        from now on, everything can be done though ssh in another computer within your local network (iff your network environment allows it)
   6. setup clock  
      1. Insert the RTC into the raspberry pi (like [this](http://ecx.images-amazon.com/images/I/61XtSzFMn3L._SY355_.jpg))  
@@ -269,13 +272,21 @@ npm start
 ```
 
 ## 7. Startup script
-
-   https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=59960
-```
-cd
-cd ehr-server/
-npm start
-```
+   ```
+   sudo nano /etc/inittab
+   ```
+   scroll to `1:2345:respawn:/sbin/getty 115200 tty1`, and change it to `#1:2345:respawn:/sbin/getty 115200 tty1`. After that, add `1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1` right after that line. 
+   
+   Afterwards, edit a file call `.bashrc` by
+   ```
+   sudo nano ~/.bashrc
+   ```
+   Finally, add these few lines to the end of the file:
+   ```
+   cd
+   cd ehr-server/
+   npm start
+   ```
 
 ## 8. Create mirror of SD card
    https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
@@ -291,3 +302,4 @@ Optional things you can do
    
 ## Source
 - http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
+- https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=59960

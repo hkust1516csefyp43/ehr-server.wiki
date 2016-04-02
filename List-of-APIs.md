@@ -322,6 +322,39 @@ Need checking
 ### `documents.js`
 ### `investigations.js`
 ### `patients.js`
+### `triages.js`
+```json
+{
+    "chief_complains": "headache, flu, skin turns red around nose", 
+    "diastolic": 80, 
+    "edited_in_consultation": false, 
+    "end_timestamp": "2016-03-11T03:29:42.715Z", 
+    "head_circumference": null, 
+    "heart_rate": 70, 
+    "height": null, 
+    "last_deworming_tablet": null, 
+    "remark": "just move to this slum", 
+    "respiratory_rate": null, 
+    "spo2": 97, 
+    "start_timestamp": "2016-03-11T03:29:42.715Z", 
+    "systolic": 100, 
+    "temperature": 36.7, 
+    "triage_id": "random_string", 
+    "user_id": "random_string", 
+    "visit_id": "random_string", 
+    "weight": 60.4
+}
+```
+### `visits.js`
+```json
+{
+    "create_timestamp": "2016-04-04T15:00:20.505Z", 
+    "next_station": 1, 
+    "patient_id": "sadcawcwnklash", 
+    "tag": 1, 
+    "visit_id": "crewanco8i"
+}
+```
 
 In Progress
 ====================

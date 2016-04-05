@@ -350,9 +350,9 @@ Need checking
 {
     "create_timestamp": "2016-04-04T15:00:20.505Z", 
     "next_station": 1, 
-    "patient_id": "sadcawcwnklash", 
+    "patient_id": "random_string", 
     "tag": 1, 
-    "visit_id": "crewanco8i"
+    "visit_id": "random_string"
 }
 ```
 

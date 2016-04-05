@@ -59,7 +59,7 @@ These are the hardwares you will need in the SHS:
 | Raspberry Pi Model B        | ❌       | ❌      | Slow and lack ports                                                                                                                                            |
 | Raspberry Pi Model B+       | ❌       | ❌      | Comparatively slow. If you are really trying to save any dollar you have, you can consider this one. (USD$25 vs USD$35 of 2 and 3)                             |
 | Raspberry Pi 2 Model B      | ✅       | ✅      | Comparatively good performance, have all that ports we need                                                                                                    |
-| Raspberry Pi 3 Model B      | ✅       | ❌      | It is so new that we haven't got one ourselves yet. It should deliver the best performance among all these devices.                                            |
+| Raspberry Pi 3 Model B      | ✅       | ❌      | It is so new that we just got one. It should deliver the best performance among all these devices.                                            |
 
 - Power Supply for Raspberry Pi
     - Please check the Raspberry Pi Foundation for the specification
@@ -82,14 +82,22 @@ These are the hardware you will need to setup the SHS
 ## Optional Hardware
 1. Case for Raspberry Pi
 
-Step-by-step guide A
-===============================
+Heroku guide
+==================================
+## 1. Get a Heroku account
+## 2. Create a new app
+## 3. Add PostgreSQL
+
+Raspberry Pi Step-by-step guide A
+==================================
 `TODO`   
 We have created a image of a clean Portable Server. You can simple clone the data into your choice of memory card and get everything up and running in no time  
 https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
 
-Step-by-step guide B
-=============================== 
+You will still need to setup 2 things: `config.json` and RTC. Please see step ? and ? for the 2 guide respectively.
+
+Raspberry Pi Step-by-step guide B
+==================================
 
 ## 1. Operating System Installation
 
@@ -267,11 +275,49 @@ This process could take a really long time. Avoid doing this in places with slow
 ## 6. Download and setup the server app
 ```
 git clone			   //it will run for a while
-sudo npm install        //it will run for quite a while
-npm start
 ```
 
+After that you will need to modify it a little bit to fit your need. Open the folder and you will find a `config_template.json`. You will need to setup this file to suit your organization. 
+
+```json
+{
+  "cloud_pgsql_connection_string": "postgres://username:passowrd@host",
+  "local_pgsql_connection_string": "postgres://host/sight",
+  "cloud_api_host": "url",
+  "local_api_host": "url",
+  "on_the_cloud": true,
+  "android_app_versionCode": 12,
+  "cloudinary": {
+    "cloud_name": "something",
+    "api_key": "something",
+    "api_secret": "something"
+  }
+}
+```
+
+Here's what you need to put for each item:
+
+| key                             | example                                                                  | remark                                               |
+|---------------------------------|--------------------------------------------------------------------------|------------------------------------------------------|
+| `cloud_pgsql_connection_string` | `"postgres://username:password@sth.aws.com:5432/database_name?ssl=true"` | copy from your heroku config                         |
+| `local_pgsql_connection_string` | `"postgres://localhost/sight"`                                           | if you follow this guide you don't need to edit this |
+| `cloud_api_host`                | `"https://some_api.herokuapp.com"`                                       | i.e. your heroku url                                 |
+| `local_api_host`                | `"http://localhost:3000/"`                                               | if you follow this guide you don't need to edit this |
+| `on_the_cloud`                  | `true`                                                                   | true for cloud, or false for RPi                     |
+| `android_app_versionCode`       | `11`                                                                     | You don't need to edit this.                         |
+| `cloud_name`                    | `"something"`                                                            | copy from your cloudinary config                     |
+| `api_key`                       | `"something"`                                                            | copy from your cloudinary config                     |
+| `api_secret`                    | `"something"`                                                            | copy from your cloudinary config                     |
+
+After you have finish setting up the file, rename it to `config.json`. Then you can use the following line to initiate the software:
+
+```
+sudo npm install        //it will run for quite a while
+``` 
+
 ## 7. Startup script
+   Now you are going to ensure the program will automatically get started when you turn on the RPi. To do that, follow the steps below:
+
    ```
    sudo nano /etc/inittab
    ```
@@ -288,18 +334,28 @@ npm start
    npm start
    ```
 
+## 9. Try it!
+   Congradulations! You have finished the whole setup! You can now try to see if everything works.
+   
+   1. Can you connect to the Wi-Fi of the 
+
 ## 8. Create mirror of SD card
-   https://www.raspberrypi.org/documentation/linux/filesystem/backup.md
+   If you want to make a complete backup of the system (not just the data, but the software, configuration, everything), you can use the following guide to make a mirror image of the micro SD card. 
+   
+   (insert steps here)
+   
    Physically get the disk out
     
 Optional things you can do
 ====================
 
-1. USB Tethering
+1. USB Tethering from Android
 
    If you don't have Wi-Fi dongle nor Ethernet, you can use your phone's USB Tethering to get most things done.  
-   https://xsatria.wordpress.com/2013/07/09/usb-tethering-from-android-to-raspberry-pi/
+   https://xsatria.wordpress.com/2013/07/09/usb-tethering-from-android-to-raspberry-pi/  
+   As long as your Android device have internet access (Wi-Fi, Mobile Data, Bluetooth or even ethernet), you will be able to give your Raspberry Pi internet access. 
    
 ## Source
 - http://raspberrypi.stackexchange.com/questions/8658/can-i-install-git-on-raspbian
 - https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=59960
+- https://www.raspberrypi.org/documentation/linux/filesystem/backup.md

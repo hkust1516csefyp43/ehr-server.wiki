@@ -120,9 +120,9 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`attachments_read`     |
-| cloudinary_url   | query  | yes      | text                          |        |                                   |
-| file_name        | query  | yes      | text                          |        |                                   |
-| user_id          | query  | yes      | text                          |        |                                   |
+| cloudinary_url   | query  | yes      | [text](#text)                 |        |                                   |
+| file_name        | query  | yes      | [text](#text)                 |        |                                   |
+| user_id          | query  | yes      | [text](#text)                 |        |                                   |
 | offset           | query  | yes      | integer                       |        |                                   |
 | sort_by          | query  | yes      | integer                       |        |                                   |
 | limit            | query  | yes      | integer                       |        |                                   |
@@ -152,7 +152,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`attachments_read`     |
-| id               | params | no       | text                          |        |                                   |
+| id               | params | no       | [text](#text)                 |        |                                   |
 ##### Sample output
 ```json
 {
@@ -169,8 +169,8 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`attachments_write`    |
-| cloudinary_url   | body   | yes      | text                          |        |                                   |
-| file_name        | body   | yes      | text                          |        |                                   |
+| cloudinary_url   | body   | yes      | [text](#text)                 |        |                                   |
+| file_name        | body   | yes      | [text](#text)                 |        |                                   |
 ##### Sample output
 ```json
 {
@@ -187,10 +187,10 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`attachments_write`    |
-| id               | params | no       | text                          |        |                                   |
-| cloudinary_url   | body   | yes      | text                          |        |                                   |
-| file_name        | body   | yes      | text                          |        |                                   |
-| user_id          | body   | yes      | text                          |        |                                   |
+| id               | params | no       | [text](#text)                 |        |                                   |
+| cloudinary_url   | body   | yes      | [text](#text)                 |        |                                   |
+| file_name        | body   | yes      | [text](#text)                 |        |                                   |
+| user_id          | body   | yes      | [text](#text)                 |        |                                   |
 ##### Sample output
 ```json
 {
@@ -207,7 +207,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`attachments_write`    |
-| id               | params | no       | text                          |        |                                   |
+| id               | params | no       | [text](#text)                 |        |                                   |
 ##### Sample output
 ```json
 {
@@ -226,9 +226,9 @@ Detail
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
 | expiry_timestamp | query  | yes      | timestamp                     |        |                                   |
-| reporter_id      | query  | yes      | text                          |        |                                   |
-| victim_id        | query  | yes      | text                          |        |                                   |
-| remark           | query  | yes      | text                          |        | Don't have to be exact            |
+| reporter_id      | query  | yes      | [text](#text)                 |        |                                   |
+| victim_id        | query  | yes      | [text](#text)                 |        |                                   |
+| remark           | query  | yes      | [text](#text)                 |        | Don't have to be exact            |
 | offset           | query  | yes      | integer                       |        |                                   |
 | sort_by          | query  | yes      | integer                       |        |                                   |
 | limit            | query  | yes      | integer                       |        |                                   |
@@ -259,7 +259,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
-| id               | params | no       | text                          |        |                                   |
+| id               | params | no       | [text](#text)                 |        |                                   |
 ##### Sample output
 ```json
 {
@@ -278,9 +278,9 @@ Detail
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
 | expiry_timestamp | body   | yes      | timestamp                     |        |                                    |
-| reporter_id      | body   | no       | text                          |        |                                    |
-| victim_id        | body   | no       | text                          |        |                                    |
-| remark           | body   | yes      | text                          |        |                                    |
+| reporter_id      | body   | no       | [text](#text)                 |        |                                    |
+| victim_id        | body   | no       | [text](#text)                 |        |                                    |
+| remark           | body   | yes      | [text](#text)                 |        |                                    |
 ##### Sample output
 ```json
 {
@@ -298,11 +298,11 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
-| id               | params | no       | text                          |        |                                    |
+| id               | params | no       | [text](#text)                 |        |                                    |
 | expiry_timestamp | body   | yes      | timestamp                     |        |                                    |
-| reporter_id      | body   | yes      | text                          |        |                                    |
-| victim_id        | body   | yes      | text                          |        |                                    |
-| remark           | body   | yes      | text                          |        |                                    |
+| reporter_id      | body   | yes      | [text](#text)                 |        |                                    |
+| victim_id        | body   | yes      | [text](#text)                 |        |                                    |
+| remark           | body   | yes      | [text](#text)                 |        |                                    |
 ##### Sample output
 ```json
 {
@@ -320,7 +320,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
-| id               | params | no       | text                          |        |                                    |
+| id               | params | no       | [text](#text)                 |        |                                    |
 ##### Sample output
 ```json
 {
@@ -339,7 +339,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                        |
 |------------------|--------|----------|-------------------------------|--------|-------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blood_types_read` |
-| blood_type       | query  | yes      | text                          |        |                               |
+| blood_type       | query  | yes      | [text](#text)                 |        |                               |
 | offset           | query  | yes      | integer                       |        |                               |
 | sort_by          | query  | yes      | integer                       |        |                               |
 | limit            | query  | yes      | integer                       |        |                               |
@@ -370,7 +370,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                        |
 |------------------|--------|----------|-------------------------------|--------|-------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blood_types_read` |
-| id               | params | no       | text                          |        |                               |
+| id               | params | no       | [text](#text)                 |        |                               |
 ##### Sample output
 ```json
 {
@@ -384,8 +384,8 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                         |
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blood_types_write` |
-| id               | params | no       | text                          |        |                                |
-| blood_type       | body   | no       | text                          |        |                                |
+| id               | params | no       | [text](#text)                 |        |                                |
+| blood_type       | body   | no       | [text](#text)                 |        |                                |
 ##### Sample output
 ```json
 {
@@ -399,7 +399,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                         |
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blood_types_write` |
-| blood_type       | body   | no       | text                          |        |                                |
+| blood_type       | body   | no       | [text](#text)                 |        |                                |
 ##### Sample output
 ```json
 {
@@ -413,7 +413,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                         |
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blood_types_write` |
-| id               | params | no       | text                          |        |                                |
+| id               | params | no       | [text](#text)                 |        |                                |
 ##### Sample output
 ```json
 {
@@ -425,33 +425,35 @@ Detail
 ### `clinics.js`
 #### `GET /clinics/` (A)
 ##### Input parameters
-| Param            | Where  | Optional | Type                          | Sample | Remark                         |
-|------------------|--------|----------|-------------------------------|--------|--------------------------------|
-| token            | header | no       | [access token](#token)        |        | Permission:`clinics_read`      |
+None
 ##### Sample output
 ```json
 [
     {
-        "clinic_id": "2", 
+        "clinic_id": "8xwHd3aq", 
         "english_name": "House Above Water"
     },
     {
-        "clinic_id": "5", 
+        "clinic_id": "QdtmS55v", 
         "english_name": "Banteay Slaek"
     }, 
     {
-        "clinic_id": "cewc3wef", 
+        "clinic_id": "eK45KWtP", 
         "english_name": "Cannal Side"
     }
 ]
 ```
 #### `GET /clinics/` (B)
 ##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`clinics_read`      |
+
 ##### Sample output
 ```json
 {
-    "clinic_id": "random_string", 
-    "country_id": "random_string", 
+    "clinic_id": "eK45KWtP", 
+    "country_id": "5AfjHnjN", 
     "create_timestamp": "2016-03-07T14:59:07.513Z", 
     "english_name": "Cannal Side", 
     "is_active": true, 
@@ -460,7 +462,7 @@ Detail
     "longitude": null, 
     "native_name": null, 
     "remark": null, 
-    "suitcase_id": "random_string"
+    "suitcase_id": "PZZcUt14"
 }
 ```
 

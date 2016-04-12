@@ -109,10 +109,104 @@ Detail
 ## By files
 
 ### `attachments.js`
+#### `GET /attachments/`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_read`     |
+| cloudinary_url   | query  | yes      | text                          |        |                                   |
+| file_name        | query  | yes      | text                          |        |                                   |
+| user_id          | query  | yes      | text                          |        |                                   |
+| offset           | query  | yes      | integer                       |        |                                   |
+| sort_by          | query  | yes      | integer                       |        |                                   |
+| limit            | query  | yes      | integer                       |        |                                   |
+
+##### Sample output
+```json
+{
+    "attachment_id": "wee2X3Ys", 
+    "cloudinary_url": "http://sthsthsth.com", 
+    "create_timestamp": "2016-03-19T10:36:34.525Z", 
+    "file_name": "2ECmGPxP.jpg", 
+    "user_id": "QedFScb2"
+}
+```
+
+#### `GET /attachments/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_read`     |
+| id               | params | no       | text                          |        |                                   |
+##### Sample output
+```json
+{
+    "attachment_id": "wee2X3Ys", 
+    "cloudinary_url": "http://sthsthsth.com", 
+    "create_timestamp": "2016-03-19T10:36:34.525Z", 
+    "file_name": "2ECmGPxP.jpg", 
+    "user_id": "QedFScb2"
+}
+```
+
+#### `POST /attachments/`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_write`    |
+| cloudinary_url   | body   | yes      | text                          |        |                                   |
+| file_name        | body   | yes      | text                          |        |                                   |
+##### Sample output
+```json
+{
+    "attachment_id": "wee2X3Ys", 
+    "cloudinary_url": "http://sthsthsth.com", 
+    "create_timestamp": "2016-03-19T10:36:34.525Z", 
+    "file_name": "2ECmGPxP.jpg", 
+    "user_id": "QedFScb2"
+}
+```
+
+#### `PUT /attachments/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_write`    |
+| id               | params | no       | text                          |        |                                   |
+| cloudinary_url   | body   | yes      | text                          |        |                                   |
+| file_name        | body   | yes      | text                          |        |                                   |
+| user_id          | body   | yes      | text                          |        |                                   |
+##### Sample output
+```json
+{
+    "attachment_id": "wee2X3Ys", 
+    "cloudinary_url": "http://sthsthsth.com", 
+    "create_timestamp": "2016-03-19T10:36:34.525Z", 
+    "file_name": "2ECmGPxP.jpg", 
+    "user_id": "QedFScb2"
+}
+```
+
+#### `DELETE /attachments/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_write`    |
+| id               | params | no       | text                          |        |                                   |
+##### Sample output
+```json
+{
+    "attachment_id": "wee2X3Ys", 
+    "cloudinary_url": "http://sthsthsth.com", 
+    "create_timestamp": "2016-03-19T10:36:34.525Z", 
+    "file_name": "2ECmGPxP.jpg", 
+    "user_id": "QedFScb2"
+}
+```
 
 ### `blocked_devices.js`
 
-####`GET /blood_types/`
+#### `GET /blood_types/`
 
 ```json
 

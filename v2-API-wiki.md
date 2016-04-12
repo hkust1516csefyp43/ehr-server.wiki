@@ -113,7 +113,7 @@ Detail
 ##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
-| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_read`     |
+| token            | header | no       | [access token](#token)        |        | Permission:`attachments_read`     |
 | cloudinary_url   | query  | yes      | text                          |        |                                   |
 | file_name        | query  | yes      | text                          |        |                                   |
 | user_id          | query  | yes      | text                          |        |                                   |
@@ -136,7 +136,7 @@ Detail
 ##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
-| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_read`     |
+| token            | header | no       | [access token](#token)        |        | Permission:`attachments_read`     |
 | id               | params | no       | text                          |        |                                   |
 ##### Sample output
 ```json
@@ -153,7 +153,7 @@ Detail
 ##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
-| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_write`    |
+| token            | header | no       | [access token](#token)        |        | Permission:`attachments_write`    |
 | cloudinary_url   | body   | yes      | text                          |        |                                   |
 | file_name        | body   | yes      | text                          |        |                                   |
 ##### Sample output
@@ -171,7 +171,7 @@ Detail
 ##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
-| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_write`    |
+| token            | header | no       | [access token](#token)        |        | Permission:`attachments_write`    |
 | id               | params | no       | text                          |        |                                   |
 | cloudinary_url   | body   | yes      | text                          |        |                                   |
 | file_name        | body   | yes      | text                          |        |                                   |
@@ -191,7 +191,7 @@ Detail
 ##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
-| token            | header | no       | [access token](#access_token) |        | Permission:`attachments_write`    |
+| token            | header | no       | [access token](#token)        |        | Permission:`attachments_write`    |
 | id               | params | no       | text                          |        |                                   |
 ##### Sample output
 ```json
@@ -205,6 +205,49 @@ Detail
 ```
 
 ### `blocked_devices.js`
+#### `GET /blocked_devices/`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
+| expiry_timestamp | query  | yes      | timestamp                     |        |                                   |
+| reporter_id      | query  | yes      | text                          |        |                                   |
+| victim_id        | query  | yes      | text                          |        |                                   |
+| remark           | query  | yes      | text                          |        | Don't have to be exact            |
+| offset           | query  | yes      | integer                       |        |                                   |
+| sort_by          | query  | yes      | integer                       |        |                                   |
+| limit            | query  | yes      | integer                       |        |                                   |
+
+#### `GET /blocked_devices/:id`
+| Param            | Where  | Optional | Type                          | Sample | Remark                            |
+|------------------|--------|----------|-------------------------------|--------|-----------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
+| id               | params | no       | text                          |        |                                   |
+
+#### `POST /blocked_devices/`
+| Param            | Where  | Optional | Type                          | Sample | Remark                             |
+|------------------|--------|----------|-------------------------------|--------|------------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
+| expiry_timestamp | body   | yes      | timestamp                     |        |                                    |
+| reporter_id      | body   | no       | text                          |        |                                    |
+| victim_id        | body   | no       | text                          |        |                                    |
+| remark           | body   | yes      | text                          |        |                                    |
+
+#### `PUT /blocked_devices/:id`
+| Param            | Where  | Optional | Type                          | Sample | Remark                             |
+|------------------|--------|----------|-------------------------------|--------|------------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
+| id               | params | no       | text                          |        |                                    |
+| expiry_timestamp | body   | yes      | timestamp                     |        |                                    |
+| reporter_id      | body   | yes      | text                          |        |                                    |
+| victim_id        | body   | yes      | text                          |        |                                    |
+| remark           | body   | yes      | text                          |        |                                    |
+
+#### `DELETE /blocked_devices/:id`
+| Param            | Where  | Optional | Type                          | Sample | Remark                             |
+|------------------|--------|----------|-------------------------------|--------|------------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
+| id               | params | no       | text                          |        |                                    |
 
 #### `GET /blood_types/`
 

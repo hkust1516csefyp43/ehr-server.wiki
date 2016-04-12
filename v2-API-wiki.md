@@ -56,7 +56,8 @@ Installation: [Link to installation guide]()
 ### text
 - See the document from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-character.html)
 
-### password (text)
+### password
+- `text` in PostgreSQL
 - Minimal length is 4 characters
 
 ### email (text)
@@ -68,19 +69,24 @@ Installation: [Link to installation guide]()
 	- A-Z
 	- 0-9
 
-### address (text)
+### address
+- `text` in PostgreSQL
 - Minimal length is 3 characters
 
-### phone (text)
+### phone
+- `text` in PostgreSQL
 - No standard format, check according to it's phone syntax
 
-### random string (text)
+### random string
+- `text` in PostgreSQL
 - Combination of a-z, A-Z and 0-9 (base-62)
 
-### token (random string)
+### token
+- sub-class of [random string](#random string)
 - Random string of length 16
 
-### station_integer (smallint)
+### station_integer
+It is just `smallint` in PostgreSQL
 | station     |id |
 |-------------|---|
 | Triage      |`1`|
@@ -249,6 +255,7 @@ Detail
 ```
 
 #### `GET /blocked_devices/:id`
+##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
@@ -266,6 +273,7 @@ Detail
 ```
 
 #### `POST /blocked_devices/`
+##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
@@ -286,6 +294,7 @@ Detail
 ```
 
 #### `PUT /blocked_devices/:id`
+##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
@@ -307,6 +316,7 @@ Detail
 ```
 
 #### `DELETE /blocked_devices/:id`
+##### Input parameters
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
@@ -323,32 +333,101 @@ Detail
 }
 ```
 
+### `blood_types.js`
 #### `GET /blood_types/`
-
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                        |
+|------------------|--------|----------|-------------------------------|--------|-------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blood_types_read` |
+| blood_type       | query  | yes      | text                          |        |                               |
+| offset           | query  | yes      | integer                       |        |                               |
+| sort_by          | query  | yes      | integer                       |        |                               |
+| limit            | query  | yes      | integer                       |        |                               |
+##### Sample output
 ```json
-
 [
     {
         "blood_type": "A", 
-        "blood_type_id": "1"
+        "blood_type_id": "qC1dhqPs"
     }, 
     {
         "blood_type": "B", 
-        "blood_type_id": "2"
+        "blood_type_id": "3MYYrhNy"
     }, 
     {
         "blood_type": "AB", 
-        "blood_type_id": "3"
+        "blood_type_id": "gArn5pJf"
     }, 
     {
-        "blood_type": "O2", 
-        "blood_type_id": "4"
+        "blood_type": "O", 
+        "blood_type_id": "88kaUwGZ"
     }
 ]
 ```
 
+#### `GET /blood_types/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                        |
+|------------------|--------|----------|-------------------------------|--------|-------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blood_types_read` |
+| id               | params | no       | text                          |        |                               |
+##### Sample output
+```json
+{
+    "blood_type": "O", 
+    "blood_type_id": "88kaUwGZ"
+}
+```
+
+#### `PUT /blood_types/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blood_types_write` |
+| id               | params | no       | text                          |        |                                |
+| blood_type       | body   | no       | text                          |        |                                |
+##### Sample output
+```json
+{
+    "blood_type": "O", 
+    "blood_type_id": "88kaUwGZ"
+}
+```
+
+#### `POST /blood_types/`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blood_types_write` |
+| blood_type       | body   | no       | text                          |        |                                |
+##### Sample output
+```json
+{
+    "blood_type": "O", 
+    "blood_type_id": "88kaUwGZ"
+}
+```
+
+#### `DELETE /blood_types/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`blood_types_write` |
+| id               | params | no       | text                          |        |                                |
+##### Sample output
+```json
+{
+    "blood_type": "O", 
+    "blood_type_id": "88kaUwGZ"
+}
+```
+
 ### `clinics.js`
-####`GET /clinics/` (A)
+#### `GET /clinics/` (A)
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`clinics_read`      |
 ##### Sample output
 ```json
 [
@@ -366,7 +445,8 @@ Detail
     }
 ]
 ```
-####`GET /clinics/` (B)
+#### `GET /clinics/` (B)
+##### Input parameters
 ##### Sample output
 ```json
 {

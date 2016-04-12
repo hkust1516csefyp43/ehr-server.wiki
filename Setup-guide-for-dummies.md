@@ -22,9 +22,10 @@ The iOS and Android mobile apps will ......
 
 ## Server hardware set (SHS)
 This set contains a bunch of electronics to work together, they include:
-- Wireless router
+- Wireless router  
+We suggest the TP-Link TL-WR840N. It is affordable yet powerful (look at those antennas!)
 - Battery for Wireless router
-- Raspberry Pi
+- Raspberry Pi 2/3 Model B
 - Battery for Raspberry Pi
 - Ethernet Cable
 
@@ -180,9 +181,9 @@ This process could take a really long time. Avoid doing this in places with slow
     2. Enable connecting from other computers  
         Still in the terminal, type   
         ```
-        $ iptables -A INPUT -i eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT
-        $ iptables -A OUTPUT -o eth0 -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT
-        $ iptables -A OUTPUT -o eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT
+        $ iptables -A INPUT -i eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT  
+        $ iptables -A OUTPUT -o eth0 -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT  
+        $ iptables -A OUTPUT -o eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT  
         $ iptables -A INPUT -i eth0 -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT  
         ```
         This will enable other computer to access the PostgreSQL, which will be useful for the next step of setup

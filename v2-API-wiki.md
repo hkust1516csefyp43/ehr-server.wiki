@@ -1,12 +1,13 @@
 How to access it
 =========================
 
-| Environment                                              | HTTP  | Host                  | Port | Remark         |
-|----------------------------------------------------------|-------|-----------------------|------|----------------|
-| [Production@Heroku]()                                    | https | one2one.herokuapp.com | N/A  | Not yet deploy |
-| [Demo/Development@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com | N/A  |                |
-| [Local@WebStorm](http://localhost:3000)                  | http  | localhost             | 3000 |                |
-| Raspberry Pi                                             | http  | 192.168.0.123         | 3000 |                |
+| Environment                                              | HTTP  | Host                      | Port | Remark         |
+|----------------------------------------------------------|-------|---------------------------|------|----------------|
+| [Production@Heroku]()                                    | https | one2one.herokuapp.com     | N/A  | Not yet deploy |
+| [Demo/Development@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com     | N/A  |                |
+| [Testing@Heroku](https://ehr-testing.herokuapp.com)      | https | ehr-testing.herokuapp.com | N/A  |                |
+| [Local@WebStorm](http://localhost:3000)                  | http  | localhost                 | 3000 |                |
+| Raspberry Pi                                             | http  | 192.168.0.194             | 3000 |                |
 
 # Useful tools
 
@@ -27,15 +28,15 @@ This is basically a super charged version of Postman. Not only does it allows ma
 Usage: Find errors in JavaScript codes
 
 Installation: 
-```
-sudo npm install -g ???
+```bash
+sudo npm install -g jshint
 ```
 
 Sample:
 
 ```bash
-jshint v1/		//check every *.js file in folder "v1"
-jshint database.js //just check that file
+jshint v1/            //check every *.js file in folder "v1"
+jshint database.js    //just check that file
 ```
 
 #### PgSanity
@@ -52,41 +53,32 @@ Installation: [Link to installation guide]()
 
 ## Data format
 
-### password
-- Minimal length is 8 character
-- Must contain at least 1 arabic number (0-9)
-- Must contain at least 1 english character (a-z, A-Z)
-- - Must only consists of these characters
-	- a-z
-	- A-Z
-	- 0-9
-	<!-- - !#$%&'*+-/=?^_`{|}~
-- Sample:
-	- !#$%&'*+7OPLKJHGFDSAZjhgfdsazxcvbnm -->
+### text
+- See the document from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-character.html)
+
+### password (text)
+- Minimal length is 4 characters
 
 ### email (text)
-- Minimal length is 3
+- Minimal length is 3 characters
 - Must contain "@" not as the first nor last character
 - "." Must not be the first nor last character
 - Must only consists of these characters
 	- a-z
 	- A-Z
 	- 0-9
-	<!-- - !#$%&'*+-/=?^_`{|}~ -->
 
 ### address (text)
+- Minimal length is 3 characters
 
 ### phone (text)
-- No standard format
+- No standard format, check according to it's phone syntax
 
-### text
+### random string (text)
+- Combination of a-z, A-Z and 0-9 (base-62)
 
-### access_token (text)
-- Random string with length of 255
-- [Implementation] (https://scotch.io/tutorials/authenticate-a-node-js-api-with-json-web-tokens)
-
-### refresh_token (text)
-- Random string with length of 255
+### token (random string)
+- Random string of length 16
 
 ### station_integer (smallint)
 | station     |id |
@@ -107,46 +99,22 @@ Installation: [Link to installation guide]()
 |`498`      |Token expired                                            |
 |`499`      |You have not provide token to me                         |
 
-## Permissions
-### Rules on creating new permission
-- nouns should be singular
-- If the action are listed in the following table, it must start with their corresponding prefix
+## List of permissions
 
-| Action               | Prefix | Example       |
-|----------------------|--------|---------------|
-
-
-### List of permissions
+TODO
 
 Detail
 ==================
 
 ## By files
 
-### `clinics.js`
-####`GET /clinics/` (A)
-##### Sample output
-```
-[
-    {
-        "clinic_id": "2", 
-        "english_name": "House Above Water"
-    },
-    {
-        "clinic_id": "5", 
-        "english_name": "Banteay Slaek"
-    }, 
-    {
-        "clinic_id": "cewc3wef", 
-        "english_name": "Cannal Side"
-    }
-]
-```
-####`GET /clinics/` (B)
+### `attachments.js`
+
+### `blocked_devices.js`
 
 ####`GET /blood_types/`
 
-```
+```json
 
 [
     {
@@ -168,22 +136,91 @@ Detail
 ]
 ```
 
-## By tasks
+### `clinics.js`
+####`GET /clinics/` (A)
+##### Sample output
+```json
+[
+    {
+        "clinic_id": "2", 
+        "english_name": "House Above Water"
+    },
+    {
+        "clinic_id": "5", 
+        "english_name": "Banteay Slaek"
+    }, 
+    {
+        "clinic_id": "cewc3wef", 
+        "english_name": "Cannal Side"
+    }
+]
+```
+####`GET /clinics/` (B)
+##### Sample output
+```json
+{
+    "clinic_id": "random_string", 
+    "country_id": "random_string", 
+    "create_timestamp": "2016-03-07T14:59:07.513Z", 
+    "english_name": "Cannal Side", 
+    "is_active": true, 
+    "is_global": false, 
+    "latitude": null, 
+    "longitude": null, 
+    "native_name": null, 
+    "remark": null, 
+    "suitcase_id": "random_string"
+}
+```
 
-| Task                                                             | [HTTPie](https://github.com/jkbrzt/httpie)                              | URL                                                                              | Remark                                 |
-|------------------------------------------------------------------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------------------------------|
-| Login                                                            |                                                                         |                                                                                  |                                        |
-| Get the list of post-triage station patients from a clinic       | `http localhost:3000/v2/patient/ token==1 next_station==1 clinic_id==2` | https://ehr-testing.herokuapp.com/v2/patient/?token=1&next_station=1&clinic_id=2 | The header will be moved to the header |
-| Get the list of pre-consultation station patients from a clinic  | ditto                                                                   | ditto                                                                            | ditto                                  |
-| Get the list of all patients from a clinic                       | `http localhost:3000/v2/patient/ token==1 clinic_id==2`                 | https://ehr-testing.herokuapp.com/v2/patient/?token=1&clinic_id=2                | The header will be moved to the header |
-| Get the list of post-consultation station patients from a clinic | `http localhost:3000/v2/patient/ token==1 next_station==2 clinic_id==2` | https://ehr-testing.herokuapp.com/v2/patient/?token=1&next_station=2&clinic_id=2 | The header will be moved to the header |
-| Get the list of pre-pharmacy patients from a clinic              | ditto                                                                   | ditto                                                                            | ditto                                  |
-| Get the list of all of today's patients from a clinic            |                                                                         |                                                                                  |                                        |
-| Get the list of blood types                                      | `http localhost:3000/v2/blood_types/ token:1`                           | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
-| Get a blood type by id                                           | `http localhost:3000/v2/blood_types/1 token:1`                          | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
-| Edit a bloog type by id                                          | `http PUT localhost:3000/v2/blood_types/1 token:1 blood_type=O2`        | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
-| Add a new blood type                                             | `http POST localhost:3000/v2/blood_types/ token:1 blood_type=Z`         | https://ehr-testing.herokuapp.com/v2/blood_types/                                | See the `token:1`? It's in the header  |
-| Delete a blood type by id                                        | TBC                                                                     |                                                                                  |                                        |
-| Get the list of visits                                           | TBC                                                                     |                                                                                  |                                        |
-| Add a new visits                                                 | TBC                                                                     |                                                                                  |                                        |
+### `comments.js`
 
+### `countries.js`
+
+### `document_types.js`
+
+### `emergency_contacts.js`
+
+### `genders.js`
+
+### `keywords.js`
+
+### `medication_variants.js`
+
+### `medications.js`
+
+### `notifications.js`
+
+### `pharmacies.js`
+
+### `prescriptions.js`
+
+### `related_data.js`
+
+### `relationships.js`
+
+### `suitcases.js`
+
+### `triages.js`
+
+### `visits.js`
+
+
+## By meaning
+
+| Task                                                             | [HTTPie](https://github.com/jkbrzt/httpie)                   | URL                                                | Remark |
+|------------------------------------------------------------------|--------------------------------------------------------------|----------------------------------------------------|--------|
+| Login                                                            |                                                              |                                                    |        |
+| Get the list of post-triage station patients from a clinic       | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
+| Get the list of pre-consultation station patients from a clinic  | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
+| Get the list of all patients from a clinic                       | `http .../patient/ token==1 clinic_id==2`                    | .../v2/patient/?token=1&clinic_id=2                |        |
+| Get the list of post-consultation station patients from a clinic | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
+| Get the list of pre-pharmacy patients from a clinic              | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
+| Get the list of all of today's patients from a clinic            |                                                              |                                                    |        |
+| Get the list of blood types                                      | `http .../v2/blood_types/ token:1`                           | .../v2/blood_types/                                |        |
+| Get a blood type by id                                           | `http .../v2/blood_types/1 token:1`                          | .../v2/blood_types/                                |        |
+| Edit a bloog type by id                                          | `http PUT .../v2/blood_types/1 token:1 blood_type=O2`        | .../v2/blood_types/                                |        |
+| Add a new blood type                                             | `http POST .../v2/blood_types/ token:1 blood_type=Z`         | .../v2/blood_types/                                |        |
+| Delete a blood type by id                                        | TBC                                                          |                                                    |        |
+| Get the list of visits                                           | TBC                                                          |                                                    |        |
+| Add a new visits                                                 | TBC                                                          |                                                    |        |

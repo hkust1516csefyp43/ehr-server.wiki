@@ -123,13 +123,22 @@ Detail
 
 ##### Sample output
 ```json
-{
-    "attachment_id": "wee2X3Ys", 
-    "cloudinary_url": "http://sthsthsth.com", 
-    "create_timestamp": "2016-03-19T10:36:34.525Z", 
-    "file_name": "2ECmGPxP.jpg", 
-    "user_id": "QedFScb2"
-}
+[
+    {
+        "attachment_id": "wee2X3Ys", 
+        "cloudinary_url": "http://sthsthsth.com", 
+        "create_timestamp": "2016-03-19T10:36:34.525Z", 
+        "file_name": "2ECmGPxP.jpg", 
+        "user_id": "QedFScb2"
+    },
+    {
+        "attachment_id": "WjGFs13K", 
+        "cloudinary_url": "http://sthsthsth.com", 
+        "create_timestamp": "2016-03-19T10:36:34.525Z", 
+        "file_name": "2ECmGPxP.jpg", 
+        "user_id": "QedFScb2"
+    }   
+]
 ```
 
 #### `GET /attachments/:id`
@@ -217,12 +226,44 @@ Detail
 | offset           | query  | yes      | integer                       |        |                                   |
 | sort_by          | query  | yes      | integer                       |        |                                   |
 | limit            | query  | yes      | integer                       |        |                                   |
+##### Sample output
+```json
+[
+    {
+        "blocked_device_id": "NRudXXp2", 
+        "create_timestamp": "2016-03-19T09:18:57.337Z", 
+        "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+        "remark": "description", 
+        "reporter_id": "5hWrkaAx", 
+        "victim_id": "sKxjet4G"
+    },
+    {
+        "blocked_device_id": "zrP3DqaM", 
+        "create_timestamp": "2016-03-19T09:18:57.337Z", 
+        "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+        "remark": "description", 
+        "reporter_id": "N9KHd2pj", 
+        "victim_id": "2YmrRHa6"
+    }
+]
+```
 
 #### `GET /blocked_devices/:id`
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
 | id               | params | no       | text                          |        |                                   |
+##### Sample output
+```json
+{
+    "blocked_device_id": "zrP3DqaM", 
+    "create_timestamp": "2016-03-19T09:18:57.337Z", 
+    "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+    "remark": "description", 
+    "reporter_id": "N9KHd2pj", 
+    "victim_id": "2YmrRHa6"
+}
+```
 
 #### `POST /blocked_devices/`
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
@@ -232,6 +273,17 @@ Detail
 | reporter_id      | body   | no       | text                          |        |                                    |
 | victim_id        | body   | no       | text                          |        |                                    |
 | remark           | body   | yes      | text                          |        |                                    |
+##### Sample output
+```json
+{
+    "blocked_device_id": "zrP3DqaM", 
+    "create_timestamp": "2016-03-19T09:18:57.337Z", 
+    "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+    "remark": "description", 
+    "reporter_id": "N9KHd2pj", 
+    "victim_id": "2YmrRHa6"
+}
+```
 
 #### `PUT /blocked_devices/:id`
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
@@ -242,12 +294,34 @@ Detail
 | reporter_id      | body   | yes      | text                          |        |                                    |
 | victim_id        | body   | yes      | text                          |        |                                    |
 | remark           | body   | yes      | text                          |        |                                    |
+##### Sample output
+```json
+{
+    "blocked_device_id": "zrP3DqaM", 
+    "create_timestamp": "2016-03-19T09:18:57.337Z", 
+    "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+    "remark": "description", 
+    "reporter_id": "N9KHd2pj", 
+    "victim_id": "2YmrRHa6"
+}
+```
 
 #### `DELETE /blocked_devices/:id`
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
 | id               | params | no       | text                          |        |                                    |
+##### Sample output
+```json
+{
+    "blocked_device_id": "zrP3DqaM", 
+    "create_timestamp": "2016-03-19T09:18:57.337Z", 
+    "expiry_timestamp": "2016-03-19T09:18:57.524Z", 
+    "remark": "description", 
+    "reporter_id": "N9KHd2pj", 
+    "victim_id": "2YmrRHa6"
+}
+```
 
 #### `GET /blood_types/`
 

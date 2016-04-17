@@ -146,7 +146,7 @@ ye## 1. Operating System Installation
   Setting up the server software requires internet access. If you only have access to Wi-Fi, you can get a Wi-Fi dongle for Raspberry Pi 2 Model B. Wi-Fi has been built in for Raspbery Pi 3 Model B.  
   https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md  
   You can also set it up through the desktop environment (GUI). Once the RPi detects the Wi-Fi dongle, on the top right corner you will see the icon, and left clicking it will allows you to see a list of Wi-Fi routers available(SSID). Clicking the Wi-Fi hotspot you are using, and enter the password.
-  (insert screenshot here)
+  <!--(insert screenshot here)-->
   [Tutorial from Raspberry Pi Foundation](https://www.raspberrypi.org/documentation/configuration/wireless/)
   
   5. Fix IP
@@ -277,7 +277,7 @@ This process could take a really long time. Avoid doing this in places with slow
      ```
      sudo reboot
      ```
-     or just click the button (insert screenshot here)
+     or just click the button <!--(insert screenshot here)-->
      
   4. forever (globally)  
 	`sudo npm install -g forever`  
@@ -350,11 +350,7 @@ sudo npm install        //it will run for quite a while
    1. Can you connect to the Wi-Fi of the 
 
 ## 8. Create mirror of SD card
-   If you want to make a complete backup of the system (not just the data, but the software, configuration, everything), you can use the following guide to make a mirror image of the micro SD card. 
-   
-   (insert steps here)
-   
-   Physically get the disk out
+   If you want to make a complete backup of the system (not just the data, but the software, configuration, everything), you can make a mirror image of the micro SD card. Click [here](https://www.raspberrypi.org/documentation/linux/filesystem/backup.md) for the official guide on how that works and how to do it. Go to the "SD Card Image" section on the bottom of the page.
     
 Optional things you can do
 ====================

@@ -1,6 +1,8 @@
 ## Tips on making changes to the schema
 - Use `text` instead of `character(n)` for performance reason
-- Considering usering `smallint` when possible
+- table name should be plural
+- table name should consists of only `a-z`, `0-9` and `_`. Avoid capital letters
+- Considering usering `smallint` when possible >> space saving
 - Storage size of `twtz` < Storage size of `date` + `timez`, although it is not always a good idea
 - Use `boolean` to store boolean
 	- `TRUE` == `true` == `t` == `yes` == `on` == `1` == `y` 
@@ -13,7 +15,7 @@
 
 | Data type                                                                                                   | Value                                                  |
 |-------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
-| TEXT                                                                                                        | Any string                                             |
+| [text](http://www.postgresql.org/docs/current/static/datatype-character.html)                               |                                                        |
 | [smallint](http://www.postgresql.org/docs/current/static/datatype-numeric.html)                             | 2 byte of -32768 to +32767                             |
 | [integer](http://www.postgresql.org/docs/current/static/datatype-numeric.html)                              | 4 byte of -2147483648 to +2147483647                   |
 | [bigint](http://www.postgresql.org/docs/current/static/datatype-numeric.html)                               | 8 byte of -9223372036854775808 to +9223372036854775807 |
@@ -26,78 +28,119 @@
 
 ## Explaination of each table
 
+### `1. attachments`
+Attachments includes profile pictures and response of investigations
+
+| Column           | Data Type | Nullable | PK | FK             | Remark                               |
+|------------------|-----------|----------|----|----------------|--------------------------------------|
+| attachment_id    | text      | No       | ✅  |                |                                      |
+| cloudinary_url   | text      | Yes      |    |                |                                      |
+| cloudinary_url   | text      | Yes      |    |                |                                      |
+| file_name        | text      | Yes      |    |                |                                      |
+| user_id          | text      | Yes      |    | `user.user_id` | `user_id` of the user who uploads it |
+| create_timestamp | twtz      | No       |    |                |                                      |
+
+### `2. blocked_devices`
+Remember the time you block that asshole from using his phone with your account to mess with the system? Yea this is how it's done.
+
+| Column            | Data Type | Nullable | PK | FK             | Remark                                                      |
+|-------------------|-----------|----------|----|----------------|-------------------------------------------------------------|
+| blocked_device_id | text      | No       | ✅  |                | Refers to device_id                                         |
+| remark            | text      | Yes      |    |                |                                                             |
+| create_timestamp  | twtz      | No       |    |                |                                                             |
+| expiry_timestamp  | twtz      | Yes      |    |                | `null` == forever until someone with permission revoke this |
+| reporter_id       | text      | No       |    | `user.user_id` |                                                             |
+| victim_id         | text      | No       |    | `user.user_id` |                                                             |
+
+### `3. Clinics`
+- Store information of a clinics. E.g.: "Canal side" is a clinic, "Happy Clinic" is a clinic, "House Above Water" is a clinic
+
+| Column              | Data Type | Nullable | PK | FK                     | Remark            |
+|---------------------|-----------|----------|----|------------------------|-------------------|
+| clinic_id           | text      | No       | ✅  |                        |                   |
+| country_id          | text      | Yes      |    | `countries.country_id` |                   |
+| active              | boolean   | No       |    |                        | Default = `true`  |
+| english_name        | text      | No       |    |                        |                   |
+| native_name         | text      | Yes      |    |                        |                   |
+| latitude            | real      | Yes      |    |                        |                   |
+| longitude           | real      | Yes      |    |                        |                   |
+| create_timestamp    | twtz      | No       |    |                        |                   |
+| remark              | text      | No       |    |                        |                   |
+| global              | booolean  | No       |    |                        | Default = 'false' |
+| default_suitcase_id | text      | No       |    |                        |                   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### `1. Countries`
 - Store information of a "country"
 
 | Column              | Data Type  | Nullable | PK  | FK | Remark |
 |---------------------|------------|----------|-----|----|--------|
-| country_id          | TEXT       | No       | Yes |    |        |
-| english_name        | TEXT       | No       |     |    |        |
-| native_name         | TEXT       | Yes      |     |    |        |
-| phone_country_code  | SMALLINT   | Yes      |     |    |        |
-| phone_number_syntax | TEXT       | Yes      |     |    |        |
+| country_id          | text       | No       | Yes |    |        |
+| english_name        | text       | No       |     |    |        |
+| native_name         | text       | Yes      |     |    |        |
+| phone_country_code  | smallint   | Yes      |     |    |        |
+| phone_number_syntax | text       | Yes      |     |    |        |
 | create_timestamp    | twtz       | No       |     |    |        |
-
-### `2. Slums`
-- Store information of a "slum"
-
-| Column       | Data Type | Nullable | PK  | FK                     | Remark           |
-|--------------|-----------|----------|-----|------------------------|------------------|
-| slum_id      | TEXT      | No       | Yes |                        |                  |
-| active       | BOOLEAN   | No       |     |                        | Default = `true` |
-| english_name | TEXT      | No       |     |                        |                  |
-| native_name  | TEXT      | Yes      |     |                        |                  |
-| latitude     | real      | Yes      |     |                        |                  |
-| longitude    | real      | Yes      |     |                        |                  |
-| country_id   | TEXT      | Yes      |     | `Countries.country_id` |                  |
-| last_visit   | twtz      | Yes      |     |                        |                  |
 
 ### `3. Relationships`
 - Define relationships between patients
 
 | Column               | Data Type | Nullable | PK  | FK                                       | Remark                                       |
 |----------------------|-----------|----------|-----|------------------------------------------|----------------------------------------------|
-| relationship_id      | TEXT      | No       | Yes |                                          |                                              |
-| patient_1_id         | TEXT      | No       |     | `Patients.patient_id`                    |                                              |
-| patient_2_id         | TEXT      | No       |     | `Patients.patient_id`                    |                                              |
-| relationship_type_id | TEXT      | Yes      |     | `RelationshipTypes.relationship_type_id` | Patient 1 is patient 2's (Relationship Type) |
+| relationship_id      | text      | No       | Yes |                                          |                                              |
+| patient_1_id         | text      | No       |     | `Patients.patient_id`                    |                                              |
+| patient_2_id         | text      | No       |     | `Patients.patient_id`                    |                                              |
+| relationship_type_id | text      | Yes      |     | `RelationshipTypes.relationship_type_id` | Patient 1 is patient 2's (Relationship Type) |
 | create_timestamp     | twtz      | No       |     |                                          |                                              |
 
 ### `4. RelationshipTypes`
 
 | Column               | Data Type | Nullable | PK  | FK | Remark                                        |
 |----------------------|-----------|----------|-----|----|-----------------------------------------------|
-| relationship_type_id | TEXT      | No       | Yes |    |                                               |
-| description          | TEXT      | No       |     |    | e.g. "Son", "Mother", "Father", "Friend", etc |
+| relationship_type_id | text      | No       | Yes |    |                                               |
+| description          | text      | No       |     |    | e.g. "Son", "Mother", "Father", "Friend", etc |
 
 ### `5. Genders`
 
 | Column    | Data Type | Nullable | PK  | FK | Remark |
 |-----------|-----------|----------|-----|----|--------|
-| gender_id | TEXT      | No       | Yes |    |        |
-| gender    | TEXT      | No       |     |    |        |
+| gender_id | text      | No       | Yes |    |        |
+| gender    | text      | No       |     |    |        |
 
 ### `6. Patients`
 - (It is pretty self-explanatory)
 
 | Column           | Data Type | Nullable | PK  | FK                     | Remark                                   |
 |------------------|-----------|----------|-----|------------------------|------------------------------------------|
-| patient_id       | TEXT      | No       | Yes |                        |                                          |
-| honorific        | TEXT      | Yes      |     |                        |                                          |
-| first_name       | TEXT      | No       |     |                        |                                          |
-| middle_name      | TEXT      | Yes      |     |                        |                                          |
-| last_name        | TEXT      | Yes      |     |                        |                                          |
-| phone_country_id | TEXT      | Yes      |     | `Countries.country_id` |                                          |
+| patient_id       | text      | No       | Yes |                        |                                          |
+| honorific        | text      | Yes      |     |                        |                                          |
+| first_name       | text      | No       |     |                        |                                          |
+| middle_name      | text      | Yes      |     |                        |                                          |
+| last_name        | text      | Yes      |     |                        |                                          |
+| phone_country_id | text      | Yes      |     | `Countries.country_id` |                                          |
 | phone_number     | BIGINT    | Yes      |     |                        |                                          |
-| address          | TEXT      | Yes      |     |                        |                                          |
-| email            | TEXT      | Yes      |     |                        |                                          |
-| birth_year       | INTEGER   | Yes      |     |                        | Patient can don't know their birth year  |
-| birth_month      | INTEGER   | Yes      |     |                        | Patient can don't know their birth month |
-| birth_date       | INTEGER   | Yes      |     |                        | Patient can don't know their birth date  |
-| gender_id        | TEXT      | Yes      |     | `Genders.gender_id`    |                                          |
-| photo_id         | TEXT      | Yes      |     |                        |                                          |
-| slum_id          | TEXT      | Yes      |     | `Slums.slum_id`        |                                          |
-| blood_type       | TEXT      | Yes      |     |                        |                                          |
+| address          | text      | Yes      |     |                        |                                          |
+| email            | text      | Yes      |     |                        |                                          |
+| birth_year       | integer   | Yes      |     |                        | Patient can don't know their birth year  |
+| birth_month      | integer   | Yes      |     |                        | Patient can don't know their birth month |
+| birth_date       | integer   | Yes      |     |                        | Patient can don't know their birth date  |
+| gender_id        | text      | Yes      |     | `Genders.gender_id`    |                                          |
+| photo_id         | text      | Yes      |     |                        |                                          |
+| slum_id          | text      | Yes      |     | `Slums.slum_id`        |                                          |
+| blood_type       | text      | Yes      |     |                        |                                          |
 | create_timestamp |           | No       |     |                        |                                          |
 | last_seen        |           | No       |     |                        |                                          |
 
@@ -105,23 +148,23 @@
 
 | Column             | Data Type  | Nullable | PK  | FK                     | Remark |
 |--------------------|------------|----------|-----|------------------------|--------|
-| user_id            | TEXT       | No       | Yes |                        |        |
-| honorific          | TEXT       | Yes      |     |                        |        |
-| first_name         | TEXT       | No       |     |                        |        |
-| middle_name        | TEXT       | Yes      |     |                        |        |
-| last_name          | TEXT       | Yes      |     |                        |        |
-| phone_country_id   | TEXT       | Yes      |     | `Countries.country_id` |        |
+| user_id            | text       | No       | Yes |                        |        |
+| honorific          | text       | Yes      |     |                        |        |
+| first_name         | text       | No       |     |                        |        |
+| middle_name        | text       | Yes      |     |                        |        |
+| last_name          | text       | Yes      |     |                        |        |
+| phone_country_id   | text       | Yes      |     | `Countries.country_id` |        |
 | phone_number       | BIGINT     | Yes      |     |                        |        |
-| photo_id           | TEXT       | Yes      |     |                        |        |
-| address            | TEXT       | Yes      |     |                        |        |
-| email              | TEXT       | No       |     |                        |        |
-| gender_id          | TEXT       | Yes      |     | `Genders.gender_id`    |        |
-| salt               | TEXT       | No       |     |                        |        |
-| processed_password | TEXT       | No       |     |                        |        |
-| birth_year         | INTEGER    | Yes      |     |                        |        |
-| birth_month        | INTEGER    | Yes      |     |                        |        |
-| birth_date         | INTEGER    | Yes      |     |                        |        |
-| role_id            | TEXT       | No       |     | `Roles.role_id`        |        |
+| photo_id           | text       | Yes      |     |                        |        |
+| address            | text       | Yes      |     |                        |        |
+| email              | text       | No       |     |                        |        |
+| gender_id          | text       | Yes      |     | `Genders.gender_id`    |        |
+| salt               | text       | No       |     |                        |        |
+| processed_password | text       | No       |     |                        |        |
+| birth_year         | integer    | Yes      |     |                        |        |
+| birth_month        | integer    | Yes      |     |                        |        |
+| birth_date         | integer    | Yes      |     |                        |        |
+| role_id            | text       | No       |     | `Roles.role_id`        |        |
 | create_timestamp   | twtz       | No       |     |                        |        |
 | last_seen          | twtz       | No       |     |                        |        |
 
@@ -129,66 +172,66 @@
 
 | Column           | Data Type | Nullable | PK  | FK                | Remark |
 |------------------|-----------|----------|-----|-------------------|--------|
-| comment_id       | TEXT      | No       | Yes |                   |        |
-| user_id          | TEXT      | No       |     | `Users.user_id`   |        |
-| comment          | TEXT      | No       |     |                   |        |
+| comment_id       | text      | No       | Yes |                   |        |
+| user_id          | text      | No       |     | `Users.user_id`   |        |
+| comment          | text      | No       |     |                   |        |
 | create_timestamp | twtz      | No       |     |                   |        |
-| visit_id         | TEXT      | No       |     | `Visits.visit_id` |        |
+| visit_id         | text      | No       |     | `Visits.visit_id` |        |
 
 ### `9. Visits`
 
 | Column          | Data Type | Nullable | PK  | FK                              | Remark |
 |-----------------|-----------|----------|-----|---------------------------------|--------|
-| visit_id        | TEXT      | No       | Yes |                                 |        |
-| triage_id       | TEXT      | Yes      |     | `Traiges.triage_id`             |        |
-| consultation_id | TEXT      | Yes      |     | `Consultations.consultation_id` |        |
-| pharmacy_id     | TEXT      | Yes      |     | `Pharmacies.pharmacy_id`        |        |
-| patient_id      | TEXT      | No       |     | `Patients.patient_id`           |        |
+| visit_id        | text      | No       | Yes |                                 |        |
+| triage_id       | text      | Yes      |     | `Traiges.triage_id`             |        |
+| consultation_id | text      | Yes      |     | `Consultations.consultation_id` |        |
+| pharmacy_id     | text      | Yes      |     | `Pharmacies.pharmacy_id`        |        |
+| patient_id      | text      | No       |     | `Patients.patient_id`           |        |
 | date            | date      | No       |     |                                 |        |
-| tag_number      | SMALLINT  | Yes      |     |                                 |        |
-| next_station    | SMALLINT  | No       |     |                                 |        |
+| tag_number      | smallint  | Yes      |     |                                 |        |
+| next_station    | smallint  | No       |     |                                 |        |
 
 ### `10. Triages`
 
 | Column                   | Data Type | Nullable | PK  | FK                                  | Remark                                                |
 |--------------------------|-----------|----------|-----|-------------------------------------|-------------------------------------------------------|
-| triage_id                | TEXT      | No       | Yes |                                     |                                                       |
-| user_id                  | TEXT      | No       |     | `Users.user_id`                     |                                                       |
+| triage_id                | text      | No       | Yes |                                     |                                                       |
+| user_id                  | text      | No       |     | `Users.user_id`                     |                                                       |
 | start_time               | twtz      | No       |     |                                     |                                                       |
 | end_time                 | twtz      | No       |     |                                     |                                                       |
-| diastolic                | SMALLINT  | Yes      |     |                                     |                                                       |
-| systolic                 | SMALLINT  | Yes      |     |                                     |                                                       |
-| heart_rate               | SMALLINT  | Yes      |     |                                     |                                                       |
+| diastolic                | smallint  | Yes      |     |                                     |                                                       |
+| systolic                 | smallint  | Yes      |     |                                     |                                                       |
+| heart_rate               | smallint  | Yes      |     |                                     |                                                       |
 | weight                   | REAL      | Yes      |     |                                     | In kg                                                 |
 | height                   | REAL      | Yes      |     |                                     | In m                                                  |
 | temperature              | REAL      | Yes      |     |                                     | In celsius                                            |
-| spo2                     | SMALLINT  | Yes      |     |                                     | In %                                                  |
-| martial_status_id        | TEXT      | Yes      |     | `MaritalStatuses.marital_status_id` |                                                       |
-| raspiratory_rate         | SMALLINT  | Yes      |     |                                     | How many beats/minute                                 |
+| spo2                     | smallint  | Yes      |     |                                     | In %                                                  |
+| martial_status_id        | text      | Yes      |     | `MaritalStatuses.marital_status_id` |                                                       |
+| raspiratory_rate         | smallint  | Yes      |     |                                     | How many beats/minute                                 |
 | last_deworming_date      | DATE      | Yes      |     |                                     |                                                       |
-| currently_pregnant       | SMALLINT  | Yes      |     |                                     | How many child(ren) you are currently carrying (0..N) |
-| currently_breast_feeding | BOOLEAN   | Yes      |     |                                     |                                                       |
-| amount_of_child          | SMALLINT  | Yes      |     |                                     |                                                       |
-| amount_of_miscarriage    | SMALLINT  | Yes      |     |                                     |                                                       |
-| amount_of_abortion       | SMALLINT  | Yes      |     |                                     |                                                       |
+| currently_pregnant       | smallint  | Yes      |     |                                     | How many child(ren) you are currently carrying (0..N) |
+| currently_breast_feeding | boolean   | Yes      |     |                                     |                                                       |
+| amount_of_child          | smallint  | Yes      |     |                                     |                                                       |
+| amount_of_miscarriage    | smallint  | Yes      |     |                                     |                                                       |
+| amount_of_abortion       | smallint  | Yes      |     |                                     |                                                       |
 | last_menstrual_period    | DATE      | Yes      |     |                                     |                                                       |
 
 ### `11. Consultations`
 
 | Column            | Data Type | Nullable | PK  | FK                              | Remark                                        |
 |-------------------|-----------|----------|-----|---------------------------------|-----------------------------------------------|
-| consultation_id   | TEXT      | No       | Yes |                                 |                                               |
-| user_id           | TEXT      | No       |     | `Users.user_id`                 |                                               |
+| consultation_id   | text      | No       | Yes |                                 |                                               |
+| user_id           | text      | No       |     | `Users.user_id`                 |                                               |
 | start_time        | twtz      | No       |     |                                 |                                               |
 | end_time          | twtz      | No       |     |                                 |                                               |
-| medication_remark | TEXT      | Yes      |     |                                 | The remark session O2O is currently using -_- |
+| medication_remark | text      | Yes      |     |                                 | The remark session O2O is currently using -_- |
 
 ### `12. Pharmacies`
 
 | Column      | Data Type | Nullable | PK  | FK              | Remark |
 |-------------|-----------|----------|-----|-----------------|--------|
-| pharmacy_id | TEXT      | No       | Yes |                 |        |
-| user_id     | TEXT      | No       |     | `Users.user_id` |        |
+| pharmacy_id | text      | No       | Yes |                 |        |
+| user_id     | text      | No       |     | `Users.user_id` |        |
 | start_time  | twtz      | No       |     |                 |        |
 | end_time    | twtz      | No       |     |                 |        |
 
@@ -196,50 +239,50 @@
 
 | Column               | Data Type | Nullable | PK  | FK | Remark |
 |----------------------|-----------|----------|-----|-----|--------|
-| role_id              | TEXT      | No       | Yes |    |        |
-| get_patient          | BOOLEAN   |          |     |    |        |
-| add_patient          | BOOLEAN   |          |     |    |        |
-| edit_patient         | BOOLEAN   |          |     |    |        |
-| delete_patient       | BOOLEAN   |          |     |    |        |
-| add_inventory        | BOOLEAN   |          |     |    |        |
-| get_inventory        | BOOLEAN   |          |     |    |        |
-| edit_inventory       | BOOLEAN   |          |     |    |        |
-| delete_inventory     | BOOLEAN   |          |     |    |        |
-| add_inventory_update | BOOLEAN   |          |     |    |        |
-|                      | BOOLEAN   |          |     |    |        |
+| role_id              | text      | No       | Yes |    |        |
+| get_patient          | boolean   |          |     |    |        |
+| add_patient          | boolean   |          |     |    |        |
+| edit_patient         | boolean   |          |     |    |        |
+| delete_patient       | boolean   |          |     |    |        |
+| add_inventory        | boolean   |          |     |    |        |
+| get_inventory        | boolean   |          |     |    |        |
+| edit_inventory       | boolean   |          |     |    |        |
+| delete_inventory     | boolean   |          |     |    |        |
+| add_inventory_update | boolean   |          |     |    |        |
+|                      | boolean   |          |     |    |        |
 
 ### `14. Tokens`
 
 | Column           | Data Type | Nullable | PK  | FK              | Remark                        |
 |------------------|-----------|----------|-----|-----------------|-------------------------------|
-| token            | TEXT      | No       | Yes |                 |                               |
-| user_id          | TEXT      | No       |     | `Users.user_id` |                               |
+| token            | text      | No       | Yes |                 |                               |
+| user_id          | text      | No       |     | `Users.user_id` |                               |
 | expiry_timestamp | twtz      | No       |     |                 |                               |
-| device_id        | TEXT      | No       |     |                 |                               |
-| access_token     | BOOLEAN   | No       |     |                 | Is this token an access token |
+| device_id        | text      | No       |     |                 |                               |
+| access_token     | boolean   | No       |     |                 | Is this token an access token |
 
 ### `15. Inventories`
 
 | Column         | Data Type | Nullable | PK  | FK                          | Remark                                                                         |
 |----------------|-----------|----------|-----|-----------------------------|--------------------------------------------------------------------------------|
-| inventory_id   | TEXT      | No       | Yes |                             |                                                                                |
-| name           | TEXT      | No       |     |                             |                                                                                |
-| batch_number   | TEXT      | Yes      |     |                             |                                                                                |
-| barcode_number | TEXT      | Yes      |     |                             |                                                                                |
+| inventory_id   | text      | No       | Yes |                             |                                                                                |
+| name           | text      | No       |     |                             |                                                                                |
+| batch_number   | text      | Yes      |     |                             |                                                                                |
+| barcode_number | text      | Yes      |     |                             |                                                                                |
 | expiry_date    | twtz      | Yes      |     |                             | Cause some may come with an exact exipry time -_-  <br> Null >> no expiry date |
-| medication_id  | TEXT      | Yes      |     | `Medications.medication_id` |                                                                                |
+| medication_id  | text      | Yes      |     | `Medications.medication_id` |                                                                                |
 
 ### `16. InventoryUpdates`
 
 | Column              | Data Type | Nullable | PK  | FK                          | Remark |
 |---------------------|-----------|----------|-----|-----------------------------|--------|
-| inventory_update_id | TEXT      | No       | Yes |                             |        |
-| inventory_id        | TEXT      | No       |     | `Inventories.inventory_id`  |        |
-| user_id             | TEXT      | No       |     | `Users.user_id`             |        |
-| new_value           | INTEGER   | No       |     |                             |        |
+| inventory_update_id | text      | No       | Yes |                             |        |
+| inventory_id        | text      | No       |     | `Inventories.inventory_id`  |        |
+| user_id             | text      | No       |     | `Users.user_id`             |        |
+| new_value           | integer   | No       |     |                             |        |
 | create_timestamp    | twtz      | No       |     |                             |        |
-| remark              | TEXT      | Yes      |     |                             |        |
-| receipt_id          | TEXT      | Yes      |     | `Receipts.reciept_id`       |        |
+| remark              | text      | Yes      |     |                             |        |
+| receipt_id          | text      | Yes      |     | `Receipts.reciept_id`       |        |
 
 ### `17. Medicines`
 
@@ -247,8 +290,8 @@ Usage: connecting differen form/concentration of the same medication
 
 | Column      | Data Type | Nullable | PK  | FK | Remark |
 |-------------|-----------|----------|-----|----|--------|
-| medicine_id | TEXT      | No       | Yes |    |        |
-| name        | TEXT      | No       |     |    |        |
+| medicine_id | text      | No       | Yes |    |        |
+| name        | text      | No       |     |    |        |
 
 ### `18. Medications`
 
@@ -256,27 +299,27 @@ Remark: Store different concentration(strength)/form of the same drug here
 
 | Column             | Data Type | Nullable | PK  | FK                                   | Remark      |
 |--------------------|-----------|----------|-----|--------------------------------------|-------------|
-| medication_id      | TEXT      | No       | Yes |                                      |             |
-| medicine_id        | TEXT      | No       |     | `Medicines.medicine_id`              |             |
-| medication_form_id | TEXT      | No       |     | `MedicationForms.medication_form_id` |             |
-| usage              | TEXT      | Yes      |     |                                      | Description |
-| concentration      | SMALLINT  | Yes      |     |                                      |             |
-| webmd_url          | TEXT      | Yes      |     |                                      |             |
+| medication_id      | text      | No       | Yes |                                      |             |
+| medicine_id        | text      | No       |     | `Medicines.medicine_id`              |             |
+| medication_form_id | text      | No       |     | `MedicationForms.medication_form_id` |             |
+| usage              | text      | Yes      |     |                                      | Description |
+| concentration      | smallint  | Yes      |     |                                      |             |
+| webmd_url          | text      | Yes      |     |                                      |             |
 
 ### `19. Receipts`
 
 | Column           | Data Type | Nullable | PK  | FK              | Remark                |
 |------------------|-----------|----------|-----|-----------------|-----------------------|
-| receipt_id       | TEXT      | No       | Yes |                 | Is also the file name |
-| user_id          | TEXT      | No       |     | `Users.user_id` |                       |
+| receipt_id       | text      | No       | Yes |                 | Is also the file name |
+| user_id          | text      | No       |     | `Users.user_id` |                       |
 | create_timestamp | twtz      | No       |     |                 |                       |
-| remark           | TEXT      | Yes      |     |                 |                       |
+| remark           | text      | Yes      |     |                 |                       |
 
 ### `20. Diagnoses`
 
 | Column       | Data Type | Nullable | PK  | FK | Remark |
 |--------------|-----------|----------|-----|----|--------|
-| diagnosis_id | TEXT      | No       | Yes |    |        |
+| diagnosis_id | text      | No       | Yes |    |        |
 | name         ||||||
 | description  ||||||
 | webmd_url    ||||||
@@ -287,53 +330,53 @@ p.s. also include the "Previous Medical History" in the UI
 
 | Column               | Data Type | Nullable | PK  | FK                       | Remark |
 |----------------------|-----------|----------|-----|--------------------------|--------|
-| diagnosis_history_id | TEXT      | No       | Yes |                          |        |
-| visit_id             | TEXT      | No       |     | `Visits.visit_id`        |        |
-| which_station_id     | SMALLINT  | No       |     |                          | 1T2C3P |
-| disgnosis_id         | TEXT      | Yes      |     | `Diagnoses.diagnosis_id` |        |
+| diagnosis_history_id | text      | No       | Yes |                          |        |
+| visit_id             | text      | No       |     | `Visits.visit_id`        |        |
+| which_station_id     | smallint  | No       |     |                          | 1T2C3P |
+| disgnosis_id         | text      | Yes      |     | `Diagnoses.diagnosis_id` |        |
 | remission_date       | DATE      | Yes      |     |                          |        |
-| is_under_treatment   | BOOLEAN   | Yes      |     |                          |        |
+| is_under_treatment   | boolean   | Yes      |     |                          |        |
 | treatment_start_date | DATE      | Yes      |     |                          |        |
-| remark               | TEXT      | Yes      |     |                          |        |
+| remark               | text      | Yes      |     |                          |        |
 
 ### `22. ChiefComplains`
 
 | Column            | Data Type | Nullable | PK  | FK | Remark |
 |-------------------|-----------|----------|-----|----|--------|
-| chief_complain_id | TEXT      | No       | Yes |    |        |
-| name              | TEXT      | No       |     |    |        |
+| chief_complain_id | text      | No       | Yes |    |        |
+| name              | text      | No       |     |    |        |
 
 ### `23. ChiefComplainsVsDiagnoses`
 
 | Column            | Data Type | Nullable | PK  | FK                                 | Remark |
 |-------------------|-----------|----------|-----|------------------------------------|--------|
-| ccd_id            | TEXT      | No       | Yes |                                    |        |
-| chief_complain_id | TEXT      | No       |     | `ChiefComplains.chief_complain_id` |        |
-| diagnosis_id      | TEXT      | No       |     | `Diagnoses.diagnosis_id`           |        |
+| ccd_id            | text      | No       | Yes |                                    |        |
+| chief_complain_id | text      | No       |     | `ChiefComplains.chief_complain_id` |        |
+| diagnosis_id      | text      | No       |     | `Diagnoses.diagnosis_id`           |        |
 
 ### `24. BlockedDevices`
 
 | Column            | Data Type                | Nullable | PK  | FK              | Remark                            |
 |-------------------|--------------------------|----------|-----|-----------------|-----------------------------------|
-| blocked_device_id | TEXT                     | No       | Yes |                 | the device_id                     |
-| victim_id         | TEXT                     | No       |     | `Users.user_id` | The account this device was using |
-| user_id           | TEXT                     | No       |     | `Users.user_id` | The user who blocked this device  |
+| blocked_device_id | text                     | No       | Yes |                 | the device_id                     |
+| victim_id         | text                     | No       |     | `Users.user_id` | The account this device was using |
+| user_id           | text                     | No       |     | `Users.user_id` | The user who blocked this device  |
 | create_timestamp  | twtz                     | No       |     |                 |                                   |
 
 ### `25. Perscriptions`
 
 | Column                    | Data Type | Nullable | PK  | FK                                               | Remark                                                    |
 |---------------------------|-----------|----------|-----|--------------------------------------------------|-----------------------------------------------------------|
-| perscription_id           | TEXT      | No       | Yes |                                                  |                                                           |
-| consultation_id           | TEXT      | No       |     | `Consultations.consultation_id`                  |                                                           |
-| medication_id             | TEXT      | No       |     | `Medications.medication_id`                      |                                                           |
-| perscription_frequency_id | TEXT      | No       |     | `PerscriptionFrequencies.perscription_frequency` | How many hours between each dose <br> `NULL` == once only |
+| perscription_id           | text      | No       | Yes |                                                  |                                                           |
+| consultation_id           | text      | No       |     | `Consultations.consultation_id`                  |                                                           |
+| medication_id             | text      | No       |     | `Medications.medication_id`                      |                                                           |
+| perscription_frequency_id | text      | No       |     | `PerscriptionFrequencies.perscription_frequency` | How many hours between each dose <br> `NULL` == once only |
 | dosage                    | REAL      | No       |     |                                                  | per dose, not total                                       |
-| duration                  | INTEGER   | No       |     |                                                  | How many hours in total <br> e.g. 7 days = `168`          |
-| medication_route          | TEXT      | No       |     | `MedicationRoutes.medication_route`              |                                                           |
+| duration                  | integer   | No       |     |                                                  | How many hours in total <br> e.g. 7 days = `168`          |
+| medication_route          | text      | No       |     | `MedicationRoutes.medication_route`              |                                                           |
 | start_date                | DATE      | No       |     |                                                  | When should the patient start take the medication         |
 | create_timestamp          | twtz      | No       |     |                                                  |                                                           |
-| remark                    | TEXT      | Yes      |     |                                                  |                                                           |
+| remark                    | text      | Yes      |     |                                                  |                                                           |
 
 ### `26. MedicationForms`
 
@@ -344,9 +387,9 @@ e.g. `syrup` >> must be `mL` or `bottle`, unless someone POST a new one allowing
 
 | Column             | Data Type | Nullable | PK  | FK | Remark                      |
 |--------------------|-----------|----------|-----|----|-----------------------------|
-| medication_form_id | TEXT      | No       | Yes |    |                             |
-| form               | TEXT      | No       |     |    | e.g. powder/tablet/bottle   |
-| unit               | TEXT      | No       |     |    | e.g. mL/bottle/bag/pill(粒) |
+| medication_form_id | text      | No       | Yes |    |                             |
+| form               | text      | No       |     |    | e.g. powder/tablet/bottle   |
+| unit               | text      | No       |     |    | e.g. mL/bottle/bag/pill(粒) |
 
 ### `27. MedicinesVsDiagnoses`
 
@@ -354,38 +397,38 @@ We should probably skip this table for now
 
 | Column        | Data Type | Nullable | PK  | FK                          | Remark |
 |---------------|-----------|----------|-----|-----------------------------|--------|
-| md_id         | TEXT      | No       | Yes |                             |        |
-| medication_id | TEXT      | No       |     | `Medicines.medicinen_id` |        |
-| diagnosis_id  | TEXT      | No       |     | `Diagnoses.diagnosis_id`    |        |
+| md_id         | text      | No       | Yes |                             |        |
+| medication_id | text      | No       |     | `Medicines.medicinen_id` |        |
+| diagnosis_id  | text      | No       |     | `Diagnoses.diagnosis_id`    |        |
 
 ### `28. MedicationRoutes`
 Usage: Limit the amount of choices 
 
 | Column              | Data Type | Nullable | PK  | FK | Remark              |
 |---------------------|-----------|----------|-----|----|---------------------|
-| medication_route    | TEXT      | No       | Yes |    | e.g. `PO`/`PR`/`IM`       |
-| description         | TEXT      | No       |     |    | e.g. `PO` == `by mouth` |
+| medication_route    | text      | No       | Yes |    | e.g. `PO`/`PR`/`IM`       |
+| description         | text      | No       |     |    | e.g. `PO` == `by mouth` |
 
 ### `29. PerscriptionFrequencies`
 | Column                 | Data Type | Nullable | PK  | FK | Remark                                                                     |
 |------------------------|-----------|----------|-----|----|----------------------------------------------------------------------------|
-| perscription_frequency | TEXT      | No       | Yes |    | e.g. BID/TID/QID/Daily                                                     |
-| description            | TEXT      | No       |     |    | e.g. BID == Twice a day                                                    |
+| perscription_frequency | text      | No       | Yes |    | e.g. BID/TID/QID/Daily                                                     |
+| description            | text      | No       |     |    | e.g. BID == Twice a day                                                    |
 | actual_amount_per_day  | REAL      | No       |     |    | Usage: inventory calculation </br> e.g. `1` >> consume 1 unit of medication per day (daily/every bedtime/etc); `0.1428` >> consume 0.1428 unit of medication per day (weekly/every sunday/etc) |
 
 ### `30. TriagesVsChiefComplains`
 | Column            | Data Type | Nullable | PK  | FK                  | Remark |
 |-------------------|-----------|----------|-----|---------------------|--------|
-| tcc_id            | TEXT      | No       | Yes |                     |        |
-| triage_id         | TEXT      | No       |     | `Triages.triage_id` |        |
-| chief_complain_id | TEXT      | No       |     |                     |        |
+| tcc_id            | text      | No       | Yes |                     |        |
+| triage_id         | text      | No       |     | `Triages.triage_id` |        |
+| chief_complain_id | text      | No       |     |                     |        |
 
 ### `31. ConsultationsVsDiagnoses`
 | Column          | Data Type | Nullable | PK  | FK                              | Remark |
 |-----------------|-----------|----------|-----|---------------------------------|--------|
-| cd_id           | TEXT      | No       | Yes |                                 |        |
-| consultation_id | TEXT      | No       |     | `Consultations.consultation_id` |        |
-| diagnosis_id    | TEXT      | No       |     | `Diagnoses.diagnosis_id`        |        |
+| cd_id           | text      | No       | Yes |                                 |        |
+| consultation_id | text      | No       |     | `Consultations.consultation_id` |        |
+| diagnosis_id    | text      | No       |     | `Diagnoses.diagnosis_id`        |        |
 
 ### `32. Allergens`
 
@@ -397,35 +440,35 @@ The other type of allergen is medication allegens (in the `Medications` table)
 
 | Column              | Data Type | Nullable | PK  | FK | Remark            |
 |---------------------|-----------|----------|-----|----|-------------------|
-| allergen_id         | TEXT      | No       | Yes |    |                   |
-| name                | TEXT      | No       |     |    |                   |
-| type                | TEXT      | Yes      |     |    | Default = `Other` |
+| allergen_id         | text      | No       | Yes |    |                   |
+| name                | text      | No       |     |    |                   |
+| type                | text      | Yes      |     |    | Default = `Other` |
 
 ### `33. MatitalStatuses`
 | Column              | Data Type | Nullable | PK  | FK | Remark |
 |---------------------|-----------|----------|-----|----|--------|
-| marital_status_id   | TEXT      | No       | Yes |    |        |
-| marital_status      | TEXT      | No       |     |    |        |
+| marital_status_id   | text      | No       | Yes |    |        |
+| marital_status      | text      | No       |     |    |        |
 
 ### `34. Screenings`
 | Column       | Data Type | Nullable | PK  | FK | Remark |
 |--------------|-----------|----------|-----|----|--------|
-| screening_id | TEXT      | No       | yes |    |        |
-| screening    | TEXT      | No       |     |    |        |
+| screening_id | text      | No       | yes |    |        |
+| screening    | text      | No       |     |    |        |
 
 ### `35. TriagesVsScreenings`
 | Column       | Data Type | Nullable | PK  | FK                        | Remark |
 |--------------|-----------|----------|-----|---------------------------|--------|
-| tvs_id       | TEXT      | No       | Yes |                           |        |
-| triage_id    | TEXT      | No       |     | `Triages.triage_id`       |        |
-| screening_id | TEXT      | No       |     | `Screenings.screening_id` |        |
+| tvs_id       | text      | No       | Yes |                           |        |
+| triage_id    | text      | No       |     | `Triages.triage_id`       |        |
+| screening_id | text      | No       |     | `Screenings.screening_id` |        |
 
 ### `36. TriagesVsDrugHistories`
 | Column      | Data Type | Nullable | PK  | FK                      | Remark |
 |-------------|-----------|----------|-----|-------------------------|--------|
-| tvdh_id     | TEXT      | No       | Yes |                         |        |
-| triage_id   | TEXT      | No       |     | `Triages.triage_id`     |        |
-| medicine_id | TEXT      | No       |     | `Medicines.medicine_id` |        |
+| tvdh_id     | text      | No       | Yes |                         |        |
+| triage_id   | text      | No       |     | `Triages.triage_id`     |        |
+| medicine_id | text      | No       |     | `Medicines.medicine_id` |        |
 
 ### `37. TriagesVsAllergens`
 

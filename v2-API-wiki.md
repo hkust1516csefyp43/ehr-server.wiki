@@ -4,10 +4,10 @@ How to access it
 | Environment                                              | HTTP  | Host                      | Port | Remark         |
 |----------------------------------------------------------|-------|---------------------------|------|----------------|
 | [Production@Heroku]()                                    | https | one2one.herokuapp.com     | N/A  | Not yet deploy |
-| [Demo/Development@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com     | N/A  |                |
-| [Testing@Heroku](https://ehr-testing.herokuapp.com)      | https | ehr-testing.herokuapp.com | N/A  |                |
+| [Demo/Development@Heroku](https://ehr-api.herokuapp.com) | https | ehr-api.herokuapp.com     | N/A  | Auto deploy from branch `master` |
+| [Testing@Heroku](https://ehr-testing.herokuapp.com)      | https | ehr-testing.herokuapp.com | N/A  | Auto deploy from branch `louis-november` |
 | [Local@WebStorm](http://localhost:3000)                  | http  | localhost                 | 3000 |                |
-| Raspberry Pi                                             | http  | 192.168.0.194             | 3000 |                |
+| Raspberry Pi                                             | http  | 192.168.0.194             | 3000 | Manually set on the Pi during initialization |
 
 # Useful tools
 
@@ -16,8 +16,12 @@ How to access it
 ### Postman
 This Chrome app allows us to easily make complicated API calls without the need to remember to all parameter, headers, etc. Go to Chrome Web Store and download it, login to our account and enjoy.
 
+For other users, we have prepared a `EHRv2.json.postman_collection` file in the `other` folder that you can just import to Postman. But you will need to define the environment yourself. To learn how to import, click [here](https://www.getpostman.com/docs/collections); to learn how to create/edit/delete environment, click [here](EHRv2.json.postman_collection). 
+
 ### JMeter
 This is basically a super charged version of Postman. Not only does it allows making API calls with multiple threads and in loop, you can also write codes to make do further checking (i.e. Assertion). You can write your own codes to check if the response is not only available but also valid. It is already available in our Google drive folder. 
+
+For other users, you can find the file `???` in the `other` folder as well, and you will also need to define your own environment as well. 
 
 ## Coding
 
@@ -35,8 +39,8 @@ sudo npm install -g jshint
 Sample:
 
 ```bash
-jshint v1/            //check every *.js file in folder "v1"
-jshint database.js    //just check that file
+jshint v1/            #check every *.js file in folder "v1"
+jshint database.js    #just check that file
 ```
 
 #### PgSanity
@@ -49,18 +53,34 @@ Installation: [Link to installation guide]()
 
 ## Random tips
 
-- NEVER use `sudo npm install -save XXX`. It alters the permission of package.json and mess everything up
+- NEVER use `sudo npm install -save XXX`. It alters the permission of package.json and mess everything up, and I will have to deal with it 😑.
 
 ## Data format
 
 ### text
-- See the document from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-character.html)
+- See the document of `text` from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-character.html)
+
+### smallint
+- See the document of `smallint` from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-numeric.html)
+
+### integer
+- See the document of `integer` from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-numeric.html)
+
+### real
+- See the document of `real` from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-numeric.html)
+
+### boolean
+- See the document of `boolean` from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-boolean.html)
+
+### timestamp
+- See the document of `timestamp [ (p) ] with time zone` from [PostgreSQL](http://www.postgresql.org/docs/current/static/datatype-datetime.html) 
 
 ### password
 - `text` in PostgreSQL
 - Minimal length is 4 characters
 
-### email (text)
+### email
+- `text` in PostgreSQL
 - Minimal length is 3 characters
 - Must contain "@" not as the first nor last character
 - "." Must not be the first nor last character
@@ -86,7 +106,8 @@ Installation: [Link to installation guide]()
 - Random string of length 16
 
 ### station_integer
-It is just `smallint` in PostgreSQL
+- `smallint` in PostgreSQL
+
 | station     |id |
 |-------------|---|
 | Triage      |`1`|
@@ -105,7 +126,7 @@ It is just `smallint` in PostgreSQL
 |`498`      |Token expired                                            |
 |`499`      |You have not provide token to me                         |
 
-## List of permissions
+<!-- ## List of permissions -->
 
 TODO
 

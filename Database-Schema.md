@@ -1,4 +1,6 @@
 ## Tips on making changes to the schema
+- Vertabelo is a very helpful tool
+- Things that vertabelo cannot do: set schema for reference >> after you download the *.sql, please fine all `REFERENCES ` and add `v2.` to each table name
 - Use `text` instead of `character(n)` for performance reason
 - table name should be plural
 - table name should consists of only `a-z`, `0-9` and `_`. Avoid capital letters

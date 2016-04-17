@@ -132,7 +132,7 @@ TODO
 
 Detail
 ==================
-
+<!--
 ## By meaning
 
 | Task                                                                                  | [HTTPie](https://github.com/jkbrzt/httpie)                   | URL                                                | Remark |
@@ -154,6 +154,7 @@ Detail
 | Add a new visits                                                                      |                                                              |                                                    |        |
 
 ## By files
+-->
 
 ### `attachments.js`
 #### `GET /attachments/`
@@ -1230,10 +1231,113 @@ None
 
 ### `medications.js`
 #### `GET /medications/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                               |
+|----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_read`                |
+| medication           | query  | yes      | [text](#text)          |        |                                                      |
+| user_id              | query  | yes      | [text](#text)          |        |                                                      |
+| suitcase_id          | query  | yes      | [text](#text)          |        | i.e. list of medications that exist in this suitcase |
+| offset               | query  | yes      | integer                |        |                                                      |
+| sort_by              | query  | yes      | integer                |        |                                                      |
+| limit                | query  | yes      | integer                |        |                                                      |
+
+##### Sample output
+```json
+[
+    {
+        "create_timestamp": "2016-03-20T02:45:35.900Z", 
+        "medication": "paracetamol", 
+        "medication_id": "sJK1mD0ZkBZVy30v", 
+        "user_id": "QDcXMcPneSu6mF2f"
+    }, 
+    {
+        "create_timestamp": "2016-03-20T02:45:33.535Z", 
+        "medication": "Vitamin C", 
+        "medication_id": "yra2LNkFa5bs2RXu", 
+        "user_id": "deqq2Xre3J1DYmTu"
+    }
+]
+```
+
 #### `GET /medications/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                               |
+|----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_read`                |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-03-20T02:45:33.535Z", 
+    "medication": "Vitamin C", 
+    "medication_id": "yra2LNkFa5bs2RXu", 
+    "user_id": "deqq2Xre3J1DYmTu"
+}
+```
+
 #### `POST /medications/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                               |
+|----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_read`                |
+| medication           | body   | yes      | [text](#text)          |        |                                                      |
+| user_id              | body   | yes      | [text](#text)          |        |                                                      |
+| suitcase_id          | body   | yes      | [text](#text)          |        |                                                      |
+| offset               | body   | yes      | integer                |        |                                                      |
+| sort_by              | body   | yes      | integer                |        |                                                      |
+| limit                | body   | yes      | integer                |        |                                                      |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-03-20T02:45:33.535Z", 
+    "medication": "Vitamin C", 
+    "medication_id": "yra2LNkFa5bs2RXu", 
+    "user_id": "deqq2Xre3J1DYmTu"
+}
+```
+
 #### `PUT /medications/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                               |
+|----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write`               |
+| id                   | params | no       | [text](#text)          |        |                                                      |
+| medication           | body   | yes      | [text](#text)          |        |                                                      |
+| user_id              | body   | yes      | [text](#text)          |        |                                                      |
+| suitcase_id          | body   | yes      | [text](#text)          |        |                                                      |
+| offset               | body   | yes      | integer                |        |                                                      |
+| sort_by              | body   | yes      | integer                |        |                                                      |
+| limit                | body   | yes      | integer                |        |                                                      |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-03-20T02:45:33.535Z", 
+    "medication": "Vitamin C", 
+    "medication_id": "yra2LNkFa5bs2RXu", 
+    "user_id": "deqq2Xre3J1DYmTu"
+}
+```
+
 #### `DELETE /medications/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                               |
+|----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write`                |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-03-20T02:45:33.535Z", 
+    "medication": "Vitamin C", 
+    "medication_id": "yra2LNkFa5bs2RXu", 
+    "user_id": "deqq2Xre3J1DYmTu"
+}
+```
 
 <!-- Not enough time 😅
 ### `notifications.js`

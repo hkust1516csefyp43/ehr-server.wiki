@@ -21,19 +21,24 @@ The iOS and Android mobile apps is the gateway to the data. Just follow the inst
 1. Google Play Store (Coming soon)
 2. Amazon Appstore (Coming soon)
 3. Click here from your Android device and install
+
 ### iOS
 1. Apple App Store (Coming soon)
 
 ## Server hardware set (SHS)
 This set contains a bunch of electronics to work together, they include:
+
 - Wireless router  
+
 We suggest the TP-Link TL-WR840N. It is affordable yet powerful (look at those antennas!)
-- Battery for Wireless router
-- Raspberry Pi 2/3 Model B
+
+- Battery for Wireless router  
+- Raspberry Pi 2/3 Model B  
 - Battery for Raspberry Pi
 - Ethernet Cable
 
-We will explain how they work together below.
+We will explain how they work together below.  
+
 ![This is how you connect things together](http://s23.postimg.org/v321y11tl/How_to_connect.png)
 
 ## Mobile devices
@@ -49,7 +54,7 @@ Hardware you'll need
 These are the hardwares you will need in the SHS:  
 - Raspberry Pi (2 or 3) Model B  
   ![Raspberry Pi 3 Model B](http://cdni.wired.co.uk/1920x1280/a_c/25255898046_bf32f5aa51_k.jpg)  
-    > TL;DR: Raspbery Pi is basically a computer, and it will be running the server software. Get the Pi 2 or Pi 3.
+> TL;DR: Raspbery Pi is basically a computer, and it will be running the server software. Get the Pi 2 or Pi 3.
     
    Raspberry Pi are a series of Single Board Computer (SBC) that are design to be hackable and affordable. Since they are computer (hence SBC), they have basically the same components as your modern smartphone. You will load a Operating System (e.g. Windows 7/8/10, Mac OS X) to the Pi. The  operating is call Raspbian (more specifically, Raspbian Jessie, but we wil talk about that later), and it will allow you to load our software on top of it.  
    
@@ -77,7 +82,9 @@ These are the hardwares you will need in the SHS:
 - Router w/ Wi-Fi capability
 
 ## Must-have (for setup)
+
 These are the hardware you will need to setup the SHS 
+
 1. Monitor with HDMI
 -  USB keyboard
 -  USB mouse
@@ -87,12 +94,12 @@ These are the hardware you will need to setup the SHS
 ## Optional Hardware
 1. Case for Raspberry Pi
 
-Heroku guide
+<!--Heroku guide
 ==================================
 ## 1. Get a Heroku account
 ## 2. Create a new app
 ## 3. Add PostgreSQL
-
+-->
 <!--
 Raspberry Pi Step-by-step guide A
 ==================================
@@ -109,7 +116,7 @@ Raspberry Pi Step-by-step guide B
 Raspberry Pi Step-by-step guide
 ==================================
 
-ye## 1. Operating System Installation
+## 1. Operating System Installation
 
    Since Raspberry Pi basically a computer, it will need an Operating System to make it up and running. In your day to day computer, it would be Windows or Mac OS X. But this guy runs a specific OS called "Raspbian", and here's how you can download and install it into your memory card:
    https://www.raspberrypi.org/downloads/raspbian/
@@ -149,23 +156,22 @@ ye## 1. Operating System Installation
   <!--(insert screenshot here)-->
   [Tutorial from Raspberry Pi Foundation](https://www.raspberrypi.org/documentation/configuration/wireless/)
   
-  5. Fix IP
-   In order to ensure the mobile app can find the 
-   https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/  
-       from now on, everything can be done though ssh in another computer within your local network (iff your network environment allows it)
+  5. Fix IP  
+   In order to ensure the mobile app can find the SHS, please follow [this guideline](https://linuxtechie.wordpress.com/2014/08/23/setting-up-raspberry-pi-with-wifi-and-a-static-ip-on-a-hidden-ssid/) on how to give it a fix IP (like a home address, and the SHS will never move to another house).
+       
   6. setup clock  
      1. Insert the RTC into the raspberry pi (like [this](http://ecx.images-amazon.com/images/I/61XtSzFMn3L._SY355_.jpg))  
      2. `sudo nano /boot/config.txt` and add `dtoverlay=i2c-rtc,ds3231`
-     3. ???
+<!--     3. ???-->
      4. set correct time to device be `sudo date -s "3 Nov 2013 10:18:00"` (Change to your date and time)
      5. Set RTC to match with system clock with `sudo hwclock -w`
 
-	   http://busybox.net/downloads/BusyBox.html#hwclock .
+<!-- http://busybox.net/downloads/BusyBox.html#hwclock .
        http://feilipu.me/2014/12/21/ds3231-for-raspberry-pi/  
        http://www.drewkeller.com/blog/adding-hardware-clock-raspberry-pi-ds3231  
        https://www.raspberrypi.org/documentation/configuration/config-txt.md  
        http://www.patthoyts.tk/blog/using-a-ds3231-rtc-with-the-raspberry-pi-2.html  
-       [Not sure if this one is correct] https://nicegear.co.nz/blog/using-an-i2c-real-time-clock-rtc-with-a-raspberry-pi/  
+       [Not sure if this one is correct] https://nicegear.co.nz/blog/using-an-i2c-real-time-clock-rtc-with-a-raspberry-pi/  -->
 	
 ## 4. Update Raspbian Jessie
 	
@@ -173,7 +179,7 @@ ye## 1. Operating System Installation
 sudo apt-get update
 sudo apt-get upgrade
 ```
-This process could take a really long time. Avoid doing this in places with slow internet access if possible. It took me like 3 hours to finish this in Cambodia. -_-
+This process could take a really long time. Avoid doing this in places with slow internet access if possible. It took me like 3 hours to finish this in Cambodia 😑 #nohardfeeling
 
 ## 5. Install things to run the server app
   1. Git  

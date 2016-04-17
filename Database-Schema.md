@@ -37,7 +37,7 @@ Attachments includes profile pictures and response of investigations
 | cloudinary_url   | text      | Yes      |    |                |                                      |
 | cloudinary_url   | text      | Yes      |    |                |                                      |
 | file_name        | text      | Yes      |    |                |                                      |
-| user_id          | text      | Yes      |    | `user.user_id` | `user_id` of the user who uploads it |
+| user_id          | text      | Yes      |    | `users.user_id` | `user_id` of the user who uploads it |
 | create_timestamp | twtz      | No       |    |                |                                      |
 
 ### `2. blocked_devices`
@@ -49,10 +49,10 @@ Remember the time you block that asshole from using his phone with your account 
 | remark            | text      | Yes      |    |                |                                                             |
 | create_timestamp  | twtz      | No       |    |                |                                                             |
 | expiry_timestamp  | twtz      | Yes      |    |                | `null` == forever until someone with permission revoke this |
-| reporter_id       | text      | No       |    | `user.user_id` |                                                             |
-| victim_id         | text      | No       |    | `user.user_id` |                                                             |
+| reporter_id       | text      | No       |    | `users.user_id` |                                                             |
+| victim_id         | text      | No       |    | `users.user_id` |                                                             |
 
-### `3. Clinics`
+### `3. clinics`
 - Store information of a clinics. E.g.: "Canal side" is a clinic, "Happy Clinic" is a clinic, "House Above Water" is a clinic
 
 | Column              | Data Type | Nullable | PK | FK                     | Remark            |
@@ -69,6 +69,84 @@ Remember the time you block that asshole from using his phone with your account 
 | global              | booolean  | No       |    |                        | Default = 'false' |
 | default_suitcase_id | text      | No       |    |                        |                   |
 
+### `4. comments`
+- Comments that attaches to visits
+
+| Column           | Data Type | Nullable | PK | FK                | Remark |
+|------------------|-----------|----------|----|-------------------|--------|
+| comment_id       | text      | No       | ✅  |                   |        |
+| comment          | text      | No       |    |                   |        |
+| create_timestamp | twtz      | No       |    |                   |        |
+| user_id          | text      | No       |    | `users.user_id`   |        |
+| visit_id         | text      |          |    | `visits.visit_id` |        |
+
+### `5. consultation_attachments`
+- Remember those pictures and pdfs? This table connects them
+
+| Column          | Data Type | Nullable | PK | FK                              | Remark |
+|-----------------|-----------|----------|----|---------------------------------|--------|
+| ca_id           | text      | No       | ✅  |                                 |        |
+| file_id         | text      | No       |    | `attachments.attachment_id`     |        |
+| consultation_id | text      | No       |    | `consultations.consultation_id` |        |
+
+
+### `6. consultations`
+
+| Column               | Data Type | Nullable | PK | FK                | Remark                                                  |
+|----------------------|-----------|----------|----|-------------------|---------------------------------------------------------|
+| consultation_id      | text      | No       | ✅  |                   |                                                         |
+| visit_id             | text      | No       |    | `visits.visit_id` |                                                         |
+| user_id              | text      | No       |    | `users.user_id`   |                                                         |
+| start_timestamp      | twtz      | No       |    |                   | When did the consultation starts (for analytic purpose) |
+| end_timestamp        | twtz      | No       |    |                   | When did the consultation ends (for analytic purpose)   |
+| ros_ga               | text      | Yes      |    |                   |                                                         |
+| ros_respi            | text      | Yes      |    |                   |                                                         |
+| ros_cardio           | text      | Yes      |    |                   |                                                         |
+| ros_gastro           | text      | Yes      |    |                   |                                                         |
+| ros_gential          | text      | Yes      |    |                   |                                                         |
+| ros_ent              | text      | Yes      |    |                   |                                                         |
+| ros_skin             | text      | Yes      |    |                   |                                                         |
+| ros_other            | text      | Yes      |    |                   |                                                         |
+| preg_lmp             | text      | Yes      |    |                   |                                                         |
+| preg_curr_preg       | smallint  | Yes      |    |                   |                                                         |
+| preg_gestration      | smallint  | Yes      |    |                   |                                                         |
+| preg_breast_feeding  | boolean   | Yes      |    |                   |                                                         |
+| preg_contraceptive   | boolean   | Yes      |    |                   |                                                         |
+| preg_num_preg        | smallint  | Yes      |    |                   |                                                         |
+| preg_num_live_birth  | smallint  | Yes      |    |                   |                                                         |
+| preg_num_abortion    | smallint  | Yes      |    |                   |                                                         |
+| preg_num_still_birth | smallint  | Yes      |    |                   |                                                         |
+| preg_remark          | text      | Yes      |    |                   |                                                         |
+| pe_general           | text      | Yes      |    |                   |                                                         |
+| pe_respiratory       | text      | Yes      |    |                   |                                                         |
+| pe_cardio            | text      | Yes      |    |                   |                                                         |
+| pe_gastro            | text      | Yes      |    |                   |                                                         |
+| pe_genital           | text      | Yes      |    |                   |                                                         |
+| pe_ent               | text      | Yes      |    |                   |                                                         |
+| pe_skin              | text      | Yes      |    |                   |                                                         |
+| pe_other             | text      | Yes      |    |                   |                                                         |
+| rf_alertness         | text      | Yes      |    |                   |                                                         |
+| rf_breathing         | text      | Yes      |    |                   |                                                         |
+| rf_circulation       | text      | Yes      |    |                   |                                                         |
+| rf_dehydration       | text      | Yes      |    |                   |                                                         |
+| rf_defg              | text      | Yes      |    |                   |                                                         |
+| disgnosis            | text      | Yes      |    |                   |                                                         |
+| advice               | text      | Yes      |    |                   |                                                         |
+| follow_up            | text      | Yes      |    |                   |                                                         |
+| education            | text      | Yes      |    |                   |                                                         |
+| remark               | text      | Yes      |    |                   |                                                         |
+
+### `7. countries`
+- Store information of countries
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| country_id          | text      | No       | ✅  |    |        |
+| english_name        | text      | No       |    |    |        |
+| native_name         | text      | Yes      |    |    |        |
+| phone_country_code  | smallint  | Yes      |    |    |        |
+| phone_number_syntax | text      | Yes      |    |    |        |
+| create_timestamp    | twtz      | No       |    |    |        |
 
 
 
@@ -83,17 +161,10 @@ Remember the time you block that asshole from using his phone with your account 
 
 
 
-### `1. Countries`
-- Store information of a "country"
 
-| Column              | Data Type  | Nullable | PK  | FK | Remark |
-|---------------------|------------|----------|-----|----|--------|
-| country_id          | text       | No       | Yes |    |        |
-| english_name        | text       | No       |     |    |        |
-| native_name         | text       | Yes      |     |    |        |
-| phone_country_code  | smallint   | Yes      |     |    |        |
-| phone_number_syntax | text       | Yes      |     |    |        |
-| create_timestamp    | twtz       | No       |     |    |        |
+
+
+
 
 ### `3. Relationships`
 - Define relationships between patients

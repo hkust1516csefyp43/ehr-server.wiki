@@ -718,10 +718,128 @@ None
 
 ### `countries.js`
 #### `GET /countries/`
+##### Input parameters
+| Param               | Where  | Optional | Type                          | Sample | Remark                         |
+|---------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token               | header | no       | [access token](#token)        |        | Permission:`countries_read`    |
+| english_name        | query  | yes      | [text](#text)                 |        |                                |
+| native_name         | query  | yes      | [text](#text)                 |        |                                |
+| phone_country_code  | query  | yes      | integer                       |        |                                |
+| phone_number_syntax | query  | yes      | [text](#text)                 |        |                                |
+| emoji               | query  | yes      | [text](#text)                 |        |                                |
+| offset              | query  | yes      | integer                       |        |                                |
+| sort_by             | query  | yes      | integer                       |        |                                |
+| limit               | query  | yes      | integer                       |        |                                |
+
+##### Sample output
+```json
+[
+    {
+        "country_id": "7QUXv1bG2r2NByRx", 
+        "create_timestamp": "2016-03-10T10:07:59.766Z", 
+        "emoji": "🇭🇰", 
+        "english_name": "Hong Kong", 
+        "native_name": "香港", 
+        "phone_country_code": 852, 
+        "phone_number_syntax": "dddddddd"
+    },
+    {
+        "country_id": "f2n4coiwebiufb", 
+        "create_timestamp": "2016-03-07T14:58:41.447Z", 
+        "emoji": "🇰🇭", 
+        "english_name": "Cambodia", 
+        "native_name": "កម្ពុជា", 
+        "phone_country_code": 855, 
+        "phone_number_syntax": "dddddddddd"
+    }
+]
+```
+
 #### `GET /countries/:id`
-#### `POST /countries/`
+##### Input parameters
+| Param               | Where  | Optional | Type                          | Sample | Remark                         |
+|---------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token               | header | no       | [access token](#token)        |        | Permission:`countries_read`    |
+| id                  | params | no       | [text](#text)                 |        |                                |
+
+##### Sample output
+```json
+{
+    "country_id": "7QUXv1bG2r2NByRx", 
+    "create_timestamp": "2016-03-10T10:07:59.766Z", 
+    "emoji": "🇭🇰", 
+    "english_name": "Hong Kong", 
+    "native_name": "香港", 
+    "phone_country_code": 852, 
+    "phone_number_syntax": "dddddddd"
+}
+```
+
+#### `POST /countries/`##### Input parameters
+| Param               | Where  | Optional | Type                          | Sample | Remark                         |
+|---------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token               | header | no       | [access token](#token)        |        | Permission:`countries_write`   |
+| english_name        | body   | no       | [text](#text)                 |        |                                |
+| native_name         | body   | yes      | [text](#text)                 |        |                                |
+| phone_country_code  | body   | yes      | integer                       |        |                                |
+| phone_number_syntax | body   | yes      | [text](#text)                 |        |                                |
+| emoji               | body   | yes      | [text](#text)                 |        |                                |
+
+##### Sample output
+```json
+{
+    "country_id": "f2n4coiwebiufb", 
+    "create_timestamp": "2016-03-07T14:58:41.447Z", 
+    "emoji": "🇰🇭", 
+    "english_name": "Cambodia", 
+    "native_name": "កម្ពុជា", 
+    "phone_country_code": 855, 
+    "phone_number_syntax": "dddddddddd"
+}
+```
+
 #### `PUT /countries/:id`
+| Param               | Where  | Optional | Type                          | Sample | Remark                         |
+|---------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token               | header | no       | [access token](#token)        |        | Permission:`countries_write`   |
+| english_name        | body   | yes      | [text](#text)                 |        |                                |
+| native_name         | body   | yes      | [text](#text)                 |        |                                |
+| phone_country_code  | body   | yes      | integer                       |        |                                |
+| phone_number_syntax | body   | yes      | [text](#text)                 |        |                                |
+| emoji               | body   | yes      | [text](#text)                 |        |                                |
+
+##### Sample output
+```json
+{
+    "country_id": "f2n4coiwebiufb", 
+    "create_timestamp": "2016-03-07T14:58:41.447Z", 
+    "emoji": "🇰🇭", 
+    "english_name": "Cambodia", 
+    "native_name": "កម្ពុជា", 
+    "phone_country_code": 855, 
+    "phone_number_syntax": "dddddddddd"
+}
+```
+
 #### `DELETE /countries/:id`
+##### Input parameters
+| Param               | Where  | Optional | Type                          | Sample | Remark                         |
+|---------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token               | header | no       | [access token](#token)        |        | Permission:`countries_write`   |
+| id                  | params | no       | [text](#text)                 |        |                                |
+
+##### Sample output
+```json
+{
+    "country_id": "7QUXv1bG2r2NByRx", 
+    "create_timestamp": "2016-03-10T10:07:59.766Z", 
+    "emoji": "🇭🇰", 
+    "english_name": "Hong Kong", 
+    "native_name": "香港", 
+    "phone_country_code": 852, 
+    "phone_number_syntax": "dddddddd"
+}
+```
 
 <!-- Not enough time 😅
 ### `document_types.js`
@@ -733,11 +851,13 @@ None
 #### ``
 -->
 
+<!-- Not enough time 😅
 ### `genders.js`
 #### `GET /genders/`
 #### `POST /genders/`
 #### `PUT /genders/:id`
 #### `DELETE /genders/:id`
+-->
 
 ### `keywords.js`
 #### `GET /keywords/`
@@ -760,11 +880,13 @@ None
 #### `PUT /medications/:id`
 #### `DELETE /medications/:id`
 
+<!-- Not enough time 😅
 ### `notifications.js`
 #### `GET /notifications/`
 #### `POST /notifications/`
 #### `PUT /notifications/:id`
 #### `DELETE /notifications/:id`
+-->
 
 ### `pharmacies.js`
 #### `GET /pharmacies/`

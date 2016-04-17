@@ -1050,7 +1050,8 @@ None
 }
 ```
 
-#### `DELETE /keywords/:id`##### Input parameters
+#### `DELETE /keywords/:id`
+##### Input parameters
 | Param                | Where  | Optional | Type                   | Sample | Remark                       |
 |----------------------|--------|----------|------------------------|--------|------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`keywords_write`  |
@@ -1082,10 +1083,150 @@ None
 
 ### `medication_variants.js`
 #### `GET /medication_variants/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_read` |
+| name                 | query  | yes      | [text](#text)          |        |                                       |
+| medication_id        | query  | yes      | [text](#text)          |        |                                       |
+| strength             | query  | yes      | [text](#text)          |        |                                       |
+| form                 | query  | yes      | integer                |        |                                       |
+| stock                | query  | yes      | integer                |        |                                       |
+| user_id              | query  | yes      | [text](#text)          |        |                                       |
+| suitcase_id          | query  | yes      | [text](#text)          |        |                                       |
+| offset               | query  | yes      | integer                |        |                                       |
+| sort_by              | query  | yes      | integer                |        |                                       |
+| limit                | query  | yes      | integer                |        |                                       |
+
+##### Sample output
+```json
+[
+    {
+        "form": "tablet", 
+        "medication_id": "CjcyensOwd9qObCp", 
+        "medication_variant_id": "zJX87AgRv8qVPxSQ", 
+        "name": "panadol", 
+        "remark": null, 
+        "stock": 1000, 
+        "strength": "100", 
+        "suitcase_id": "z7V49r8386Eq2Dcy", 
+        "user_id": "aEZeqatyHD7exDMg"
+    }, 
+    {
+        "form": "syrup", 
+        "medication_id": "kEkcWZrz3u7HcFuf", 
+        "medication_variant_id": "HJOZwRw5F92DzBCn", 
+        "name": "orange flavour", 
+        "remark": null, 
+        "stock": 0, 
+        "strength": "200", 
+        "suitcase_id": "z7V49r8386Eq2Dcy", 
+        "user_id": "bW3RzAPSeXpZbQ8z"
+    }
+]
+```
+
 #### `GET /medication_variants/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_read` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "form": "syrup", 
+    "medication_id": "kEkcWZrz3u7HcFuf", 
+    "medication_variant_id": "HJOZwRw5F92DzBCn", 
+    "name": "orange flavour", 
+    "remark": null, 
+    "stock": 0, 
+    "strength": "200", 
+    "suitcase_id": "z7V49r8386Eq2Dcy", 
+    "user_id": "bW3RzAPSeXpZbQ8z"
+}
+```
+
 #### `POST /medication_variants/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write`|
+| name                 | body   | yes      | [text](#text)          |        |                                       |
+| medication_id        | body   | yes      | [text](#text)          |        |                                       |
+| strength             | body   | yes      | [text](#text)          |        |                                       |
+| form                 | body   | yes      | integer                |        |                                       |
+| stock                | body   | yes      | integer                |        |                                       |
+| user_id              | body   | yes      | [text](#text)          |        |                                       |
+| suitcase_id          | body   | yes      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+```json
+{
+    "form": "syrup", 
+    "medication_id": "kEkcWZrz3u7HcFuf", 
+    "medication_variant_id": "HJOZwRw5F92DzBCn", 
+    "name": "orange flavour", 
+    "remark": null, 
+    "stock": 0, 
+    "strength": "200", 
+    "suitcase_id": "z7V49r8386Eq2Dcy", 
+    "user_id": "bW3RzAPSeXpZbQ8z"
+}
+```
+
 #### `PUT /medication_variants/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+| name                 | body   | yes      | [text](#text)          |        |                                       |
+| medication_id        | body   | yes      | [text](#text)          |        |                                       |
+| strength             | body   | yes      | [text](#text)          |        |                                       |
+| form                 | body   | yes      | integer                |        |                                       |
+| stock                | body   | yes      | integer                |        |                                       |
+| user_id              | body   | yes      | [text](#text)          |        |                                       |
+| suitcase_id          | body   | yes      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "form": "syrup", 
+    "medication_id": "kEkcWZrz3u7HcFuf", 
+    "medication_variant_id": "HJOZwRw5F92DzBCn", 
+    "name": "orange flavour", 
+    "remark": null, 
+    "stock": 0, 
+    "strength": "200", 
+    "suitcase_id": "z7V49r8386Eq2Dcy", 
+    "user_id": "bW3RzAPSeXpZbQ8z"
+}
+```
+
 #### `DELETE /medication_variants/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "form": "syrup", 
+    "medication_id": "kEkcWZrz3u7HcFuf", 
+    "medication_variant_id": "HJOZwRw5F92DzBCn", 
+    "name": "orange flavour", 
+    "remark": null, 
+    "stock": 0, 
+    "strength": "200", 
+    "suitcase_id": "z7V49r8386Eq2Dcy", 
+    "user_id": "bW3RzAPSeXpZbQ8z"
+}
+```
 
 ### `medications.js`
 #### `GET /medications/`

@@ -133,6 +133,26 @@ TODO
 Detail
 ==================
 
+## By meaning
+
+| Task                                                             | [HTTPie](https://github.com/jkbrzt/httpie)                   | URL                                                | Remark |
+|------------------------------------------------------------------|--------------------------------------------------------------|----------------------------------------------------|--------|
+| Login                                                            |                                                              |                                                    |        |
+| Get the list of post-triage station patients from a clinic       | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
+| Get the list of pre-consultation station patients from a clinic  | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
+| Get the list of all patients from a clinic                       | `http .../patient/ token==1 clinic_id==2`                    | .../v2/patient/?token=1&clinic_id=2                |        |
+| Get the list of post-consultation station patients from a clinic | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
+| Get the list of pre-pharmacy patients from a clinic              | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
+| Get the list of all of today's patients from a clinic            |                                                              |                                                    |        |
+| Get the list of blood types                                      | `http .../v2/blood_types/ token:1`                           | .../v2/blood_types/                                |        |
+| Get a blood type by id                                           | `http .../v2/blood_types/1 token:1`                          | .../v2/blood_types/                                |        |
+| Edit a bloog type by id                                          | `http PUT .../v2/blood_types/1 token:1 blood_type=O2`        | .../v2/blood_types/                                |        |
+| Add a new blood type                                             | `http POST .../v2/blood_types/ token:1 blood_type=Z`         | .../v2/blood_types/                                |        |
+| Delete a blood type by id                                        | TBC                                                          |                                                    |        |
+| Get the list of visits                                           | TBC                                                          |                                                    |        |
+| Add a new visits                                                 | TBC                                                          |                                                    |        |
+| Get a list of clinics before login                               | TBC                                                          |                                                    |        |
+
 ## By files
 
 ### `attachments.js`
@@ -451,16 +471,16 @@ None
 ```json
 [
     {
-        "clinic_id": "8xwHd3aq", 
+        "clinic_id": "vspTs1URbrwZ9bNd", 
         "english_name": "House Above Water"
     },
     {
-        "clinic_id": "QdtmS55v", 
+        "clinic_id": "wwxGFHvhwVnWkT4t", 
         "english_name": "Banteay Slaek"
     }, 
     {
-        "clinic_id": "eK45KWtP", 
-        "english_name": "Cannal Side"
+        "clinic_id": "dFVFzcq1Asde6gGh", 
+        "english_name": "Happy Clinic"
     }
 ]
 ```
@@ -469,72 +489,185 @@ None
 | Param            | Where  | Optional | Type                          | Sample | Remark                         |
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`clinics_read`      |
+| country_id       | query  | yes      | [text](#text)                 |        |                                |
+| is_active        | query  | yes      | boolean                       |        |                                |
+| english_name     | query  | yes      | [text](#text)                 |        |                                |
+| native_name      | query  | yes      | [text](#text)                 |        |                                |
+| latitude         | query  | yes      | real                          |        |                                |
+| longitude        | query  | yes      | real                          |        |                                |
+| create_timestamp | query  | yes      | timestamp                     |        |                                |
+| remark           | query  | yes      | [text](#text)                 |        |                                |
+| is_global        | query  | yes      | [boolean                      |        |                                |
+| suitcase_id      | query  | yes      | [text](#text)                 |        |                                |
+| offset           | query  | yes      | integer                       |        |                               |
+| sort_by          | query  | yes      | integer                       |        |                               |
+| limit            | query  | yes      | integer                       |        |                               |
+##### Sample output
+```json
+[
+    {
+        "clinic_id": "vspTs1URbrwZ9bNd", 
+        "country_id": "f2n4coiwebiufb", 
+        "create_timestamp": "2016-03-10T10:59:54.868Z", 
+        "english_name": "House Above Water", 
+        "is_active": true, 
+        "is_global": false, 
+        "latitude": null, 
+        "longitude": null, 
+        "native_name": null, 
+        "remark": null, 
+        "suitcase_id": "Vexyrva62MAxpQsp"
+    }, 
+    {
+        "clinic_id": "wwxGFHvhwVnWkT4t", 
+        "country_id": "f2n4coiwebiufb", 
+        "create_timestamp": "2016-03-10T10:59:54.868Z", 
+        "english_name": "Banteay Slaek", 
+        "is_active": false, 
+        "is_global": false, 
+        "latitude": null, 
+        "longitude": null, 
+        "native_name": null, 
+        "remark": null, 
+        "suitcase_id": "CgAUXEa4y3NWZGf2"
+    }, 
+    {
+        "clinic_id": "dFVFzcq1Asde6gGh", 
+        "country_id": "f2n4coiwebiufb", 
+        "create_timestamp": "2016-03-10T10:59:54.868Z", 
+        "english_name": "Happy Clinic", 
+        "is_active": false, 
+        "is_global": true, 
+        "latitude": null, 
+        "longitude": null, 
+        "native_name": null, 
+        "remark": null, 
+        "suitcase_id": "CgAUXEa4y3NWZGf2"
+    }
+]
+```
 
+#### `GET /clinics/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`clinics_read`      |
+| id               | params | no       | [text](#text)                 |        |                                |
 ##### Sample output
 ```json
 {
-    "clinic_id": "eK45KWtP", 
-    "country_id": "5AfjHnjN", 
-    "create_timestamp": "2016-03-07T14:59:07.513Z", 
-    "english_name": "Cannal Side", 
-    "is_active": true, 
-    "is_global": false, 
+    "clinic_id": "dFVFzcq1Asde6gGh", 
+    "country_id": "f2n4coiwebiufb", 
+    "create_timestamp": "2016-03-10T10:59:54.868Z", 
+    "english_name": "Happy Clinic", 
+    "is_active": false, 
+    "is_global": true, 
     "latitude": null, 
     "longitude": null, 
     "native_name": null, 
     "remark": null, 
-    "suitcase_id": "PZZcUt14"
+    "suitcase_id": "CgAUXEa4y3NWZGf2"
 }
 ```
+#### `POST /clinics/`
+#### `PUT /clinics/:id`
+#### `DELETE /clinics/:id`
 
 ### `comments.js`
+#### `GET /comments/:vid`
+#### `POST /comments/:vid`
+#### `DELETE /comments/:id`
 
 ### `countries.js`
+#### `GET /countries/`
+#### `GET /countries/:id`
+#### `POST /countries/`
+#### `PUT /countries/:id`
+#### `DELETE /countries/:id`
 
+<!-- Not enough time 😅
 ### `document_types.js`
+#### ``
+-->
 
+<!-- Not enough time 😅
 ### `emergency_contacts.js`
+#### ``
+-->
 
 ### `genders.js`
+#### `GET /genders/`
+#### `POST /genders/`
+#### `PUT /genders/:id`
+#### `DELETE /genders/:id`
 
 ### `keywords.js`
+#### `GET /keywords/`
+#### `GET /keywords/:id`
+#### `POST /keywords/`
+#### `PUT /keywords/:id`
+#### `DELETE /keywords/:id`
 
 ### `medication_variants.js`
+#### `GET /medication_variants/`
+#### `GET /medication_variants/:id`
+#### `POST /medication_variants/`
+#### `PUT /medication_variants/:id`
+#### `DELETE /medication_variants/:id`
 
 ### `medications.js`
+#### `GET /medications/`
+#### `GET /medications/:id`
+#### `POST /medications/`
+#### `PUT /medications/:id`
+#### `DELETE /medications/:id`
 
 ### `notifications.js`
+#### `GET /notifications/`
+#### `POST /notifications/`
+#### `PUT /notifications/:id`
+#### `DELETE /notifications/:id`
 
 ### `pharmacies.js`
+#### `GET /pharmacies/`
+#### `GET /pharmacies/:id`
+#### `POST /pharmacies/`
+#### `PUT /pharmacies/:id`
+#### `DELETE /pharmacies/:id`
 
 ### `prescriptions.js`
+#### `GET /pharmacies/`
+#### `GET /pharmacies/:id`
+#### `POST /pharmacies/`
+#### `PUT /pharmacies/:id`
+#### `DELETE /pharmacies/:id`
 
+<!-- Not enough time 😅
 ### `related_data.js`
+#### ``
+-->
 
+<!-- Not enough time 😅
 ### `relationships.js`
+#### ``
+-->
 
 ### `suitcases.js`
+#### `GET /suitcases/`
+#### `GET /suitcases/:id`
+#### `POST /suitcases/`
+#### `PUT /suitcases/:id`
+#### `DELETE /suitcases/:id`
 
 ### `triages.js`
+#### `GET /triages/`
+#### `POST /triages/`
+#### `PUT /triages/:id`
+#### `DELETE /triages/:id`
 
 ### `visits.js`
+#### `GET /visits/`
+#### `POST /visits/`
+#### `PUT /visits/:id`
+#### `DELETE /visits/:id`
 
-
-## By meaning
-
-| Task                                                             | [HTTPie](https://github.com/jkbrzt/httpie)                   | URL                                                | Remark |
-|------------------------------------------------------------------|--------------------------------------------------------------|----------------------------------------------------|--------|
-| Login                                                            |                                                              |                                                    |        |
-| Get the list of post-triage station patients from a clinic       | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
-| Get the list of pre-consultation station patients from a clinic  | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
-| Get the list of all patients from a clinic                       | `http .../patient/ token==1 clinic_id==2`                    | .../v2/patient/?token=1&clinic_id=2                |        |
-| Get the list of post-consultation station patients from a clinic | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
-| Get the list of pre-pharmacy patients from a clinic              | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
-| Get the list of all of today's patients from a clinic            |                                                              |                                                    |        |
-| Get the list of blood types                                      | `http .../v2/blood_types/ token:1`                           | .../v2/blood_types/                                |        |
-| Get a blood type by id                                           | `http .../v2/blood_types/1 token:1`                          | .../v2/blood_types/                                |        |
-| Edit a bloog type by id                                          | `http PUT .../v2/blood_types/1 token:1 blood_type=O2`        | .../v2/blood_types/                                |        |
-| Add a new blood type                                             | `http POST .../v2/blood_types/ token:1 blood_type=Z`         | .../v2/blood_types/                                |        |
-| Delete a blood type by id                                        | TBC                                                          |                                                    |        |
-| Get the list of visits                                           | TBC                                                          |                                                    |        |
-| Add a new visits                                                 | TBC                                                          |                                                    |        |

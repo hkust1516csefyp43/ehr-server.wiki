@@ -861,10 +861,224 @@ None
 
 ### `keywords.js`
 #### `GET /keywords/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                       |
+|----------------------|--------|----------|------------------------|--------|------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`keywords_read`   |
+| advice               | query  | yes      | boolean                |        |                              |
+| allergen             | query  | yes      | boolean                |        |                              |
+| chief_complain       | query  | yes      | boolean                |        |                              |
+| diagnosis            | query  | yes      | boolean                |        |                              |
+| education            | query  | yes      | boolean                |        |                              |
+| follow_up            | query  | yes      | boolean                |        |                              |
+| general              | query  | yes      | boolean                |        |                              |
+| investigation        | query  | yes      | boolean                |        |                              |
+| keyword              | query  | yes      | boolean                |        |                              |
+| keyword_id           | query  | yes      | boolean                |        |                              |
+| marital_status       | query  | yes      | boolean                |        |                              |
+| medication_form      | query  | yes      | boolean                |        |                              |
+| medication_frequency | query  | yes      | boolean                |        |                              |
+| medication_route     | query  | yes      | boolean                |        |                              |
+| relationship_type    | query  | yes      | boolean                |        |                              |
+| screening            | query  | yes      | boolean                |        |                              |
+| unit                 | query  | yes      | boolean                |        |                              |
+
+##### Sample output
+```json
+[
+    {
+        "advice": false, 
+        "allergen": false, 
+        "chief_complain": true, 
+        "diagnosis": false, 
+        "education": false, 
+        "follow_up": false, 
+        "general": false, 
+        "investigation": false, 
+        "keyword": "Insomnia", 
+        "keyword_id": "rahB702jTC3B3Htb", 
+        "marital_status": false, 
+        "medication_form": false, 
+        "medication_frequency": false, 
+        "medication_route": false, 
+        "relationship_type": false, 
+        "screening": false, 
+        "unit": false
+    }, 
+    {
+        "advice": false, 
+        "allergen": false, 
+        "chief_complain": true, 
+        "diagnosis": false, 
+        "education": false, 
+        "follow_up": false, 
+        "general": false, 
+        "investigation": false, 
+        "keyword": "Itchy rash", 
+        "keyword_id": "TmKfPQ1MDqVH1RRL", 
+        "marital_status": false, 
+        "medication_form": false, 
+        "medication_frequency": false, 
+        "medication_route": false, 
+        "relationship_type": false, 
+        "screening": false, 
+        "unit": false
+    }
+]
+```
+
 #### `GET /keywords/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                       |
+|----------------------|--------|----------|------------------------|--------|------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`keywords_read`   |
+| id                   | params | no       | [text](#text)          |        |                              |
+
+##### Sample output
+```json
+{
+    "advice": false, 
+    "allergen": false, 
+    "chief_complain": true, 
+    "diagnosis": false, 
+    "education": false, 
+    "follow_up": false, 
+    "general": false, 
+    "investigation": false, 
+    "keyword": "Insomnia", 
+    "keyword_id": "rahB702jTC3B3Htb", 
+    "marital_status": false, 
+    "medication_form": false, 
+    "medication_frequency": false, 
+    "medication_route": false, 
+    "relationship_type": false, 
+    "screening": false, 
+    "unit": false
+}
+```
+
 #### `POST /keywords/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                       |
+|----------------------|--------|----------|------------------------|--------|------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`keywords_write`  |
+| advice               | body   | yes      | boolean                |        |                              |
+| allergen             | body   | yes      | boolean                |        |                              |
+| chief_complain       | body   | yes      | boolean                |        |                              |
+| diagnosis            | body   | yes      | boolean                |        |                              |
+| education            | body   | yes      | boolean                |        |                              |
+| follow_up            | body   | yes      | boolean                |        |                              |
+| general              | body   | yes      | boolean                |        |                              |
+| investigation        | body   | yes      | boolean                |        |                              |
+| keyword              | body   | yes      | boolean                |        |                              |
+| keyword_id           | body   | yes      | boolean                |        |                              |
+| marital_status       | body   | yes      | boolean                |        |                              |
+| medication_form      | body   | yes      | boolean                |        |                              |
+| medication_frequency | body   | yes      | boolean                |        |                              |
+| medication_route     | body   | yes      | boolean                |        |                              |
+| relationship_type    | body   | yes      | boolean                |        |                              |
+| screening            | body   | yes      | boolean                |        |                              |
+| unit                 | body   | yes      | boolean                |        |                              |
+
+##### Sample output
+```json
+{
+    "advice": false, 
+    "allergen": false, 
+    "chief_complain": true, 
+    "diagnosis": false, 
+    "education": false, 
+    "follow_up": false, 
+    "general": false, 
+    "investigation": false, 
+    "keyword": "Insomnia", 
+    "keyword_id": "rahB702jTC3B3Htb", 
+    "marital_status": false, 
+    "medication_form": false, 
+    "medication_frequency": false, 
+    "medication_route": false, 
+    "relationship_type": false, 
+    "screening": false, 
+    "unit": false
+}
+```
+
 #### `PUT /keywords/:id`
-#### `DELETE /keywords/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                       |
+|----------------------|--------|----------|------------------------|--------|------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`keywords_write`  |
+| id                   | params | no       | [text](#text)          |        |                              |
+| advice               | body   | yes      | boolean                |        |                              |
+| allergen             | body   | yes      | boolean                |        |                              |
+| chief_complain       | body   | yes      | boolean                |        |                              |
+| diagnosis            | body   | yes      | boolean                |        |                              |
+| education            | body   | yes      | boolean                |        |                              |
+| follow_up            | body   | yes      | boolean                |        |                              |
+| general              | body   | yes      | boolean                |        |                              |
+| investigation        | body   | yes      | boolean                |        |                              |
+| keyword              | body   | yes      | boolean                |        |                              |
+| keyword_id           | body   | yes      | boolean                |        |                              |
+| marital_status       | body   | yes      | boolean                |        |                              |
+| medication_form      | body   | yes      | boolean                |        |                              |
+| medication_frequency | body   | yes      | boolean                |        |                              |
+| medication_route     | body   | yes      | boolean                |        |                              |
+| relationship_type    | body   | yes      | boolean                |        |                              |
+| screening            | body   | yes      | boolean                |        |                              |
+| unit                 | body   | yes      | boolean                |        |                              |
+
+##### Sample output
+```json
+{
+    "advice": false, 
+    "allergen": false, 
+    "chief_complain": true, 
+    "diagnosis": false, 
+    "education": false, 
+    "follow_up": false, 
+    "general": false, 
+    "investigation": false, 
+    "keyword": "Insomnia", 
+    "keyword_id": "rahB702jTC3B3Htb", 
+    "marital_status": false, 
+    "medication_form": false, 
+    "medication_frequency": false, 
+    "medication_route": false, 
+    "relationship_type": false, 
+    "screening": false, 
+    "unit": false
+}
+```
+
+#### `DELETE /keywords/:id`##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                       |
+|----------------------|--------|----------|------------------------|--------|------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`keywords_write`  |
+| id                   | params | no       | [text](#text)          |        |                              |
+
+##### Sample output
+```json
+{
+    "advice": false, 
+    "allergen": false, 
+    "chief_complain": true, 
+    "diagnosis": false, 
+    "education": false, 
+    "follow_up": false, 
+    "general": false, 
+    "investigation": false, 
+    "keyword": "Insomnia", 
+    "keyword_id": "rahB702jTC3B3Htb", 
+    "marital_status": false, 
+    "medication_form": false, 
+    "medication_frequency": false, 
+    "medication_route": false, 
+    "relationship_type": false, 
+    "screening": false, 
+    "unit": false
+}
+```
+
 
 ### `medication_variants.js`
 #### `GET /medication_variants/`

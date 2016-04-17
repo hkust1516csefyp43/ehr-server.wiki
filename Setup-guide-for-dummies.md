@@ -169,7 +169,7 @@ ye## 1. Operating System Installation
 	
 ## 4. Update Raspbian Jessie
 	
-```
+``` bash
 sudo apt-get update
 sudo apt-get upgrade
 ```
@@ -177,19 +177,19 @@ This process could take a really long time. Avoid doing this in places with slow
 
 ## 5. Install things to run the server app
   1. Git  
-       ```
+       ``` bash
        sudo apt-get install git
        ```
   2. Postgres  
     1. Install it  
         Open Terminal and enter this:
-        ```
+        ``` bash
         sudo apt-get install postgresql-9.4
         ```
         wait a while and you will have PostgreSQL ready
     2. Enable connecting from other computers  
         Still in the terminal, type   
-        ```
+        ``` bash
         $ iptables -A INPUT -i eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT  
         $ iptables -A OUTPUT -o eth0 -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT  
         $ iptables -A OUTPUT -o eth0 -p tcp --dport 22 -m state --state NEW, ESTABLISHED -j ACCEPT  
@@ -197,7 +197,7 @@ This process could take a really long time. Avoid doing this in places with slow
         ```
         This will enable other computer to access the PostgreSQL, which will be useful for the next step of setup
     3. Enable connection to PG crom other computers
-        ```
+        ``` bash
             sudo -u postgres psql
         ```
         It means sign it to the postgresql software as user "postgres".
@@ -207,7 +207,7 @@ This process could take a really long time. Avoid doing this in places with slow
         `\q` to exit pgsql command line
         
         still in termain, `sudo nano {the path you just get}`, and you will see a text editor. Append the following to the end of the file: 
-        ```
+        ``` bash
         host all all 0.0.0.0/0 trust
         host all all 192.168.0.0/24 trust
         ``` 
@@ -216,7 +216,7 @@ This process could take a really long time. Avoid doing this in places with slow
         To save the file, Ctrl + X >> Enter (save as same file name) >> Y (confirm overwrite)
         
         Afterwards, do this:
-        ```
+        ``` bash
         sudo nano postgresql.conf
         ```
         and find a line starts with `#listen_addresses='localhost'` (or already have no `#` in the front), and do 2 things
@@ -257,24 +257,24 @@ This process could take a really long time. Avoid doing this in places with slow
   3. Node.js & npm
      Just follow [This page](https://github.com/nodesource/distributions#installation-instructions). In case the page got taken down, here's the important part:  
      (Remember to add `sudo` before everything!)
-     ```
+     ``` bash
      curl -sL https://deb.nodesource.com/setup_5.x | bash -
      apt-get install -y nodejs
      ```
      
      will loook like
      
-     ```
+     ``` bash
      sudo curl -sL https://deb.nodesource.com/setup_5.x | sudo bash -
      sudo apt-get install -y nodejs
      ```
      Afterwards you can use these two lines of codes to make sure both node.js and npm have been installed correctly. 
-     ```
+     ``` bash
      node -v
      npm -v
      ``` 
      It will be very obvious when it fails. You can also try to reboot the RPi to try again by
-     ```
+     ``` bash
      sudo reboot
      ```
      or just click the button <!--(insert screenshot here)-->
@@ -283,8 +283,8 @@ This process could take a really long time. Avoid doing this in places with slow
 	`sudo npm install -g forever`  
 
 ## 6. Download and setup the server app
-```
-git clone			   //it will run for a while
+``` bash
+git clone			   #it will run for a while
 ```
 
 After that you will need to modify it a little bit to fit your need. Open the folder and you will find a `config_template.json`. You will need to setup this file to suit your organization. 
@@ -321,24 +321,24 @@ Here's what you need to put for each item:
 
 After you have finish setting up the file, rename it to `config.json`. Then you can use the following line to initiate the software:
 
-```
-sudo npm install        //it will run for quite a while
+``` bash
+sudo npm install        #it will run for quite a while
 ``` 
 
 ## 7. Startup script
    Now you are going to ensure the program will automatically get started when you turn on the RPi. To do that, follow the steps below:
 
-   ```
+   ``` bash
    sudo nano /etc/inittab
    ```
    scroll to `1:2345:respawn:/sbin/getty 115200 tty1`, and change it to `#1:2345:respawn:/sbin/getty 115200 tty1`. After that, add `1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1` right after that line. 
    
    Afterwards, edit a file call `.bashrc` by
-   ```
+   ``` bash
    sudo nano ~/.bashrc
    ```
    Finally, add these few lines to the end of the file:
-   ```
+   ``` bash
    cd
    cd ehr-server/
    npm start

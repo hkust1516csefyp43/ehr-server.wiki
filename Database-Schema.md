@@ -196,12 +196,26 @@ Remember the time you block that asshole from using his phone with your account 
 
 
 ### `14. keywords`
-- 
+- Remember the list of auto-complete suggestions? You're welcome.
 
-| Column              | Data Type | Nullable | PK | FK | Remark |
-|---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
-
+| Column               | Data Type | Nullable | PK | FK | Remark         |
+|----------------------|-----------|----------|----|----|----------------|
+| keyword_id           | text      | No       | ✅  |    |                |
+| keyword              | text      | No       |    |    | Default: false |
+| chief_complaint      | boolean   | No       |    |    | Default: false |
+| diagnosis            | boolean   | No       |    |    | Default: false |
+| screening            | boolean   | No       |    |    | Default: false |
+| allergen             | boolean   | No       |    |    | Default: false |
+| follow_up            | boolean   | No       |    |    | Default: false |
+| advice               | boolean   | No       |    |    | Default: false |
+| education            | boolean   | No       |    |    | Default: false |
+| general              | boolean   | No       |    |    | Default: false |
+| medication_route     | boolean   | No       |    |    | Default: false |
+| medication_form      | boolean   | No       |    |    | Default: false |
+| unit                 | boolean   | No       |    |    | Default: false |
+| investigation        | boolean   | No       |    |    | Default: false |
+| medication_frequency | boolean   | No       |    |    | Default: false |
+| relationship_type    | boolean   | No       |    |    | Default: false |
 
 ### `15. medication_variants`
 - 
@@ -222,9 +236,13 @@ Remember the time you block that asshole from using his phone with your account 
 ### `17. notifications`
 - 
 
-| Column              | Data Type | Nullable | PK | FK | Remark |
-|---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| Column          | Data Type | Nullable | PK | FK              | Remark |
+|-----------------|-----------|----------|----|-----------------|--------|
+| notification_id | text      | No       | ✅  |                 |        |
+| message         | text      | No       |    |                 |        |
+| read            | boolean   | No       |    |                 |        |
+| user_id         | text      | No       |    | `users.user_id` |        |
+| remind_date     | date      | No       |    |                 |        |
 
 
 ### `18. patients`
@@ -260,7 +278,7 @@ Remember the time you block that asshole from using his phone with your account 
 
 
 ### `22. relationships`
-- 
+> the way in which two or more people or things are connected, or the state of being connected: the study will assess the relationship between unemployment and political attitudes.
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
@@ -276,11 +294,12 @@ Remember the time you block that asshole from using his phone with your account 
 
 
 ### `24. suitcases`
-- 
+- A suitcase of medicaiton. I don't know how to explain
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| suitcase_id         | text      | No       | ✅  |    |        |
+| suitcase_name       | text      | No       |    |    |        |
 
 
 ### `25. tokens`
@@ -308,11 +327,15 @@ Remember the time you block that asshole from using his phone with your account 
 
 
 ### `28. visits`
-- 
+- The thing that connects triage, consultation and pharmacy records together 
 
-| Column              | Data Type | Nullable | PK | FK | Remark |
-|---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| Column           | Data Type | Nullable | PK | FK | Remark |
+|------------------|-----------|----------|----|----|--------|
+| visit_id         | text      | No       | ✅  |    |        |
+| create_timestamp | twtz      | No       |    |    |        |
+| tag              | text      | No       |    |    |        |
+| next_station     | text      | Yes      |    |    |        |
+| patient_id       | text      | No       |    |    |        |
 
 
 

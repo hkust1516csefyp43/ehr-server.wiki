@@ -148,8 +148,171 @@ Remember the time you block that asshole from using his phone with your account 
 | phone_number_syntax | text      | Yes      |    |    |        |
 | create_timestamp    | twtz      | No       |    |    |        |
 
+### `8. document_types`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+### `9. documents`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+### `10. emergency_contacts`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
 
 
+### `11. genders`
+> the state of being male or female (typically used with reference to social and cultural differences rather than biological ones): traditional concepts of gender.
+
+| Column      | Data Type | Nullable | PK | FK | Remark |
+|-------------|-----------|----------|----|----|--------|
+| gender_id   | text      | No       | ✅  |    |        |
+| description | text      | No       |    |    |        |
+
+
+### `12. investigation_attachments`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `13. investigations`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `14. keywords`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `15. medication_variants`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `16. medications`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `17. notifications`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `18. patients`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `19. pharmacies`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `20. prescriptions`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `21. related_data`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `22. relationships`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `23. roles`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `24. suitcases`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `25. tokens`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `26. triages`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `27. users`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
+
+
+### `28. visits`
+- 
+
+| Column              | Data Type | Nullable | PK | FK | Remark |
+|---------------------|-----------|----------|----|----|--------|
+| _id          | text      | No       | ✅  |    |        |
 
 
 

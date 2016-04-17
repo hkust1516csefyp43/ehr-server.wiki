@@ -165,9 +165,9 @@ Detail
 | cloudinary_url   | query  | yes      | [text](#text)                 |        |                                   |
 | file_name        | query  | yes      | [text](#text)                 |        |                                   |
 | user_id          | query  | yes      | [text](#text)                 |        |                                   |
-| offset           | query  | yes      | integer                       |        |                                   |
-| sort_by          | query  | yes      | integer                       |        |                                   |
-| limit            | query  | yes      | integer                       |        |                                   |
+| offset           | query  | yes      | [integer](#integer)           |        |                                   |
+| sort_by          | query  | yes      | [integer](#integer)           |        |                                   |
+| limit            | query  | yes      | [integer](#integer)           |        |                                   |
 
 ##### Sample output
 ```json
@@ -267,13 +267,13 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                            |
 |------------------|--------|----------|-------------------------------|--------|-----------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_read` |
-| expiry_timestamp | query  | yes      | timestamp                     |        |                                   |
+| expiry_timestamp | query  | yes      | [timestamp](#timestamp)       |        |                                   |
 | reporter_id      | query  | yes      | [text](#text)                 |        |                                   |
 | victim_id        | query  | yes      | [text](#text)                 |        |                                   |
 | remark           | query  | yes      | [text](#text)                 |        | Don't have to be exact            |
-| offset           | query  | yes      | integer                       |        |                                   |
-| sort_by          | query  | yes      | integer                       |        |                                   |
-| limit            | query  | yes      | integer                       |        |                                   |
+| offset           | query  | yes      | [integer](#integer)           |        |                                   |
+| sort_by          | query  | yes      | [integer](#integer)           |        |                                   |
+| limit            | query  | yes      | [integer](#integer)           |        |                                   |
 ##### Sample output
 ```json
 [
@@ -319,7 +319,7 @@ Detail
 | Param            | Where  | Optional | Type                          | Sample | Remark                             |
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
-| expiry_timestamp | body   | yes      | timestamp                     |        |                                    |
+| expiry_timestamp | body   | yes      | [timestamp](#timestamp)       |        |                                    |
 | reporter_id      | body   | no       | [text](#text)                 |        |                                    |
 | victim_id        | body   | no       | [text](#text)                 |        |                                    |
 | remark           | body   | yes      | [text](#text)                 |        |                                    |
@@ -341,7 +341,7 @@ Detail
 |------------------|--------|----------|-------------------------------|--------|------------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blocked_devices_write` |
 | id               | params | no       | [text](#text)                 |        |                                    |
-| expiry_timestamp | body   | yes      | timestamp                     |        |                                    |
+| expiry_timestamp | body   | yes      | [timestamp](#timestamp)       |        |                                    |
 | reporter_id      | body   | yes      | [text](#text)                 |        |                                    |
 | victim_id        | body   | yes      | [text](#text)                 |        |                                    |
 | remark           | body   | yes      | [text](#text)                 |        |                                    |
@@ -382,9 +382,9 @@ Detail
 |------------------|--------|----------|-------------------------------|--------|-------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`blood_types_read` |
 | blood_type       | query  | yes      | [text](#text)                 |        |                               |
-| offset           | query  | yes      | integer                       |        |                               |
-| sort_by          | query  | yes      | integer                       |        |                               |
-| limit            | query  | yes      | integer                       |        |                               |
+| offset           | query  | yes      | [integer](#integer)           |        |                               |
+| sort_by          | query  | yes      | [integer](#integer)           |        |                               |
+| limit            | query  | yes      | [integer](#integer)           |        |                               |
 ##### Sample output
 ```json
 [
@@ -491,18 +491,18 @@ None
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`clinics_read`      |
 | country_id       | query  | yes      | [text](#text)                 |        |                                |
-| is_active        | query  | yes      | boolean                       |        |                                |
+| is_active        | query  | yes      | [boolean](#boolean)           |        |                                |
 | english_name     | query  | yes      | [text](#text)                 |        |                                |
 | native_name      | query  | yes      | [text](#text)                 |        |                                |
-| latitude         | query  | yes      | real                          |        |                                |
-| longitude        | query  | yes      | real                          |        |                                |
-| create_timestamp | query  | yes      | timestamp                     |        |                                |
+| latitude         | query  | yes      | [real](#real)                 |        |                                |
+| longitude        | query  | yes      | [real](#real)                 |        |                                |
+| create_timestamp | query  | yes      | [timestamp](#timestamp)       |        |                                |
 | remark           | query  | yes      | [text](#text)                 |        |                                |
 | is_global        | query  | yes      | [boolean                      |        |                                |
 | suitcase_id      | query  | yes      | [text](#text)                 |        |                                |
-| offset           | query  | yes      | integer                       |        |                                |
-| sort_by          | query  | yes      | integer                       |        |                                |
-| limit            | query  | yes      | integer                       |        |                                |
+| offset           | query  | yes      | [integer](#integer)           |        |                                |
+| sort_by          | query  | yes      | [integer](#integer)           |        |                                |
+| limit            | query  | yes      | [integer](#integer)           |        |                                |
 ##### Sample output
 ```json
 [
@@ -575,15 +575,15 @@ None
 | Param            | Where  | Optional | Type                          | Sample | Remark                         |
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`clinics_write`     |
-| country_id       | body   | yes      | text                          |        |                                |
-| is_active        | body   | no       | boolean                       |        |                                |
+| country_id       | body   | yes      | [text](#text)                 |        |                                |
+| is_active        | body   | no       | [boolean](#boolean)           |        |                                |
 | english_name     | body   | no       | [text](#text)                 |        |                                |
 | native_name      | body   | yes      | [text](#text)                 |        |                                |
-| latitude         | body   | yes      | real                          |        |                                |
-| longitude        | body   | yes      | real                          |        |                                |
-| create_timestamp | body   | yes      | timestamp                     |        |                                |
+| latitude         | body   | yes      | [real](#real)                 |        |                                |
+| longitude        | body   | yes      | [real](#real)                 |        |                                |
+| create_timestamp | body   | yes      | [timestamp](#timestamp)       |        |                                |
 | remark           | body   | yes      | [text](#text)                 |        |                                |
-| is_global        | body   | no       | boolean                       |        |                                |
+| is_global        | body   | no       | [boolean](#boolean)           |        |                                |
 | suitcase_id      | body   | yes      | [text](#text)                 |        |                                |
 ##### Sample output
 ```json
@@ -607,15 +607,15 @@ None
 | Param            | Where  | Optional | Type                          | Sample | Remark                         |
 |------------------|--------|----------|-------------------------------|--------|--------------------------------|
 | token            | header | no       | [access token](#token)        |        | Permission:`clinics_write`     |
-| country_id       | body   | yes      | text                          |        |                                |
-| is_active        | body   | yes      | boolean                       |        |                                |
+| country_id       | body   | yes      | [text](#text)                 |        |                                |
+| is_active        | body   | yes      | [boolean](#boolean)           |        |                                |
 | english_name     | body   | yes      | [text](#text)                 |        |                                |
 | native_name      | body   | yes      | [text](#text)                 |        |                                |
-| latitude         | body   | yes      | real                          |        |                                |
-| longitude        | body   | yes      | real                          |        |                                |
-| create_timestamp | body   | yes      | timestamp                     |        |                                |
+| latitude         | body   | yes      | [real](#real)                 |        |                                |
+| longitude        | body   | yes      | [real](#real)                 |        |                                |
+| create_timestamp | body   | yes      | [timestamp](#timestamp)       |        |                                |
 | remark           | body   | yes      | [text](#text)                 |        |                                |
-| is_global        | body   | yes      | boolean                       |        |                                |
+| is_global        | body   | yes      | [boolean](#boolean)           |        |                                |
 | suitcase_id      | body   | yes      | [text](#text)                 |        |                                |
 ##### Sample output
 ```json
@@ -725,12 +725,12 @@ None
 | token               | header | no       | [access token](#token)        |        | Permission:`countries_read`    |
 | english_name        | query  | yes      | [text](#text)                 |        |                                |
 | native_name         | query  | yes      | [text](#text)                 |        |                                |
-| phone_country_code  | query  | yes      | integer                       |        |                                |
+| phone_country_code  | query  | yes      | [integer](#integer)           |        |                                |
 | phone_number_syntax | query  | yes      | [text](#text)                 |        |                                |
 | emoji               | query  | yes      | [text](#text)                 |        |                                |
-| offset              | query  | yes      | integer                       |        |                                |
-| sort_by             | query  | yes      | integer                       |        |                                |
-| limit               | query  | yes      | integer                       |        |                                |
+| offset              | query  | yes      | [integer](#integer)           |        |                                |
+| sort_by             | query  | yes      | [integer](#integer)           |        |                                |
+| limit               | query  | yes      | [integer](#integer)           |        |                                |
 
 ##### Sample output
 ```json
@@ -782,7 +782,7 @@ None
 | token               | header | no       | [access token](#token)        |        | Permission:`countries_write`   |
 | english_name        | body   | no       | [text](#text)                 |        |                                |
 | native_name         | body   | yes      | [text](#text)                 |        |                                |
-| phone_country_code  | body   | yes      | integer                       |        |                                |
+| phone_country_code  | body   | yes      | [integer](#integer)           |        |                                |
 | phone_number_syntax | body   | yes      | [text](#text)                 |        |                                |
 | emoji               | body   | yes      | [text](#text)                 |        |                                |
 
@@ -805,7 +805,7 @@ None
 | token               | header | no       | [access token](#token)        |        | Permission:`countries_write`   |
 | english_name        | body   | yes      | [text](#text)                 |        |                                |
 | native_name         | body   | yes      | [text](#text)                 |        |                                |
-| phone_country_code  | body   | yes      | integer                       |        |                                |
+| phone_country_code  | body   | yes      | [integer](#integer)           |        |                                |
 | phone_number_syntax | body   | yes      | [text](#text)                 |        |                                |
 | emoji               | body   | yes      | [text](#text)                 |        |                                |
 
@@ -866,23 +866,23 @@ None
 | Param                | Where  | Optional | Type                   | Sample | Remark                       |
 |----------------------|--------|----------|------------------------|--------|------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`keywords_read`   |
-| advice               | query  | yes      | boolean                |        |                              |
-| allergen             | query  | yes      | boolean                |        |                              |
-| chief_complain       | query  | yes      | boolean                |        |                              |
-| diagnosis            | query  | yes      | boolean                |        |                              |
-| education            | query  | yes      | boolean                |        |                              |
-| follow_up            | query  | yes      | boolean                |        |                              |
-| general              | query  | yes      | boolean                |        |                              |
-| investigation        | query  | yes      | boolean                |        |                              |
-| keyword              | query  | yes      | boolean                |        |                              |
-| keyword_id           | query  | yes      | boolean                |        |                              |
-| marital_status       | query  | yes      | boolean                |        |                              |
-| medication_form      | query  | yes      | boolean                |        |                              |
-| medication_frequency | query  | yes      | boolean                |        |                              |
-| medication_route     | query  | yes      | boolean                |        |                              |
-| relationship_type    | query  | yes      | boolean                |        |                              |
-| screening            | query  | yes      | boolean                |        |                              |
-| unit                 | query  | yes      | boolean                |        |                              |
+| advice               | query  | yes      | [boolean](#boolean)    |        |                              |
+| allergen             | query  | yes      | [boolean](#boolean)    |        |                              |
+| chief_complain       | query  | yes      | [boolean](#boolean)    |        |                              |
+| diagnosis            | query  | yes      | [boolean](#boolean)    |        |                              |
+| education            | query  | yes      | [boolean](#boolean)    |        |                              |
+| follow_up            | query  | yes      | [boolean](#boolean)    |        |                              |
+| general              | query  | yes      | [boolean](#boolean)    |        |                              |
+| investigation        | query  | yes      | [boolean](#boolean)    |        |                              |
+| keyword              | query  | yes      | [boolean](#boolean)    |        |                              |
+| keyword_id           | query  | yes      | [boolean](#boolean)    |        |                              |
+| marital_status       | query  | yes      | [boolean](#boolean)    |        |                              |
+| medication_form      | query  | yes      | [boolean](#boolean)    |        |                              |
+| medication_frequency | query  | yes      | [boolean](#boolean)    |        |                              |
+| medication_route     | query  | yes      | [boolean](#boolean)    |        |                              |
+| relationship_type    | query  | yes      | [boolean](#boolean)    |        |                              |
+| screening            | query  | yes      | [boolean](#boolean)    |        |                              |
+| unit                 | query  | yes      | [boolean](#boolean)    |        |                              |
 
 ##### Sample output
 ```json
@@ -963,23 +963,23 @@ None
 | Param                | Where  | Optional | Type                   | Sample | Remark                       |
 |----------------------|--------|----------|------------------------|--------|------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`keywords_write`  |
-| advice               | body   | yes      | boolean                |        |                              |
-| allergen             | body   | yes      | boolean                |        |                              |
-| chief_complain       | body   | yes      | boolean                |        |                              |
-| diagnosis            | body   | yes      | boolean                |        |                              |
-| education            | body   | yes      | boolean                |        |                              |
-| follow_up            | body   | yes      | boolean                |        |                              |
-| general              | body   | yes      | boolean                |        |                              |
-| investigation        | body   | yes      | boolean                |        |                              |
-| keyword              | body   | yes      | boolean                |        |                              |
-| keyword_id           | body   | yes      | boolean                |        |                              |
-| marital_status       | body   | yes      | boolean                |        |                              |
-| medication_form      | body   | yes      | boolean                |        |                              |
-| medication_frequency | body   | yes      | boolean                |        |                              |
-| medication_route     | body   | yes      | boolean                |        |                              |
-| relationship_type    | body   | yes      | boolean                |        |                              |
-| screening            | body   | yes      | boolean                |        |                              |
-| unit                 | body   | yes      | boolean                |        |                              |
+| advice               | body   | yes      | [boolean](#boolean)    |        |                              |
+| allergen             | body   | yes      | [boolean](#boolean)    |        |                              |
+| chief_complain       | body   | yes      | [boolean](#boolean)    |        |                              |
+| diagnosis            | body   | yes      | [boolean](#boolean)    |        |                              |
+| education            | body   | yes      | [boolean](#boolean)    |        |                              |
+| follow_up            | body   | yes      | [boolean](#boolean)    |        |                              |
+| general              | body   | yes      | [boolean](#boolean)    |        |                              |
+| investigation        | body   | yes      | [boolean](#boolean)    |        |                              |
+| keyword              | body   | yes      | [boolean](#boolean)    |        |                              |
+| keyword_id           | body   | yes      | [boolean](#boolean)    |        |                              |
+| marital_status       | body   | yes      | [boolean](#boolean)    |        |                              |
+| medication_form      | body   | yes      | [boolean](#boolean)    |        |                              |
+| medication_frequency | body   | yes      | [boolean](#boolean)    |        |                              |
+| medication_route     | body   | yes      | [boolean](#boolean)    |        |                              |
+| relationship_type    | body   | yes      | [boolean](#boolean)    |        |                              |
+| screening            | body   | yes      | [boolean](#boolean)    |        |                              |
+| unit                 | body   | yes      | [boolean](#boolean)    |        |                              |
 
 ##### Sample output
 ```json
@@ -1010,23 +1010,23 @@ None
 |----------------------|--------|----------|------------------------|--------|------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`keywords_write`  |
 | id                   | params | no       | [text](#text)          |        |                              |
-| advice               | body   | yes      | boolean                |        |                              |
-| allergen             | body   | yes      | boolean                |        |                              |
-| chief_complain       | body   | yes      | boolean                |        |                              |
-| diagnosis            | body   | yes      | boolean                |        |                              |
-| education            | body   | yes      | boolean                |        |                              |
-| follow_up            | body   | yes      | boolean                |        |                              |
-| general              | body   | yes      | boolean                |        |                              |
-| investigation        | body   | yes      | boolean                |        |                              |
-| keyword              | body   | yes      | boolean                |        |                              |
-| keyword_id           | body   | yes      | boolean                |        |                              |
-| marital_status       | body   | yes      | boolean                |        |                              |
-| medication_form      | body   | yes      | boolean                |        |                              |
-| medication_frequency | body   | yes      | boolean                |        |                              |
-| medication_route     | body   | yes      | boolean                |        |                              |
-| relationship_type    | body   | yes      | boolean                |        |                              |
-| screening            | body   | yes      | boolean                |        |                              |
-| unit                 | body   | yes      | boolean                |        |                              |
+| advice               | body   | yes      | [boolean](#boolean)    |        |                              |
+| allergen             | body   | yes      | [boolean](#boolean)    |        |                              |
+| chief_complain       | body   | yes      | [boolean](#boolean)    |        |                              |
+| diagnosis            | body   | yes      | [boolean](#boolean)    |        |                              |
+| education            | body   | yes      | [boolean](#boolean)    |        |                              |
+| follow_up            | body   | yes      | [boolean](#boolean)    |        |                              |
+| general              | body   | yes      | [boolean](#boolean)    |        |                              |
+| investigation        | body   | yes      | [boolean](#boolean)    |        |                              |
+| keyword              | body   | yes      | [boolean](#boolean)    |        |                              |
+| keyword_id           | body   | yes      | [boolean](#boolean)    |        |                              |
+| marital_status       | body   | yes      | [boolean](#boolean)    |        |                              |
+| medication_form      | body   | yes      | [boolean](#boolean)    |        |                              |
+| medication_frequency | body   | yes      | [boolean](#boolean)    |        |                              |
+| medication_route     | body   | yes      | [boolean](#boolean)    |        |                              |
+| relationship_type    | body   | yes      | [boolean](#boolean)    |        |                              |
+| screening            | body   | yes      | [boolean](#boolean)    |        |                              |
+| unit                 | body   | yes      | [boolean](#boolean)    |        |                              |
 
 ##### Sample output
 ```json
@@ -1091,13 +1091,13 @@ None
 | name                 | query  | yes      | [text](#text)          |        |                                       |
 | medication_id        | query  | yes      | [text](#text)          |        |                                       |
 | strength             | query  | yes      | [text](#text)          |        |                                       |
-| form                 | query  | yes      | integer                |        |                                       |
-| stock                | query  | yes      | integer                |        |                                       |
+| form                 | query  | yes      | [integer](#integer)    |        |                                       |
+| stock                | query  | yes      | [integer](#integer)    |        |                                       |
 | user_id              | query  | yes      | [text](#text)          |        |                                       |
 | suitcase_id          | query  | yes      | [text](#text)          |        |                                       |
-| offset               | query  | yes      | integer                |        |                                       |
-| sort_by              | query  | yes      | integer                |        |                                       |
-| limit                | query  | yes      | integer                |        |                                       |
+| offset               | query  | yes      | [integer](#integer)    |        |                                       |
+| sort_by              | query  | yes      | [integer](#integer)    |        |                                       |
+| limit                | query  | yes      | [integer](#integer)    |        |                                       |
 
 ##### Sample output
 ```json
@@ -1157,8 +1157,8 @@ None
 | name                 | body   | yes      | [text](#text)          |        |                                       |
 | medication_id        | body   | yes      | [text](#text)          |        |                                       |
 | strength             | body   | yes      | [text](#text)          |        |                                       |
-| form                 | body   | yes      | integer                |        |                                       |
-| stock                | body   | yes      | integer                |        |                                       |
+| form                 | body   | yes      | [integer](#integer)    |        |                                       |
+| stock                | body   | yes      | [integer](#integer)    |        |                                       |
 | user_id              | body   | yes      | [text](#text)          |        |                                       |
 | suitcase_id          | body   | yes      | [text](#text)          |        |                                       |
 
@@ -1187,8 +1187,8 @@ None
 | name                 | body   | yes      | [text](#text)          |        |                                       |
 | medication_id        | body   | yes      | [text](#text)          |        |                                       |
 | strength             | body   | yes      | [text](#text)          |        |                                       |
-| form                 | body   | yes      | integer                |        |                                       |
-| stock                | body   | yes      | integer                |        |                                       |
+| form                 | body   | yes      | [integer](#integer)    |        |                                       |
+| stock                | body   | yes      | [integer](#integer)    |        |                                       |
 | user_id              | body   | yes      | [text](#text)          |        |                                       |
 | suitcase_id          | body   | yes      | [text](#text)          |        |                                       |
 
@@ -1238,9 +1238,9 @@ None
 | medication           | query  | yes      | [text](#text)          |        |                                                      |
 | user_id              | query  | yes      | [text](#text)          |        |                                                      |
 | suitcase_id          | query  | yes      | [text](#text)          |        | i.e. list of medications that exist in this suitcase |
-| offset               | query  | yes      | integer                |        |                                                      |
-| sort_by              | query  | yes      | integer                |        |                                                      |
-| limit                | query  | yes      | integer                |        |                                                      |
+| offset               | query  | yes      | [integer](#integer)    |        |                                                      |
+| sort_by              | query  | yes      | [integer](#integer)    |        |                                                      |
+| limit                | query  | yes      | [integer](#integer)    |        |                                                      |
 
 ##### Sample output
 ```json
@@ -1285,9 +1285,9 @@ None
 | medication           | body   | yes      | [text](#text)          |        |                                                      |
 | user_id              | body   | yes      | [text](#text)          |        |                                                      |
 | suitcase_id          | body   | yes      | [text](#text)          |        |                                                      |
-| offset               | body   | yes      | integer                |        |                                                      |
-| sort_by              | body   | yes      | integer                |        |                                                      |
-| limit                | body   | yes      | integer                |        |                                                      |
+| offset               | body   | yes      | [integer](#integer)    |        |                                                      |
+| sort_by              | body   | yes      | [integer](#integer)    |        |                                                      |
+| limit                | body   | yes      | [integer](#integer)    |        |                                                      |
 
 ##### Sample output
 ```json
@@ -1308,9 +1308,9 @@ None
 | medication           | body   | yes      | [text](#text)          |        |                                                      |
 | user_id              | body   | yes      | [text](#text)          |        |                                                      |
 | suitcase_id          | body   | yes      | [text](#text)          |        |                                                      |
-| offset               | body   | yes      | integer                |        |                                                      |
-| sort_by              | body   | yes      | integer                |        |                                                      |
-| limit                | body   | yes      | integer                |        |                                                      |
+| offset               | body   | yes      | [integer](#integer)    |        |                                                      |
+| sort_by              | body   | yes      | [integer](#integer)    |        |                                                      |
+| limit                | body   | yes      | [integer](#integer)    |        |                                                      |
 
 ##### Sample output
 ```json
@@ -1355,9 +1355,9 @@ None
 | token                | header | no       | [access token](#token) |        | Permission:`pharmacies_read` |
 | visit_id             | query  | yes      | [text](#text)          |        |                                       |
 | user_id              | query  | yes      | [text](#text)          |        |                                       |
-| offset               | query  | yes      | integer                |        |                                       |
-| sort_by              | query  | yes      | integer                |        |                                       |
-| limit                | query  | yes      | integer                |        |                                       |
+| offset               | query  | yes      | [integer](#integer)    |        |                                       |
+| sort_by              | query  | yes      | [integer](#integer)    |        |                                       |
+| limit                | query  | yes      | [integer](#integer)    |        |                                       |
 
 ##### Sample output
 ```json
@@ -1452,9 +1452,9 @@ None
 | medication_id        | query  | yes      | [text](#text)          |        |                                       |
 | visit_id             | query  | yes      | [text](#text)          |        |                                       |
 | prescription_detail  | query  | yes      | [text](#text)          |        |                                       |
-| offset               | query  | yes      | integer                |        |                                       |
-| sort_by              | query  | yes      | integer                |        |                                       |
-| limit                | query  | yes      | integer                |        |                                       |
+| offset               | query  | yes      | [integer](#integer)    |        |                                       |
+| sort_by              | query  | yes      | [integer](#integer)    |        |                                       |
+| limit                | query  | yes      | [integer](#integer)    |        |                                       |
 
 ##### Sample output
 ```json
@@ -1572,9 +1572,9 @@ None
 |----------------------|--------|----------|------------------------|--------|---------------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`suitcases_read` |
 | name                 | query  | yes      | [text](#text)          |        |                                       |
-| offset               | query  | yes      | integer                |        |                                       |
-| sort_by              | query  | yes      | integer                |        |                                       |
-| limit                | query  | yes      | integer                |        |                                       |
+| offset               | query  | yes      | [integer](#integer)    |        |                                       |
+| sort_by              | query  | yes      | [integer](#integer)    |        |                                       |
+| limit                | query  | yes      | [integer](#integer)    |        |                                       |
 
 
 ##### Sample output
@@ -1662,27 +1662,27 @@ None
 | Param                   | Where  | Optional | Type                   | Sample | Remark                    |
 |-------------------------|--------|----------|------------------------|--------|---------------------------|
 | token                   | header | no       | [access token](#token) |        | Permission:`triages_read` |
-| chief_complains"        | query  | yes      | text                   |        |                           |
-| diastolic"              | query  | yes      | text                   |        |                           |
-| edited_in_consultation" | query  | yes      | text                   |        |                           |
-| end_timestamp"          | query  | yes      | text                   |        |                           |
-| head_circumference"     | query  | yes      | text                   |        |                           |
-| heart_rate"             | query  | yes      | text                   |        |                           |
-| height"                 | query  | yes      | text                   |        |                           |
-| last_deworming_tablet"  | query  | yes      | text                   |        |                           |
-| remark"                 | query  | yes      | text                   |        |                           |
-| respiratory_rate"       | query  | yes      | text                   |        |                           |
-| spo2"                   | query  | yes      | text                   |        |                           |
-| start_timestamp"        | query  | yes      | text                   |        |                           |
-| systolic"               | query  | yes      | text                   |        |                           |
-| temperature"            | query  | yes      | text                   |        |                           |
-| triage_id"              | query  | yes      | text                   |        |                           |
-| user_id"                | query  | yes      | text                   |        |                           |
-| visit_id"               | query  | yes      | text                   |        |                           |
-| weight"                 | query  | yes      | text                   |        |                           |
-| offset                  | query  | yes      | integer                |        |                           |
-| sort_by                 | query  | yes      | integer                |        |                           |
-| limit                   | query  | yes      | integer                |        |                           |
+| chief_complains"        | query  | yes      | [text](#text)          |        |                           |
+| diastolic"              | query  | yes      | [text](#text)          |        |                           |
+| edited_in_consultation" | query  | yes      | [text](#text)          |        |                           |
+| end_timestamp"          | query  | yes      | [text](#text)          |        |                           |
+| head_circumference"     | query  | yes      | [text](#text)          |        |                           |
+| heart_rate"             | query  | yes      | [text](#text)          |        |                           |
+| height"                 | query  | yes      | [text](#text)          |        |                           |
+| last_deworming_tablet"  | query  | yes      | [text](#text)          |        |                           |
+| remark"                 | query  | yes      | [text](#text)          |        |                           |
+| respiratory_rate"       | query  | yes      | [text](#text)          |        |                           |
+| spo2"                   | query  | yes      | [text](#text)          |        |                           |
+| start_timestamp"        | query  | yes      | [text](#text)          |        |                           |
+| systolic"               | query  | yes      | [text](#text)          |        |                           |
+| temperature"            | query  | yes      | [text](#text)          |        |                           |
+| triage_id"              | query  | yes      | [text](#text)          |        |                           |
+| user_id"                | query  | yes      | [text](#text)          |        |                           |
+| visit_id"               | query  | yes      | [text](#text)          |        |                           |
+| weight"                 | query  | yes      | [text](#text)          |        |                           |
+| offset                  | query  | yes      | [integer](#integer)    |        |                           |
+| sort_by                 | query  | yes      | [integer](#integer)    |        |                           |
+| limit                   | query  | yes      | [integer](#integer)    |        |                           |
 
 ##### Sample output
 ```json
@@ -1736,24 +1736,24 @@ None
 | Param                   | Where  | Optional | Type                   | Sample | Remark                    |
 |-------------------------|--------|----------|------------------------|--------|---------------------------|
 | token                   | header | no       | [access token](#token) |        | Permission:`triages_write` |
-| chief_complains"        | body   | yes      | text                   |        |                           |
-| diastolic"              | body   | yes      | text                   |        |                           |
-| edited_in_consultation" | body   | yes      | text                   |        |                           |
-| end_timestamp"          | body   | yes      | text                   |        |                           |
-| head_circumference"     | body   | yes      | text                   |        |                           |
-| heart_rate"             | body   | yes      | text                   |        |                           |
-| height"                 | body   | yes      | text                   |        |                           |
-| last_deworming_tablet"  | body   | yes      | text                   |        |                           |
-| remark"                 | body   | yes      | text                   |        |                           |
-| respiratory_rate"       | body   | yes      | text                   |        |                           |
-| spo2"                   | body   | yes      | text                   |        |                           |
-| start_timestamp"        | body   | yes      | text                   |        |                           |
-| systolic"               | body   | yes      | text                   |        |                           |
-| temperature"            | body   | yes      | text                   |        |                           |
-| triage_id"              | body   | yes      | text                   |        |                           |
-| user_id"                | body   | yes      | text                   |        |                           |
-| visit_id"               | body   | yes      | text                   |        |                           |
-| weight"                 | body   | yes      | text                   |        |                           |
+| chief_complains"        | body   | yes      | [text](#text)          |        |                           |
+| diastolic"              | body   | yes      | [text](#text)          |        |                           |
+| edited_in_consultation" | body   | yes      | [text](#text)          |        |                           |
+| end_timestamp"          | body   | yes      | [text](#text)          |        |                           |
+| head_circumference"     | body   | yes      | [text](#text)          |        |                           |
+| heart_rate"             | body   | yes      | [text](#text)          |        |                           |
+| height"                 | body   | yes      | [text](#text)          |        |                           |
+| last_deworming_tablet"  | body   | yes      | [text](#text)          |        |                           |
+| remark"                 | body   | yes      | [text](#text)          |        |                           |
+| respiratory_rate"       | body   | yes      | [text](#text)          |        |                           |
+| spo2"                   | body   | yes      | [text](#text)          |        |                           |
+| start_timestamp"        | body   | yes      | [text](#text)          |        |                           |
+| systolic"               | body   | yes      | [text](#text)          |        |                           |
+| temperature"            | body   | yes      | [text](#text)          |        |                           |
+| triage_id"              | body   | yes      | [text](#text)          |        |                           |
+| user_id"                | body   | yes      | [text](#text)          |        |                           |
+| visit_id"               | body   | yes      | [text](#text)          |        |                           |
+| weight"                 | body   | yes      | [text](#text)          |        |                           |
 
 ##### Sample output
 ```json
@@ -1785,25 +1785,25 @@ None
 | Param                   | Where  | Optional | Type                   | Sample | Remark                    |
 |-------------------------|--------|----------|------------------------|--------|---------------------------|
 | token                   | header | no       | [access token](#token) |        | Permission:`triages_write` |
-| id                      | params | no       | text                   |        |                           |
-| chief_complains"        | body   | yes      | text                   |        |                           |
-| diastolic"              | body   | yes      | text                   |        |                           |
-| edited_in_consultation" | body   | yes      | text                   |        |                           |
-| end_timestamp"          | body   | yes      | text                   |        |                           |
-| head_circumference"     | body   | yes      | text                   |        |                           |
-| heart_rate"             | body   | yes      | text                   |        |                           |
-| height"                 | body   | yes      | text                   |        |                           |
-| last_deworming_tablet"  | body   | yes      | text                   |        |                           |
-| remark"                 | body   | yes      | text                   |        |                           |
-| respiratory_rate"       | body   | yes      | text                   |        |                           |
-| spo2"                   | body   | yes      | text                   |        |                           |
-| start_timestamp"        | body   | yes      | text                   |        |                           |
-| systolic"               | body   | yes      | text                   |        |                           |
-| temperature"            | body   | yes      | text                   |        |                           |
-| triage_id"              | body   | yes      | text                   |        |                           |
-| user_id"                | body   | yes      | text                   |        |                           |
-| visit_id"               | body   | yes      | text                   |        |                           |
-| weight"                 | query  | yes      | text                   |        |                           |
+| id                      | params | no       | [text](#text)          |        |                           |
+| chief_complains"        | body   | yes      | [text](#text)          |        |                           |
+| diastolic"              | body   | yes      | [text](#text)          |        |                           |
+| edited_in_consultation" | body   | yes      | [text](#text)          |        |                           |
+| end_timestamp"          | body   | yes      | [text](#text)          |        |                           |
+| head_circumference"     | body   | yes      | [text](#text)          |        |                           |
+| heart_rate"             | body   | yes      | [text](#text)          |        |                           |
+| height"                 | body   | yes      | [text](#text)          |        |                           |
+| last_deworming_tablet"  | body   | yes      | [text](#text)          |        |                           |
+| remark"                 | body   | yes      | [text](#text)          |        |                           |
+| respiratory_rate"       | body   | yes      | [text](#text)          |        |                           |
+| spo2"                   | body   | yes      | [text](#text)          |        |                           |
+| start_timestamp"        | body   | yes      | [text](#text)          |        |                           |
+| systolic"               | body   | yes      | [text](#text)          |        |                           |
+| temperature"            | body   | yes      | [text](#text)          |        |                           |
+| triage_id"              | body   | yes      | [text](#text)          |        |                           |
+| user_id"                | body   | yes      | [text](#text)          |        |                           |
+| visit_id"               | body   | yes      | [text](#text)          |        |                           |
+| weight"                 | query  | yes      | [text](#text)          |        |                           |
 
 ##### Sample output
 ```json
@@ -1866,13 +1866,13 @@ None
 | Param            | Where  | Optional | Type                   | Sample | Remark                   |
 |------------------|--------|----------|------------------------|--------|--------------------------|
 | token            | header | no       | [access token](#token) |        | Permission:`visits_read` |
-| create_timestamp | query  | yes      | timestamp              |        |                          |
-| tag              | query  | yes      | integer                |        |                          |
-| next_station     | query  | yes      | integer                |        |                          |
-| patient_id       | query  | yes      | text                   |        |                          |
-| offset           | query  | yes      | integer                |        |                          |
-| sort_by          | query  | yes      | integer                |        |                          |
-| limit            | query  | yes      | integer                |        |                          |
+| create_timestamp | query  | yes      | [timestamp](#timestamp)|        |                          |
+| tag              | query  | yes      | [integer](#integer)    |        |                          |
+| next_station     | query  | yes      | [integer](#integer)    |        |                          |
+| patient_id       | query  | yes      | [text](#text)          |        |                          |
+| offset           | query  | yes      | [integer](#integer)    |        |                          |
+| sort_by          | query  | yes      | [integer](#integer)    |        |                          |
+| limit            | query  | yes      | [integer](#integer)    |        |                          |
 
 ##### Sample output
 ```json
@@ -1907,9 +1907,9 @@ None
 | Param                | Where  | Optional | Type                   | Sample | Remark                                |
 |----------------------|--------|----------|------------------------|--------|---------------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`visits_write` |
-| tag              | body  | no       | integer                |        |                          |
-| next_station     | body  | yes      | integer                |        |                          |
-| patient_id       | body  | no      | text                   |        |                          |
+| tag              | body  | no       | [integer](#integer)    |        |                          |
+| next_station     | body  | yes      | [integer](#integer)    |        |                          |
+| patient_id       | body  | no      | [text](#text)          |        |                          |
 
 ##### Sample output
 ```json
@@ -1928,9 +1928,9 @@ None
 |----------------------|--------|----------|------------------------|--------|---------------------------------------|
 | token                | header | no       | [access token](#token) |        | Permission:`visits_write` |
 | id                   | params | no       | [text](#text)          |        |                                       |
-| tag              | body  | yes      | integer                |        |                          |
-| next_station     | body  | yes      | integer                |        |                          |
-| patient_id       | body  | yes     | text                   |        |                          |
+| tag              | body  | yes      | [integer](#integer)    |        |                          |
+| next_station     | body  | yes      | [integer](#integer)    |        |                          |
+| patient_id       | body  | yes     | [text](#text)          |        |                          |
 
 ##### Sample output
 ```json

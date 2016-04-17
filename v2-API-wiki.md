@@ -1281,7 +1281,7 @@ None
 ##### Input parameters
 | Param                | Where  | Optional | Type                   | Sample | Remark                                               |
 |----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
-| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_read`                |
+| token                | header | no       | [access token](#token) |        | Permission:`medications_write`                |
 | medication           | body   | yes      | [text](#text)          |        |                                                      |
 | user_id              | body   | yes      | [text](#text)          |        |                                                      |
 | suitcase_id          | body   | yes      | [text](#text)          |        |                                                      |
@@ -1303,7 +1303,7 @@ None
 ##### Input parameters
 | Param                | Where  | Optional | Type                   | Sample | Remark                                               |
 |----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
-| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write`               |
+| token                | header | no       | [access token](#token) |        | Permission:`medications_write`               |
 | id                   | params | no       | [text](#text)          |        |                                                      |
 | medication           | body   | yes      | [text](#text)          |        |                                                      |
 | user_id              | body   | yes      | [text](#text)          |        |                                                      |
@@ -1326,7 +1326,7 @@ None
 ##### Input parameters
 | Param                | Where  | Optional | Type                   | Sample | Remark                                               |
 |----------------------|--------|----------|------------------------|--------|------------------------------------------------------|
-| token                | header | no       | [access token](#token) |        | Permission:`medication_variants_write`                |
+| token                | header | no       | [access token](#token) |        | Permission:`medications_write`                |
 | id                   | params | no       | [text](#text)          |        |                                       |
 
 ##### Sample output
@@ -1349,17 +1349,211 @@ None
 
 ### `pharmacies.js`
 #### `GET /pharmacies/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`pharmacies_read` |
+| visit_id             | query  | yes      | [text](#text)          |        |                                       |
+| user_id              | query  | yes      | [text](#text)          |        |                                       |
+| offset               | query  | yes      | integer                |        |                                       |
+| sort_by              | query  | yes      | integer                |        |                                       |
+| limit                | query  | yes      | integer                |        |                                       |
+
+##### Sample output
+```json
+[
+    {
+        "pharmacy_id": "mP8nnWHymkbVVjdC", 
+        "user_id": "21h1exmvejBwgXzC", 
+        "visit_id": "pqgVe29vERyasCRu"
+    }, 
+    {
+        "pharmacy_id": "b7cuQckuggJ6c99F", 
+        "user_id": "21h1exmvejBwgXzC", 
+        "visit_id": "MBj148ztk8QD46zK"
+    }
+]
+```
+
 #### `GET /pharmacies/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`pharmacies_read` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "pharmacy_id": "b7cuQckuggJ6c99F", 
+    "user_id": "21h1exmvejBwgXzC", 
+    "visit_id": "MBj148ztk8QD46zK"
+}
+```
+
 #### `POST /pharmacies/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`pharmacies_write` |
+| visit_id             | body   | yes      | [text](#text)          |        |                                       |
+| user_id              | body   | yes      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "pharmacy_id": "b7cuQckuggJ6c99F", 
+    "user_id": "21h1exmvejBwgXzC", 
+    "visit_id": "MBj148ztk8QD46zK"
+}
+```
+
 #### `PUT /pharmacies/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`pharmacies_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+| visit_id             | body   | yes      | [text](#text)          |        |                                       |
+| user_id              | body   | yes      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "pharmacy_id": "b7cuQckuggJ6c99F", 
+    "user_id": "21h1exmvejBwgXzC", 
+    "visit_id": "MBj148ztk8QD46zK"
+}
+```
+
 #### `DELETE /pharmacies/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`pharmacies_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "pharmacy_id": "b7cuQckuggJ6c99F", 
+    "user_id": "21h1exmvejBwgXzC", 
+    "visit_id": "MBj148ztk8QD46zK"
+}
+```
 
 ### `prescriptions.js`
-#### `GET /pharmacies/`
-#### `GET /pharmacies/:id`
-#### `POST /pharmacies/`
-#### `PUT /pharmacies/:id`
-#### `DELETE /pharmacies/:id`
+#### `GET /prescriptions/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`prescriptions_read` |
+| consultation_id      | params | yes      | [text](#text)          |        |                                       |
+| medication_id        | query  | yes      | [text](#text)          |        |                                       |
+| visit_id             | query  | yes      | [text](#text)          |        |                                       |
+| prescription_detail  | query  | yes      | [text](#text)          |        |                                       |
+| offset               | query  | yes      | integer                |        |                                       |
+| sort_by              | query  | yes      | integer                |        |                                       |
+| limit                | query  | yes      | integer                |        |                                       |
+
+##### Sample output
+```json
+[
+    {
+        "consultation_id": "ceawkchwkejlkcweuay78", 
+        "medication_id": "rthfdW7M6TG214BZ", 
+        "prescribed": false, 
+        "prescription_detail": "1000 p.o. tid 4/7", 
+        "prescription_id": "DN1MS4kMAg79Erpu"
+    }, 
+    {
+        "consultation_id": "ceawkchwkejlkcweuay78", 
+        "medication_id": "s2qvoWDxZXSTUFtY", 
+        "prescribed": false, 
+        "prescription_detail": "1000 p.o. tid 4/7", 
+        "prescription_id": "CWg1FdBcr95pkq66"
+    }
+]
+```
+
+#### `GET /prescriptions/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`prescriptions_read` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "consultation_id": "ceawkchwkejlkcweuay78", 
+    "medication_id": "s2qvoWDxZXSTUFtY", 
+    "prescribed": false, 
+    "prescription_detail": "1000 p.o. tid 4/7", 
+    "prescription_id": "CWg1FdBcr95pkq66"
+}
+```
+
+#### `POST /prescriptions/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`prescriptions_write` |
+| consultation_id      | body   | yes      | [text](#text)          |        |                                       |
+| medication_id        | body   | yes      | [text](#text)          |        |                                       |
+| visit_id             | body   | yes      | [text](#text)          |        |                                       |
+| prescription_detail  | body   | yes      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "consultation_id": "ceawkchwkejlkcweuay78", 
+    "medication_id": "s2qvoWDxZXSTUFtY", 
+    "prescribed": false, 
+    "prescription_detail": "1000 p.o. tid 4/7", 
+    "prescription_id": "CWg1FdBcr95pkq66"
+}
+```
+
+#### `PUT /prescriptions/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`prescriptions_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+| consultation_id      | body   | yes      | [text](#text)          |        |                                       |
+| medication_id        | body   | yes      | [text](#text)          |        |                                       |
+| visit_id             | body   | yes      | [text](#text)          |        |                                       |
+| prescription_detail  | body   | yes      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "consultation_id": "ceawkchwkejlkcweuay78", 
+    "medication_id": "s2qvoWDxZXSTUFtY", 
+    "prescribed": false, 
+    "prescription_detail": "1000 p.o. tid 4/7", 
+    "prescription_id": "CWg1FdBcr95pkq66"
+}
+```
+
+#### `DELETE /prescriptions/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`prescriptions_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "consultation_id": "ceawkchwkejlkcweuay78", 
+    "medication_id": "s2qvoWDxZXSTUFtY", 
+    "prescribed": false, 
+    "prescription_detail": "1000 p.o. tid 4/7", 
+    "prescription_id": "CWg1FdBcr95pkq66"
+}
+```
 
 <!-- Not enough time 😅
 ### `related_data.js`
@@ -1373,20 +1567,398 @@ None
 
 ### `suitcases.js`
 #### `GET /suitcases/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`suitcases_read` |
+| name                 | query  | yes      | [text](#text)          |        |                                       |
+| offset               | query  | yes      | integer                |        |                                       |
+| sort_by              | query  | yes      | integer                |        |                                       |
+| limit                | query  | yes      | integer                |        |                                       |
+
+
+##### Sample output
+```json
+[
+    {
+        "suitcase_id": "yaP33FBck7YRPySu", 
+        "suitcase_name": "Banteay Slerk"
+    }, 
+    {
+        "suitcase_id": "ENTm36EJGxDw88bC", 
+        "suitcase_name": "Cannal Side"
+    }, 
+    {
+        "suitcase_id": "eQ3rx2vW6FnGvFCG", 
+        "suitcase_name": "Clinic"
+    }
+]
+```
+
 #### `GET /suitcases/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`suitcases_read` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "suitcase_id": "ENTm36EJGxDw88bC", 
+    "suitcase_name": "Cannal Side"
+}
+```
+
 #### `POST /suitcases/`
+#### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`suitcases_write` |
+| name  | body  | no      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "suitcase_id": "ENTm36EJGxDw88bC", 
+    "suitcase_name": "Cannal Side"
+}
+```
+
 #### `PUT /suitcases/:id`
+#### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`suitcases_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+| name  | body  | no      | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "suitcase_id": "ENTm36EJGxDw88bC", 
+    "suitcase_name": "Cannal Side"
+}
+```
+
 #### `DELETE /suitcases/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`suitcases_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "suitcase_id": "ENTm36EJGxDw88bC", 
+    "suitcase_name": "Cannal Side"
+}
+```
 
 ### `triages.js`
 #### `GET /triages/`
+##### Input parameters
+| Param                   | Where  | Optional | Type                   | Sample | Remark                    |
+|-------------------------|--------|----------|------------------------|--------|---------------------------|
+| token                   | header | no       | [access token](#token) |        | Permission:`triages_read` |
+| chief_complains"        | query  | yes      | text                   |        |                           |
+| diastolic"              | query  | yes      | text                   |        |                           |
+| edited_in_consultation" | query  | yes      | text                   |        |                           |
+| end_timestamp"          | query  | yes      | text                   |        |                           |
+| head_circumference"     | query  | yes      | text                   |        |                           |
+| heart_rate"             | query  | yes      | text                   |        |                           |
+| height"                 | query  | yes      | text                   |        |                           |
+| last_deworming_tablet"  | query  | yes      | text                   |        |                           |
+| remark"                 | query  | yes      | text                   |        |                           |
+| respiratory_rate"       | query  | yes      | text                   |        |                           |
+| spo2"                   | query  | yes      | text                   |        |                           |
+| start_timestamp"        | query  | yes      | text                   |        |                           |
+| systolic"               | query  | yes      | text                   |        |                           |
+| temperature"            | query  | yes      | text                   |        |                           |
+| triage_id"              | query  | yes      | text                   |        |                           |
+| user_id"                | query  | yes      | text                   |        |                           |
+| visit_id"               | query  | yes      | text                   |        |                           |
+| weight"                 | query  | yes      | text                   |        |                           |
+| offset                  | query  | yes      | integer                |        |                           |
+| sort_by                 | query  | yes      | integer                |        |                           |
+| limit                   | query  | yes      | integer                |        |                           |
+
+##### Sample output
+```json
+[
+	{
+        "chief_complains": null, 
+        "diastolic": 123, 
+        "edited_in_consultation": false, 
+        "end_timestamp": "2016-04-11T10:18:54.255Z", 
+        "head_circumference": null, 
+        "heart_rate": null, 
+        "height": null, 
+        "last_deworming_tablet": null, 
+        "remark": null, 
+        "respiratory_rate": null, 
+        "spo2": null, 
+        "start_timestamp": "1994-04-07T21:09:31.481Z", 
+        "systolic": 132, 
+        "temperature": null, 
+        "triage_id": "unl8QApPvoIydgGy", 
+        "user_id": "9XfxvYX5Dfg6GC6t", 
+        "visit_id": "VJBP5Zpt8GEs8Mci", 
+        "weight": null
+    }, 
+    {
+        "chief_complains": null, 
+        "diastolic": null, 
+        "edited_in_consultation": false, 
+        "end_timestamp": "2016-04-11T06:00:22.084Z", 
+        "head_circumference": null, 
+        "heart_rate": null, 
+        "height": null, 
+        "last_deworming_tablet": null, 
+        "remark": null, 
+        "respiratory_rate": null, 
+        "spo2": null, 
+        "start_timestamp": "1994-04-07T21:09:31.481Z", 
+        "systolic": null, 
+        "temperature": null, 
+        "triage_id": "vNonfPKZvPtmg4K7", 
+        "user_id": "9XfxvYX5Dfg6GC6t", 
+        "visit_id": "FgAbzGzMykIIL9Ug", 
+        "weight": null
+    }
+]
+```
+
+
 #### `POST /triages/`
+##### Input parameters
+| Param                   | Where  | Optional | Type                   | Sample | Remark                    |
+|-------------------------|--------|----------|------------------------|--------|---------------------------|
+| token                   | header | no       | [access token](#token) |        | Permission:`triages_write` |
+| chief_complains"        | body   | yes      | text                   |        |                           |
+| diastolic"              | body   | yes      | text                   |        |                           |
+| edited_in_consultation" | body   | yes      | text                   |        |                           |
+| end_timestamp"          | body   | yes      | text                   |        |                           |
+| head_circumference"     | body   | yes      | text                   |        |                           |
+| heart_rate"             | body   | yes      | text                   |        |                           |
+| height"                 | body   | yes      | text                   |        |                           |
+| last_deworming_tablet"  | body   | yes      | text                   |        |                           |
+| remark"                 | body   | yes      | text                   |        |                           |
+| respiratory_rate"       | body   | yes      | text                   |        |                           |
+| spo2"                   | body   | yes      | text                   |        |                           |
+| start_timestamp"        | body   | yes      | text                   |        |                           |
+| systolic"               | body   | yes      | text                   |        |                           |
+| temperature"            | body   | yes      | text                   |        |                           |
+| triage_id"              | body   | yes      | text                   |        |                           |
+| user_id"                | body   | yes      | text                   |        |                           |
+| visit_id"               | body   | yes      | text                   |        |                           |
+| weight"                 | body   | yes      | text                   |        |                           |
+
+##### Sample output
+```json
+{
+    "chief_complains": null, 
+    "diastolic": 123, 
+    "edited_in_consultation": false, 
+    "end_timestamp": "2016-04-11T10:18:54.255Z", 
+    "head_circumference": null, 
+    "heart_rate": null, 
+    "height": null, 
+    "last_deworming_tablet": null, 
+    "remark": null, 
+    "respiratory_rate": null, 
+    "spo2": null, 
+    "start_timestamp": "1994-04-07T21:09:31.481Z", 
+    "systolic": 132, 
+    "temperature": null, 
+    "triage_id": "unl8QApPvoIydgGy", 
+    "user_id": "9XfxvYX5Dfg6GC6t", 
+    "visit_id": "VJBP5Zpt8GEs8Mci", 
+    "weight": null
+}
+``` 
+    
+
 #### `PUT /triages/:id`
+##### Input parameters
+| Param                   | Where  | Optional | Type                   | Sample | Remark                    |
+|-------------------------|--------|----------|------------------------|--------|---------------------------|
+| token                   | header | no       | [access token](#token) |        | Permission:`triages_write` |
+| id                      | params | no       | text                   |        |                           |
+| chief_complains"        | body   | yes      | text                   |        |                           |
+| diastolic"              | body   | yes      | text                   |        |                           |
+| edited_in_consultation" | body   | yes      | text                   |        |                           |
+| end_timestamp"          | body   | yes      | text                   |        |                           |
+| head_circumference"     | body   | yes      | text                   |        |                           |
+| heart_rate"             | body   | yes      | text                   |        |                           |
+| height"                 | body   | yes      | text                   |        |                           |
+| last_deworming_tablet"  | body   | yes      | text                   |        |                           |
+| remark"                 | body   | yes      | text                   |        |                           |
+| respiratory_rate"       | body   | yes      | text                   |        |                           |
+| spo2"                   | body   | yes      | text                   |        |                           |
+| start_timestamp"        | body   | yes      | text                   |        |                           |
+| systolic"               | body   | yes      | text                   |        |                           |
+| temperature"            | body   | yes      | text                   |        |                           |
+| triage_id"              | body   | yes      | text                   |        |                           |
+| user_id"                | body   | yes      | text                   |        |                           |
+| visit_id"               | body   | yes      | text                   |        |                           |
+| weight"                 | query  | yes      | text                   |        |                           |
+
+##### Sample output
+```json
+{
+    "chief_complains": null, 
+    "diastolic": 123, 
+    "edited_in_consultation": false, 
+    "end_timestamp": "2016-04-11T10:18:54.255Z", 
+    "head_circumference": null, 
+    "heart_rate": null, 
+    "height": null, 
+    "last_deworming_tablet": null, 
+    "remark": null, 
+    "respiratory_rate": null, 
+    "spo2": null, 
+    "start_timestamp": "1994-04-07T21:09:31.481Z", 
+    "systolic": 132, 
+    "temperature": null, 
+    "triage_id": "unl8QApPvoIydgGy", 
+    "user_id": "9XfxvYX5Dfg6GC6t", 
+    "visit_id": "VJBP5Zpt8GEs8Mci", 
+    "weight": null
+}
+``` 
+
 #### `DELETE /triages/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`triages_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "chief_complains": null, 
+    "diastolic": 123, 
+    "edited_in_consultation": false, 
+    "end_timestamp": "2016-04-11T10:18:54.255Z", 
+    "head_circumference": null, 
+    "heart_rate": null, 
+    "height": null, 
+    "last_deworming_tablet": null, 
+    "remark": null, 
+    "respiratory_rate": null, 
+    "spo2": null, 
+    "start_timestamp": "1994-04-07T21:09:31.481Z", 
+    "systolic": 132, 
+    "temperature": null, 
+    "triage_id": "unl8QApPvoIydgGy", 
+    "user_id": "9XfxvYX5Dfg6GC6t", 
+    "visit_id": "VJBP5Zpt8GEs8Mci", 
+    "weight": null
+}
+```
 
 ### `visits.js`
 #### `GET /visits/`
+##### Input parameters
+| Param            | Where  | Optional | Type                   | Sample | Remark                   |
+|------------------|--------|----------|------------------------|--------|--------------------------|
+| token            | header | no       | [access token](#token) |        | Permission:`visits_read` |
+| create_timestamp | query  | yes      | timestamp              |        |                          |
+| tag              | query  | yes      | integer                |        |                          |
+| next_station     | query  | yes      | integer                |        |                          |
+| patient_id       | query  | yes      | text                   |        |                          |
+| offset           | query  | yes      | integer                |        |                          |
+| sort_by          | query  | yes      | integer                |        |                          |
+| limit            | query  | yes      | integer                |        |                          |
+
+##### Sample output
+```json
+[
+    {
+        "create_timestamp": "2016-04-07T11:53:21.238Z", 
+        "next_station": 2, 
+        "patient_id": "MPa8EB156FESG3wH", 
+        "tag": 5, 
+        "visit_id": "XXwXvQsv24cwfSta"
+    }, 
+    {
+        "create_timestamp": "2016-04-11T10:05:36.359Z", 
+        "next_station": 1, 
+        "patient_id": "ECygzeKPIz7NfXXk", 
+        "tag": 1, 
+        "visit_id": "yg4b8V6JBz4Bpyy2"
+    }, 
+    {
+        "create_timestamp": "2016-04-11T11:09:36.994Z", 
+        "next_station": 1, 
+        "patient_id": "2P71lCpwLI6XqJMN", 
+        "tag": 1, 
+        "visit_id": "ZpqpFLFjxh7MHtA4"
+    }
+]
+
+```
+
 #### `POST /visits/`
-#### `PUT /visits/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`visits_write` |
+| tag              | body  | no       | integer                |        |                          |
+| next_station     | body  | yes      | integer                |        |                          |
+| patient_id       | body  | no      | text                   |        |                          |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-04-11T11:09:36.994Z", 
+    "next_station": 1, 
+    "patient_id": "2P71lCpwLI6XqJMN", 
+    "tag": 1, 
+    "visit_id": "ZpqpFLFjxh7MHtA4"
+}
+```
+
+#### `PUT /visits/`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`visits_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+| tag              | body  | yes      | integer                |        |                          |
+| next_station     | body  | yes      | integer                |        |                          |
+| patient_id       | body  | yes     | text                   |        |                          |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-04-11T11:09:36.994Z", 
+    "next_station": 1, 
+    "patient_id": "2P71lCpwLI6XqJMN", 
+    "tag": 1, 
+    "visit_id": "ZpqpFLFjxh7MHtA4"
+}
+```
+
 #### `DELETE /visits/:id`
+##### Input parameters
+| Param                | Where  | Optional | Type                   | Sample | Remark                                |
+|----------------------|--------|----------|------------------------|--------|---------------------------------------|
+| token                | header | no       | [access token](#token) |        | Permission:`visits_write` |
+| id                   | params | no       | [text](#text)          |        |                                       |
+
+##### Sample output
+```json
+{
+    "create_timestamp": "2016-04-11T11:09:36.994Z", 
+    "next_station": 1, 
+    "patient_id": "2P71lCpwLI6XqJMN", 
+    "tag": 1, 
+    "visit_id": "ZpqpFLFjxh7MHtA4"
+}
+```
+
 

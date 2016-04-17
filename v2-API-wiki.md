@@ -139,13 +139,13 @@ Detail
 |---------------------------------------------------------------------------------------|--------------------------------------------------------------|----------------------------------------------------|--------|
 | Get a list of clinics before login                                                    |                                                              |                                                    |        |
 | Login                                                                                 |                                                              |                                                    |        |
-| [Get the list of post-triage station patients from a clinic](#`GET /patients/`)       | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
-| [Get the list of pre-consultation station patients from a clinic](#`GET /patients/`)  | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
-| [Get the list of all patients from a clinic](#`GET /patients/`)                       | `http .../patient/ token==1 clinic_id==2`                    | .../v2/patient/?token=1&clinic_id=2                |        |
-| [Get the list of post-consultation station patients from a clinic](#`GET /patients/`) | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
-| [Get the list of pre-pharmacy patients from a clinic](#`GET /patients/`)              | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
-| [Get the list of all of today's patients from a clinic](#`GET /patients/`)            |                                                              |                                                    |        |
-| [Get the list of blood types](#`GET /blood_types/`)                                   | `http .../v2/blood_types/ token:1`                           | .../v2/blood_types/                                |        |
+| [Get the list of post-triage station patients from a clinic](#get-patients`)          | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
+| [Get the list of pre-consultation station patients from a clinic](#get-patients`)     | `http .../v2/patient/ token==1 next_station==1 clinic_id==2` | .../v2/patient/?token=1&next_station=1&clinic_id=2 |        |
+| [Get the list of all patients from a clinic](#get-patients`)                          | `http .../patient/ token==1 clinic_id==2`                    | .../v2/patient/?token=1&clinic_id=2                |        |
+| [Get the list of post-consultation station patients from a clinic](#get-patients`)    | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
+| [Get the list of pre-pharmacy patients from a clinic](#get-patients`)                 | `http .../patient/ token==1 next_station==2 clinic_id==2`    | .../v2/patient/?token=1&next_station=2&clinic_id=2 |        |
+| [Get the list of all of today's patients from a clinic](#get-patients`)               |                                                              |                                                    |        |
+| [Get the list of blood types](#get-blood_types`)                                      | `http .../v2/blood_types/ token:1`                           | .../v2/blood_types/                                |        |
 | Get a blood type by id                                                                | `http .../v2/blood_types/1 token:1`                          | .../v2/blood_types/                                |        |
 | Edit a bloog type by id                                                               | `http PUT .../v2/blood_types/1 token:1 blood_type=O2`        | .../v2/blood_types/                                |        |
 | Add a new blood type                                                                  | `http POST .../v2/blood_types/ token:1 blood_type=Z`         | .../v2/blood_types/                                |        |
@@ -658,8 +658,63 @@ None
 
 ### `comments.js`
 #### `GET /comments/:vid`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`comments_read`     |
+| vid              | params | no       | [text](#text)                 |        | a `visit_id`, and it will return all comments of this particular visit |
+##### Sample output
+```json
+[
+    {
+        "comment": "Comment 1", 
+        "comment_id": "eqq2wtgKawFHTykW", 
+        "create_timestamp": "2016-03-10T11:01:55.054Z", 
+        "user_id": "1vUHZSpr1VdzX5EB", 
+        "visit_id": "YWUmsMen63gYPVw2"
+    }, 
+    {
+        "comment": "Comment 2", 
+        "comment_id": "cD5S94JrFtUZ1xdv", 
+        "create_timestamp": "2016-03-10T11:02:15.821Z", 
+        "user_id": "8E5cHe1YUWyMjXdK", 
+        "visit_id": "YWUmsMen63gYPVw2"
+    }
+]
+```
 #### `POST /comments/:vid`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`comments_read`     |
+| vid              | params | no       | [text](#text)                 |        |                                |
+| comment          | body   | no       | [text](#text)                 |        |                                |
+##### Sample output
+```json
+{
+    "comment": "Comment 1", 
+    "comment_id": "eqq2wtgKawFHTykW", 
+    "create_timestamp": "2016-03-10T11:01:55.054Z", 
+    "user_id": "1vUHZSpr1VdzX5EB", 
+    "visit_id": "YWUmsMen63gYPVw2"
+}
+```
 #### `DELETE /comments/:id`
+##### Input parameters
+| Param            | Where  | Optional | Type                          | Sample | Remark                         |
+|------------------|--------|----------|-------------------------------|--------|--------------------------------|
+| token            | header | no       | [access token](#token)        |        | Permission:`comments_read`     |
+| id               | params | no       | [text](#text)                 |        |                                |
+##### Sample output
+```json
+{
+    "comment": "Comment 1", 
+    "comment_id": "eqq2wtgKawFHTykW", 
+    "create_timestamp": "2016-03-10T11:01:55.054Z", 
+    "user_id": "1vUHZSpr1VdzX5EB", 
+    "visit_id": "YWUmsMen63gYPVw2"
+}
+```
 
 ### `countries.js`
 #### `GET /countries/`

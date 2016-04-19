@@ -28,7 +28,7 @@
 | [timestamp without time zone (twotz)](http://www.postgresql.org/docs/current/static/datatype-datetime.html) | time                                                   |
 | [timestamp with time zone (twtz)](http://www.postgresql.org/docs/current/static/datatype-datetime.html)     | time with timezone                                     |
 
-## Explaination of each table
+## Explanation of each table
 
 ### `1. attachments`
 <!--Attachments includes profile pictures and response of investigations-->
@@ -505,7 +505,7 @@
 | patient_id       | text      | No       |    |    |        |
 
 
-## SQL for creating tables (v2.0)
+<!--## SQL for creating tables (v2.0)
 ```sql
 (INSERT the whole thing to here)
 ```
@@ -526,4 +526,4 @@
 //Insert chief complains
 //Insert diagnosis
 //Insert medication forms
-```
+```-->

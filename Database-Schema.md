@@ -35,7 +35,7 @@
 
 | Column           | Data Type | Nullable | PK | FK             | Remark                               |
 |------------------|-----------|----------|----|----------------|--------------------------------------|
-| attachment_id    | text      | No       | ✅  |                |                                      |
+| attachment_id    | text      | No       | ✅ |                |                                      |
 | cloudinary_url   | text      | Yes      |    |                |                                      |
 | cloudinary_url   | text      | Yes      |    |                |                                      |
 | file_name        | text      | Yes      |    |                |                                      |
@@ -47,7 +47,7 @@
 
 | Column            | Data Type | Nullable | PK | FK             | Remark                                                      |
 |-------------------|-----------|----------|----|----------------|-------------------------------------------------------------|
-| blocked_device_id | text      | No       | ✅  |                | Refers to device_id                                         |
+| blocked_device_id | text      | No       | ✅ |                | Refers to device_id                                         |
 | remark            | text      | Yes      |    |                |                                                             |
 | create_timestamp  | twtz      | No       |    |                |                                                             |
 | expiry_timestamp  | twtz      | Yes      |    |                | `null` == forever until someone with permission revoke this |
@@ -59,7 +59,7 @@
 
 | Column              | Data Type | Nullable | PK | FK                     | Remark            |
 |---------------------|-----------|----------|----|------------------------|-------------------|
-| clinic_id           | text      | No       | ✅  |                        |                   |
+| clinic_id           | text      | No       | ✅ |                        |                   |
 | country_id          | text      | Yes      |    | `countries.country_id` |                   |
 | active              | boolean   | No       |    |                        | Default = `true`  |
 | english_name        | text      | No       |    |                        |                   |
@@ -76,7 +76,7 @@
 
 | Column           | Data Type | Nullable | PK | FK                | Remark |
 |------------------|-----------|----------|----|-------------------|--------|
-| comment_id       | text      | No       | ✅  |                   |        |
+| comment_id       | text      | No       | ✅ |                  |        |
 | comment          | text      | No       |    |                   |        |
 | create_timestamp | twtz      | No       |    |                   |        |
 | user_id          | text      | No       |    | `users.user_id`   |        |
@@ -87,7 +87,7 @@
 
 | Column          | Data Type | Nullable | PK | FK                              | Remark |
 |-----------------|-----------|----------|----|---------------------------------|--------|
-| ca_id           | text      | No       | ✅  |                                 |        |
+| ca_id           | text      | No       | ✅ |                                 |        |
 | file_id         | text      | No       |    | `attachments.attachment_id`     |        |
 | consultation_id | text      | No       |    | `consultations.consultation_id` |        |
 
@@ -96,7 +96,7 @@
 
 | Column               | Data Type | Nullable | PK | FK                | Remark                                                  |
 |----------------------|-----------|----------|----|-------------------|---------------------------------------------------------|
-| consultation_id      | text      | No       | ✅  |                   |                                                         |
+| consultation_id      | text      | No       | ✅ |                   |                                                         |
 | visit_id             | text      | No       |    | `visits.visit_id` |                                                         |
 | user_id              | text      | No       |    | `users.user_id`   |                                                         |
 | start_timestamp      | twtz      | No       |    |                   | When did the consultation starts (for analytic purpose) |
@@ -143,7 +143,7 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| country_id          | text      | No       | ✅  |    |        |
+| country_id          | text      | No       | ✅ |    |        |
 | english_name        | text      | No       |    |    |        |
 | native_name         | text      | Yes      |    |    |        |
 | phone_country_code  | smallint  | Yes      |    |    |        |
@@ -155,18 +155,18 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| documents_type_id          | text      | No       | ✅  |    |
-| type         | text      | No       |   |    |
+| documents_type_id   | text      | No       | ✅ |    |
+| type                | text      | No       |    |    |
 
 ### `9. documents`
 <!--- -->
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| document_id          | text      | No       | ✅  |    |        |
-| document_type          | text      | No       |  |  `documents_type.docements_type_id` |        |
-| patient_id         | text      | No       |  |  `patients.patient_id`  |        |
-| document         | text      | No       |  |    |        |
+| document_id         | text      | No       | ✅ |    |        |
+| document_type       | text      | No       |    |  `documents_type.docements_type_id` |        |
+| patient_id          | text      | No       |    |  `patients.patient_id`              |        |
+| document            | text      | No       |    |    |        |
 
 ### `10. emergency_contacts`
 <!--- -->
@@ -174,24 +174,24 @@
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
 | emergency_contact_id          | text      | No       | ✅  |    |        
-| user_id          | text      | No       |   |   `users.user_id`  |    | 
-| name        | text      | No       |   |     |    | 
-| phone_number_1       | text      | Yes      |   |   |    | 
-| phone_number_2       | text      | Yes      |   |   |    |
-| phone_number_3       | text      | Yes      |   |   |    |
-| email_1       | text      | Yes     |   |   |    | 
-| email_2       | text      | Yes      |   |   |    |
-| email_3       | text      | Yes      |   |   |    |
-| relationship_description       | text      | Yes      |   |   |    |
-| remark       | text      | Yes      |   |   |    |
-| create_timestamp    | twtz   | No    |   |   |    |
+| user_id                       | text      | No       |   |   `users.user_id`  |    | 
+| name                          | text      | No       |   |   |    | 
+| phone_number_1                | text      | Yes      |   |   |    | 
+| phone_number_2                | text      | Yes      |   |   |    |
+| phone_number_3                | text      | Yes      |   |   |    |
+| email_1                       | text      | Yes      |   |   |    | 
+| email_2                       | text      | Yes      |   |   |    |
+| email_3                       | text      | Yes      |   |   |    |
+| relationship_description      | text      | Yes      |   |   |    |
+| remark                        | text      | Yes      |   |   |    |
+| create_timestamp              | twtz   | No    |   |   |    |
 
 ### `11. genders`
 <!-- the state of being male or female (typically used with reference to social and cultural differences rather than biological ones): traditional concepts of gender.-->
 
 | Column      | Data Type | Nullable | PK | FK | Remark |
 |-------------|-----------|----------|----|----|--------|
-| gender_id   | text      | No       | ✅  |    |        |
+| gender_id   | text      | No       | ✅ |    |        |
 | description | text      | No       |    |    |        |
 
 
@@ -200,10 +200,10 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| ia_id          | text      | No       | ✅  |    |        |
-| file_id          | text      | No       |   |  `attachments.attachment_id`  |        |
-| investigation_id          | text      | No       |  | investigations.investigation_id   |       |
-| remark          | text      | No       |  |    |       |
+| ia_id               | text      | No       | ✅ |    |        |
+| file_id             | text      | No       |   |  `attachments.attachment_id`       |        |
+| investigation_id    | text      | No       |    | investigations.investigation_id   |        |
+| remark              | text      | No       |    |    |       |
 
 
 ### `13. investigations`
@@ -212,10 +212,10 @@
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
 | investigation_id          | text      | No       | ✅  |    |      |
-| consultation_id          | text      | No       |   |  `consultations.consultations_id`  |      |
-| investigation         | text      | No       |  |    |      |
-| remark          | text      | Yes       |   |    |      |
-| response         | text      | Yes       |   |    |      |
+| consultation_id           | text      | No       |     |  `consultations.consultations_id`  |      |
+| investigation             | text      | No       |     |    |      |
+| remark                    | text      | Yes      |     |    |      |
+| response                  | text      | Yes      |     |    |      |
 
 
 ### `14. keywords`
@@ -245,15 +245,15 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| medication_variant_id | text      | No       | ✅  |    |        |
-| medication_id | text      | No       |   | `medications.medication_id`   |        |
-| strength | text      | No       |   |    |        |
-| form | text      | No       |   |    |        |
-| stock | smallint     | No       |   |    |        |
-| user_id | text      | No       |  |  `users.user_id`   |        |
-| suitcase_id | text      | No       |   | `suitcases_suitcase_id`  |        |
-| name | text      | No       |   |    |        |
-| remark | text      | Yes       |   |    |        |
+| medication_variant_id | text      | No       | ✅ |    |        |
+| medication_id         | text      | No       |    | `medications.medication_id`   |        |
+| strength              | text      | No       |    |    |        |
+| form                  | text      | No       |    |    |        |
+| stock                 | smallint  | No       |    |    |        |
+| user_id               | text      | No       |    |          `users.user_id`               |        |
+| suitcase_id           | text      | No       |    | `suitcases_suitcase_id` |     |
+| name                  | text      | No       |   |    |        |
+| remark                | text      | Yes      |   |    |        |
 
 
 ### `16. medications`
@@ -261,10 +261,10 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| medication_id          | text      | No       | ✅  |    |        |
-| create_timestamp    | twtz      | No       |   |    |        |
-| user_id    | text      | No       |   | `users.user_id`   |        |
-| medication    | text      | No       |   |    |        |
+| medication_id       | text      | No       | ✅ |    |        |
+| create_timestamp    | twtz      | No       |    |    |        |
+| user_id             | text      | No       |    | `users.user_id`   |        |
+| medication          | text      | No       |    |    |        |
 
 
 ### `17. notifications`
@@ -272,7 +272,7 @@
 
 | Column          | Data Type | Nullable | PK | FK              | Remark |
 |-----------------|-----------|----------|----|-----------------|--------|
-| notification_id | text      | No       | ✅  |                 |        |
+| notification_id | text      | No       | ✅ |                 |        |
 | message         | text      | No       |    |                 |        |
 | read            | boolean   | No       |    |                 |        |
 | user_id         | text      | No       |    | `users.user_id` |        |
@@ -284,33 +284,33 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| patient_id          | text      | No       | ✅  |    |        |
-| honorific         | text      | Yes       |   |    |        |
-| first_name       | text      | No       |   |    |        |
-| middle_name       | text      | Yes      |   |    |        |
-| last_name       | text      | Yes      |   |    |        |
-| address      | text      | Yes      |   |    |        |
-| email      | text      | Yes      |   |    |        |
-| birth_year     | smallint      | Yes      |   |    |        |
-| birth_month      | smallint     | Yes      |   |    |        |
-| birth_date      | smallint      | Yes      |   |    |        |
-| create_timestamp     | text      | No      |   |    |        |
-| clinic_id         | text      | No       |    | `clinics.clinic_id` |
-| gender_id         | text      | Yes       |    | `genders.gender_id` |
-| image_id         | text      | Yes      |    | `attachments.attachment_id` |
-| blood_type_id         | text      | No       |    | `blood_types.bllod_typs` |
-| phone_number_country_code        | text      | No       |    | `users.user_id` |
-| phone_number         | text      | Yes       |    | `countries.countrt_id` |
-| native_name         | text      | Yes       |    |  |
+| patient_id          | text      | No       | ✅ |    |        |
+| honorific           | text      | Yes      |    |    |        |
+| first_name          | text      | No       |    |    |        |
+| middle_name         | text      | Yes      |    |    |        |
+| last_name           | text      | Yes      |    |    |        |
+| address             | text      | Yes      |    |    |        |
+| email               | text      | Yes      |    |    |        |
+| birth_year          | smallint  | Yes      |    |    |        |
+| birth_month         | smallint  | Yes      |    |    |        |
+| birth_date          | smallint  | Yes      |    |    |        |
+| create_timestamp    | text      | No       |    |    |        |
+| clinic_id           | text      | No       |    | `clinics.clinic_id` |
+| gender_id           | text      | Yes      |    | `genders.gender_id` |
+| image_id            | text      | Yes      |    | `attachments.attachment_id` |
+| blood_type_id       | text      | No       |    | `blood_types.bllod_typs` |
+| phone_number_country_code   | text      | No       |    |`countries.countrt_id`      |
+| phone_number        | text      | Yes      |    |    |
+| native_name         | text      | Yes      |    |    |
 
 ### `19. pharmacies`
 <!--- -->
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| pharmacy_id          | text      | No       | ✅  |    |        |
-| visit_id          | text      | No       |   |`visits.visit_id`    |        |
-| user_id          | text      | No       | `users.user+id`  |    |        |
+| pharmacy_id         | text      | No       | ✅ |    |        |
+| visit_id            | text      | No       |    |`visits.visit_id`  |        |
+| user_id             | text      | No       |    |`users.user_id`    |        |
 
 
 ### `20. prescriptions`
@@ -318,7 +318,12 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+|prescription_id          | text      | No       | ✅|    |       |
+|consultation_id          | text      | No       |   | `consultations.consultation_id`   |       |
+|medication_id            | text      | No       |   | `medications.medicaiton_id`       |       |
+| prescription_detail     | text      | No       |   |  |
+| prescribed              | boolean   | No       |   |  |
+
 
 
 ### `21. related_data`
@@ -326,7 +331,11 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| rd_id               | text      | No       | ✅  |    |        |
+| data                | text      | No       |    |  |
+| remark              | text      | Yes      |    |  |
+|consultation_id      | text      | No       |   | `consultations.consultation_id`   | |
+| category            | smallint      | No       |    |  |
 
 
 ### `22. relationships`
@@ -334,7 +343,10 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| relationship_id     | text      | No       | ✅  |    |       |
+|patient_id_1         | text      | No       |   | `patients.patient_id`   | |
+|patient_id_2         | text      | No       |   | `patients.patient_id`   | |
+| remark              | text      | Yes       |    |  |
 
 
 ### `23. roles`
@@ -342,7 +354,70 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| role_id                 | text         | No       | ✅|    |      |
+| name                    | text         | No       |   |    |Default: false      |
+| attachments_read        | boolean      | No       |   |    |Default: false      |
+| attachments_write       | boolean      | No       |   |    |Default: false      |
+| blocked_devices_read    | boolean      | No       |   |    |Default: false      |
+| blocked_devices_write   | boolean      | No       |   |    |Default: false      |
+| blood_types_read        | boolean      | No       |   |    |Default: false      |
+| blood_types_write       | boolean      | No       |   |    |Default: false      |
+| clinics_read            | boolean      | No       |   |    |Default: false      |
+| clinics_write           | boolean      | No       |   |    |Default: false      |
+| comments_read           | boolean      | No       |   |    |Default: false      |
+| comments_write          | boolean      | No       |   |    |Default: false      |
+| consultation_attachments_read  | boolean      | No       |   |    |Default: false      |
+| consultation_attachments_write | boolean      | No       |   |    |Default: false      |
+| consultations_read      | boolean      | No       |   |    |Default: false      |
+| consultations_write     | boolean      | No       |   |    |Default: false      |
+| countries_read          | boolean      | No       |   |    |Default: false      |
+| countries_write         | boolean      | No       |   |    |Default: false      |
+| document_types_read     | boolean      | No       |   |    |Default: false      |
+| document_types_write    | boolean      | No       |   |    |Default: false      |
+| documents_read          | boolean      | No       |   |    |Default: false      |
+| documents_write         | boolean      | No       |   |    |Default: false      |
+| emergency_contacts_read        | boolean      | No       |   |    |Default: false      |
+| emergency_contacts_write       | boolean      | No       |   |    |Default: false      |
+| genders_read            | boolean      | No       |   |    |Default: false      |
+| genders_write           | boolean      | No       |   |    |Default: false      |
+| investigation_attachments_read | boolean      | No       |   |    |Default: false      |
+| investigation_attachments_write| boolean      | No       |   |    |Default: false      |
+| investigations_read     | boolean      | No       |   |    |Default: false      |
+| investigations_write    | boolean      | No       |   |    |Default: false      |
+| keywords_read           | boolean      | No       |   |    |Default: false      |
+| keywords_write          | boolean      | No       |   |    |Default: false      |
+| medication_variants_read       | boolean      | No       |   |    |Default: false      |
+| medication_variants_write      | boolean      | No       |   |    |Default: false      |
+| medications_read        | boolean      | No       |   |    |Default: false      |
+| medications_write       | boolean      | No       |   |    |Default: false      |
+| notifications_read      | boolean      | No       |   |    |Default: false      |
+| notifications_write          | boolean      | No       |   |    |Default: false      |
+| patinets_read           | boolean      | No       |   |    |Default: false      |
+| patients_write          | boolean      | No       |   |    |Default: false      |
+| pharmacies_read         | boolean      | No       |   |    |Default: false      |
+| pharmacies_write        | boolean      | No       |   |    |Default: false      |
+| prescriptions_read      | boolean      | No       |   |    |Default: false      |
+| prescriprions_write     | boolean      | No       |   |    |Default: false      |
+| related_data_read       | boolean      | No       |   |    |Default: false      |
+| related_data_write      | boolean      | No       |   |    |Default: false      |
+| relationship_types_read       | boolean      | No       |   |    |Default: false      |
+| relationship_types_write      | boolean      | No       |   |    |Default: false      |
+| relationships_read      | boolean      | No       |   |    |Default: false      |
+| relationships_write     | boolean      | No       |   |    |Default: false      |
+| roles_read              | boolean      | No       |   |    |Default: false      |
+| roles_write             | boolean      | No       |   |    |Default: false      |
+| suitcases_read          | boolean      | No       |   |    |Default: false      |
+| suitcases_write         | boolean      | No       |   |    |Default: false      |
+| tokens_read             | boolean      | No       |   |    |Default: false      |
+| tokens_write            | boolean      | No       |   |    |Default: false      |
+| triages_read            | boolean      | No       |   |    |Default: false      |
+| triages_write           | boolean      | No       |   |    |Default: false      |
+| users_read              | boolean      | No       |   |    |Default: false      |
+| users_write             | boolean      | No       |   |    |Default: false      |
+| visits_read             | boolean      | No       |   |    |Default: false      |
+| visits_write            | boolean      | No       |   |    |Default: false      |
+
+
 
 
 ### `24. suitcases`
@@ -359,7 +434,11 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| token_id            | text      | No       | ✅ |    |        |
+| expiry_timestamp    | twtz      | No       |    |    |        |
+| device_id           | text      | No       |    |    |        |
+| is_access_token     | boolean   | No       |    |    |        |
+| user_id             | text      | No       |    |`users.user_id`|        |
 
 
 ### `26. triages`
@@ -367,7 +446,25 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| triage_id           | text      | No       | ✅ |    |        |
+| visit_id            | text      | No       |    |`visits.visit_id`|       |
+| user_id             | text      | No       |    |`users.user_id`  |        |
+| systolic            | smallint  | Yes      |    |    |        |
+| diastolic           | smallint  | Yes      |    |    |        |
+| heart_rate          | smallint  | Yes      |    |    |        |
+| respiratory_rate    | smallint  | Yes      |    |    |        |
+| weight              | real      | Yes      |    |    |        |
+| height              | real      | Yes      |    |    |        |
+| temperature         | real      | Yes      |    |    |        |
+| spo2                | smallint  | Yes      |    |    |        |
+| last_deworming_tablet   | date  | Yes      |    |    |        |
+| chief_complains     | text      | Yes      |    |    |        |
+| remark              | text      | Yes      |    |    |        |
+| start_timestamp     | twtz      | No       |    |    |        |
+| end_timestamp       | twtz      | No       |    |    |        |
+| edited_in_consultation| boolean | No       |    |    |Default: false        |
+| head_circumference  | real      | Yes      |    |    |        |
+
 
 
 ### `27. users`
@@ -375,7 +472,25 @@
 
 | Column              | Data Type | Nullable | PK | FK | Remark |
 |---------------------|-----------|----------|----|----|--------|
-| _id          | text      | No       | ✅  |    |        |
+| user_id             | text      | No       | ✅  |    |        |
+| gender_id           | text      | Yes      |    | `genders.gender_id` |        |
+| role_id             | text      | Yes      |    | `roles.role_id` |        |
+| honorific           | text      | Yes      |    |    |        |
+| first_name          | text      | No       |    |    |        |
+| middle_name         | text      | Yes      |    |    |        |
+| last_name           | text      | Yes      |    |    |        |
+| nickname            | text      | Yes      |    |    |        |
+| username            | text      | No       |    |    |        |
+| email               | text      | Yes      |    |    |        |
+| salt                | text      | No       |    |    |        |
+| processed_password  | text      | No       |    |    |        |
+| birth_year          | smallint  | Yes      |    |    |        |
+| birth_month         | smallint  | Yes      |    |    |        |
+| birth_date          | smallint  | Yes      |    |    |        |
+| create_timestamp    | text      | No       |    |    |        |
+| image_id            | text      | Yes      |    | `attachments.attachment_id` |
+| phone_number_country_code   | text      | No       |    |`countries.countrt_id`      |
+| phone_number        | text      | Yes      |    |    |
 
 
 ### `28. visits`

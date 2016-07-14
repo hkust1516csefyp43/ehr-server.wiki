@@ -1,18 +1,18 @@
 # Prototyping
-| Hardware                  | Quantity | Aprox. Price | Remark                                |
-|---------------------------|----------|--------------|---------------------------------------|
-| Raspberry Pi 2 Model B    | 1        | RMB$   184.9 | Taobao: https://goo.gl/wHqrG5         |
-| RTC Clock w/ battery      | 1        | RMB$     8.0 | Taobao: https://goo.gl/bfnqA5         |
-| Heat sinks pack           | 1        | RMB$     6.8 | Taobao: https://goo.gl/ydNhrW         |
-| 2A Micro USB Power supply | 1        | HKD$    40.0 | Most Tablet chargers will work        |
-| 8GB Micro SDHC            | 1        | HKD$    19.0 |                                       |
-| Micro USB cable           | 1        | RMB$    10.0 |                                       |
-| TP-Link TL-WR840N-V2      | 1        | HKD$   120.0 |                                       |
-| Monitor                   | 1        | HKD$     0.0 | Borrowed from CSE                     |
-| USB mouse                 | 1        | HKD$     0.0 | Borrowed from CSE                     |
-| USB keyboard              | 1        | HKD$     0.0 | Borrowed from CSE                     |
-| HDMI cable                | 1        | HKD$     0.0 | Borrowed from CSE                     |
-| Ethernet cable            | 1        | HKD$     0.0 | Borrowed from CSE                     |
+| Hardware                    | Quantity | Aprox. Price | Remark                                |
+|-----------------------------|----------|--------------|---------------------------------------|
+| Raspberry Pi 3 Model B      | 1        | RMB$   184.9 | Taobao: https://goo.gl/wHqrG5         |
+| RTC Clock w/ battery        | 1        | RMB$     8.0 | Taobao: https://goo.gl/bfnqA5         |
+| Heat sinks pack             | 1        | RMB$     6.8 | Taobao: https://goo.gl/ydNhrW         |
+| 2.5A Micro USB Power Supply | 1        | HKD$    40.0 |                                       |
+| 8GB Micro SDHC              | 1        | HKD$    19.0 |                                       |
+| Micro USB cable             | 1        | RMB$    10.0 |                                       |
+| TP-Link TL-WR840N-V2        | 1        | HKD$   120.0 |                                       |
+| Monitor                     | 1        | HKD$       ? |                                       |
+| USB mouse                   | 1        | HKD$       ? |                                       |
+| USB keyboard                | 1        | HKD$       ? |                                       |
+| HDMI cable                  | 1        | HKD$       ? |                                       |
+| Ethernet cable              | 1        | HKD$       ? |                                       |
 
 
 # [Draft] Deployment
